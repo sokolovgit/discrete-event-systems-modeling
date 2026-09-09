@@ -1,0 +1,51 @@
+# Еквівалентність: трійка переходів <-> один перехід з часовою затримкою
+# Джерело: Лекція 6. Формалізм мереж Петрі, слайди 28-32
+# Це ключова абстракція курсу: багатоканальний перехід із затримкою
+id: timed-transition-equivalence
+title: "Перехід з часовою затримкою як згортка трійки Зайняти/Обробити/Звільнити"
+
+expanded:                       # ліва частина слайда
+  places:
+    - {id: p_in,   label: "вхідна черга", tokens: 30}
+    - {id: p_hold, label: "ресурс захоплено"}
+    - {id: p_proc, label: "обробка триває"}
+    - {id: p_out,  label: "оброблено"}
+    - {id: p_res,  label: "Ресурс вільний", tokens: 1}
+  transitions:
+    - {id: t_occupy,  label: "Зайняти ресурс"}
+    - {id: t_process, label: "Обробити"}
+    - {id: t_release, label: "Звільнити ресурс"}
+  arcs:
+    - {from: p_in,   to: t_occupy,   w: 1}
+    - {from: p_res,  to: t_occupy,   w: 1}
+    - {from: t_occupy,  to: p_hold,  w: 1}
+    - {from: p_hold, to: t_process,  w: 1}
+    - {from: t_process, to: p_proc,  w: 1}
+    - {from: p_proc, to: t_release,  w: 1}
+    - {from: t_release, to: p_out,   w: 1}
+    - {from: t_release, to: p_res,   w: 1}
+
+collapsed:                      # права частина слайда — еквівалентна форма
+  places:
+    - {id: p_in,  label: "вхідна черга", tokens: 30}
+    - {id: p_out, label: "оброблено"}
+    - {id: p_res, label: "Ресурс вільний", tokens: 1}
+  transitions:
+    - {id: t_process, label: "Обробити", delay: 2.5}
+  arcs:
+    - {from: p_in,  to: t_process, w: 1}
+    - {from: p_res, to: t_process, w: 1}   # петля: ресурс захоплюється
+    - {from: t_process, to: p_out, w: 1}
+    - {from: t_process, to: p_res, w: 1}   # і повертається після затримки
+  note: >
+    Позиція "Ресурс вільний" з'єднана з переходом у обидва боки (петля).
+    Маркер вилучається на час t і повертається після завершення затримки —
+    саме це моделює зайнятість каналу протягом обробки.
+
+# Слайд 32: два потоки з різними затримками ділять один ресурс
+shared_resource_variant:
+  flows:
+    - {input_tokens: 30, transition: "Обробити", delay: 2.5}
+    - {input_tokens: 30, transition: "Обробити", delay: 10}
+  shared_place: {id: p_res, label: "Ресурс вільний", tokens: 1}
+  note: "Обидва переходи конфліктні за спільною позицією Ресурс вільний."

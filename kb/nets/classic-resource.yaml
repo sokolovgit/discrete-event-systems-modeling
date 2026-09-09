@@ -1,0 +1,70 @@
+# Класична мережа Петрі: обслуговування з одним ресурсом
+# Джерело: Лекція 6. Формалізм мереж Петрі, слайди 10-14 (анімація запуску)
+# confidence: medium — верхня частина мережі частково перекрита виносками на слайді
+id: classic-resource
+title: "Класична мережа Петрі — надходження, захоплення та звільнення ресурсу"
+source: "docs/07 Тема 1.7 Формалізм стохастичних мереж Петрі/Лекція 6. Формалізм мереж Петрі.pdf#page=11"
+
+places:
+  - {id: p_a,    label: "надходження заявки",  confidence: medium}
+  - {id: p_b,    label: "(позиція-умова)",     confidence: low}
+  - {id: p_wait, label: "заявка чекає",        confidence: medium}
+  - {id: p_busy, label: "ресурс зайнято",      confidence: high}
+  - {id: p_res,  label: "Ресурс вільний",      confidence: high}
+  - {id: p_out,  label: "заявка обслужена",    confidence: high}
+  - {id: p_o1}
+  - {id: p_o2}
+  - {id: p_o3}
+  - {id: p_o4}
+
+transitions:
+  - {id: t_gen,     label: "(джерело заявок)",         confidence: low}
+  - {id: t_arrive,  label: "Надійти на обслуговування", confidence: high}
+  - {id: t_occupy,  label: "Зайняти ресурс",            confidence: high}
+  - {id: t_release, label: "Звільнити ресурс",          confidence: high}
+  - {id: t_d1}
+  - {id: t_d2}
+  - {id: t_d3}
+  - {id: t_d4}
+
+arcs:
+  - {from: t_gen,     to: p_a,       w: 1, confidence: medium}
+  - {from: p_a,       to: t_arrive,  w: 1, confidence: medium}
+  - {from: t_arrive,  to: p_b,       w: 1, confidence: low}
+  - {from: t_arrive,  to: p_wait,    w: 1, confidence: medium}
+  - {from: p_wait,    to: t_occupy,  w: 1, confidence: high}
+  - {from: p_res,     to: t_occupy,  w: 1, confidence: high}
+  - {from: t_occupy,  to: p_busy,    w: 1, confidence: high}
+  - {from: p_busy,    to: t_release, w: 1, confidence: high}
+  - {from: t_release, to: p_res,     w: 1, confidence: high}
+  - {from: t_release, to: p_out,     w: 1, confidence: high}
+  - {from: p_out,     to: t_d1,      w: 1}
+  - {from: p_out,     to: t_d2,      w: 1}
+  - {from: p_out,     to: t_d3,      w: 1}
+  - {from: p_out,     to: t_d4,      w: 1}
+  - {from: t_d1,      to: p_o1,      w: 1}
+  - {from: t_d2,      to: p_o2,      w: 1}
+  - {from: t_d3,      to: p_o3,      w: 1}
+  - {from: t_d4,      to: p_o4,      w: 1}
+
+# Послідовність маркувань з анімації (слайди 11-14 = сторінки p010-p013)
+firing_sequence:
+  - slide: 11
+    marking: {p_a: 1, p_res: 1}
+    note: "початкове маркування; ресурс вільний, заявка надійшла"
+  - slide: 12
+    marking: {p_b: 1, p_wait: 1, p_res: 1}
+    fired: t_arrive
+  - slide: 13
+    marking: {p_b: 1, p_busy: 1}
+    fired: t_occupy
+    note: "маркер з p_res вилучено — ресурс захоплено"
+  - slide: 14
+    marking: {p_a: 1, p_busy: 1}
+    note: "нова заявка надходить, поки ресурс зайнято"
+
+# Конфліктні переходи: t_d1..t_d4 мають спільну вхідну позицію p_out —
+# запуск одного з них вилучає маркер, роблячи інші незапускними (слайд 11).
+conflicts:
+  - places: p_out
+    transitions: [t_d1, t_d2, t_d3, t_d4]
