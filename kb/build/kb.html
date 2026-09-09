@@ -1,0 +1,3514 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="uk" xml:lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>База знань — Комп'ютерне моделювання дискретно-подійних систем</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root{--bg:#fbfbf9;--fg:#1a1a1a;--mut:#5a5a5a;--line:#d8d8d2;--acc:#7a1f1f;--code:#f2f2ee;--box:#f6f6f2}
+  @media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e4e4e0;--mut:#9a9a94;--line:#33363c;--acc:#e08a8a;--code:#22252a;--box:#1d2025}}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--fg);max-width:52rem;margin:0 auto;padding:2.5rem 1.25rem 6rem;
+    font:16px/1.65 "Charter","Georgia","Times New Roman",serif}
+  h1,h2,h3,h4{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;line-height:1.25;font-weight:650}
+  h1{font-size:1.9rem;margin:3.5rem 0 1rem;padding-top:1.5rem;border-top:2px solid var(--line)}
+  h1:first-of-type{border-top:0;margin-top:0;padding-top:0}
+  h2{font-size:1.35rem;margin:2.5rem 0 .75rem;color:var(--acc)}
+  h3{font-size:1.1rem;margin:1.75rem 0 .5rem}
+  h4{font-size:1rem;margin:1.25rem 0 .4rem;color:var(--mut)}
+  a{color:var(--acc);text-decoration-thickness:.06em;text-underline-offset:.15em}
+  code{background:var(--code);padding:.12em .35em;border-radius:3px;font:.86em/1.5 "SF Mono",ui-monospace,Menlo,monospace}
+  pre{background:var(--code);padding:.9rem 1rem;border-radius:6px;overflow-x:auto;border:1px solid var(--line)}
+  pre code{background:none;padding:0;font-size:.82rem;line-height:1.55}
+  table{border-collapse:collapse;width:100%;margin:1.1rem 0;font-size:.92rem;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--line);padding:.42rem .7rem;text-align:left;vertical-align:top}
+  th{background:var(--box);font-weight:650}
+  blockquote{margin:1.1rem 0;padding:.7rem 1.1rem;background:var(--box);border-left:3px solid var(--acc);border-radius:0 4px 4px 0}
+  blockquote p{margin:.4rem 0}
+  math[display=block]{display:block;overflow-x:auto;overflow-y:hidden;margin:1.1rem 0;padding:.2rem 0}
+  hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+  #TOC{background:var(--box);border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.4rem;margin:2rem 0 3rem;
+    font-family:-apple-system,system-ui,sans-serif;font-size:.9rem}
+  #TOC>ul{margin:0;padding-left:1.1rem}
+  #TOC ul ul{font-size:.93em;color:var(--mut)}
+  #TOC li{margin:.22rem 0}
+  header#title-block-header h1.title{font-size:1.5rem;border:0;padding:0;margin:0 0 2rem}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">База знань — Комп'ютерне моделювання
+дискретно-подійних систем</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#база-знань-курсу" id="toc-база-знань-курсу">База знань
+курсу</a></li>
+<li><a href="#formulas" id="toc-formulas">Формульник курсу</a>
+<ul>
+<li><a href="#класична-мережа-петрі" id="toc-класична-мережа-петрі">1.
+Класична мережа Петрі</a></li>
+<li><a href="#матричний-опис-1.9-сл.35"
+id="toc-матричний-опис-1.9-сл.35">2. Матричний опис — 1.9
+сл.3–5</a></li>
+<li><a href="#інваріанти-1.9-сл.9-20-24"
+id="toc-інваріанти-1.9-сл.9-20-24">3. Інваріанти — 1.9 сл.9, 20,
+24</a></li>
+<li><a href="#стохастична-мережа-петрі-1.9-сл.217"
+id="toc-стохастична-мережа-петрі-1.9-сл.217">4. Стохастична мережа Петрі
+— 1.9 сл.2–17</a></li>
+<li><a href="#матричні-рівняння-стохастичної-мережі-1.9-сл.1315"
+id="toc-матричні-рівняння-стохастичної-мережі-1.9-сл.1315">5. Матричні
+рівняння стохастичної мережі — 1.9 сл.13–15</a></li>
+<li><a href="#петрі-обєктна-модель-2.1"
+id="toc-петрі-обєктна-модель-2.1">6. Петрі-об’єктна модель —
+2.1</a></li>
+<li><a href="#обчислювальна-складність"
+id="toc-обчислювальна-складність">7. Обчислювальна складність</a></li>
+<li><a href="#вихідні-характеристики-моделей"
+id="toc-вихідні-характеристики-моделей">8. Вихідні характеристики
+моделей</a></li>
+<li><a href="#факторний-експеримент-4.1"
+id="toc-факторний-експеримент-4.1">9. Факторний експеримент —
+4.1</a></li>
+</ul></li>
+<li><a href="#algorithms" id="toc-algorithms">Алгоритми курсу</a>
+<ul>
+<li><a href="#алгоритм-імітації-стохастичної-мережі-петрі"
+id="toc-алгоритм-імітації-стохастичної-мережі-петрі">1. Алгоритм
+імітації стохастичної мережі Петрі</a></li>
+<li><a href="#алгоритм-імітації-петрі-обєктної-моделі"
+id="toc-алгоритм-імітації-петрі-обєктної-моделі">2. Алгоритм імітації
+Петрі-об’єктної моделі</a></li>
+<li><a href="#побудова-дерева-досяжності"
+id="toc-побудова-дерева-досяжності">3. Побудова дерева
+досяжності</a></li>
+<li><a href="#аналіз-властивостей-мережі"
+id="toc-аналіз-властивостей-мережі">4. Аналіз властивостей
+мережі</a></li>
+<li><a href="#статистична-обробка-факторного-експерименту"
+id="toc-статистична-обробка-факторного-експерименту">5. Статистична
+обробка факторного експерименту</a></li>
+<li><a href="#метод-найшвидшого-підйому-оптимізація"
+id="toc-метод-найшвидшого-підйому-оптимізація">6. Метод найшвидшого
+підйому (оптимізація)</a></li>
+<li><a href="#генетичний-алгоритм-еволюційна-стратегія"
+id="toc-генетичний-алгоритм-еволюційна-стратегія">7. Генетичний алгоритм
+(еволюційна стратегія)</a></li>
+</ul></li>
+<li><a href="#glossary" id="toc-glossary">Глосарій курсу</a>
+<ul>
+<li><a href="#базові-елементи-мережі-петрі"
+id="toc-базові-елементи-мережі-петрі">Базові елементи мережі
+Петрі</a></li>
+<li><a href="#правила-поведінки" id="toc-правила-поведінки">Правила
+поведінки</a></li>
+<li><a href="#стан-стохастичної-мережі"
+id="toc-стан-стохастичної-мережі">Стан стохастичної мережі</a></li>
+<li><a href="#властивості-мереж-петрі-1.9"
+id="toc-властивості-мереж-петрі-1.9">Властивості мереж Петрі —
+1.9</a></li>
+<li><a href="#петрі-обєктне-моделювання-2.1"
+id="toc-петрі-обєктне-моделювання-2.1">Петрі-об’єктне моделювання —
+2.1</a></li>
+<li><a href="#мережі-масового-обслуговування-1.6"
+id="toc-мережі-масового-обслуговування-1.6">Мережі масового
+обслуговування — 1.6</a></li>
+<li><a href="#планування-експерименту-4.1"
+id="toc-планування-експерименту-4.1">Планування експерименту —
+4.1</a></li>
+<li><a href="#оптимізація-4.2" id="toc-оптимізація-4.2">Оптимізація —
+4.2</a></li>
+</ul></li>
+<li><a href="#ref-petriobj" id="toc-ref-petriobj">Бібліотека класів
+Петрі-об’єктного моделювання (<code>PetriObj</code> package)</a>
+<ul>
+<li><a href="#petriobjmodel-модель-загалом"
+id="toc-petriobjmodel-модель-загалом"><code>PetriObjModel</code> —
+модель загалом</a></li>
+<li><a href="#petrisim-петрі-імітатор-базовий-клас-обєкта"
+id="toc-petrisim-петрі-імітатор-базовий-клас-обєкта"><code>PetriSim</code>
+— Петрі-імітатор (базовий клас об’єкта)</a></li>
+<li><a href="#petrinet-мережа-петрі"
+id="toc-petrinet-мережа-петрі"><code>PetriNet</code> — мережа
+Петрі</a></li>
+<li><a href="#petrip-позиція"
+id="toc-petrip-позиція"><code>PetriP</code> — позиція</a></li>
+<li><a href="#petrit-перехід"
+id="toc-petrit-перехід"><code>PetriT</code> — перехід</a></li>
+<li><a href="#arcin-вхідна-дуга-позиція-перехід"
+id="toc-arcin-вхідна-дуга-позиція-перехід"><code>ArcIn</code> — вхідна
+дуга (позиція → перехід)</a></li>
+<li><a href="#arcout-вихідна-дуга-перехід-позиція"
+id="toc-arcout-вихідна-дуга-перехід-позиція"><code>ArcOut</code> —
+вихідна дуга (перехід → позиція)</a></li>
+<li><a href="#funrand-генератори-випадкових-чисел"
+id="toc-funrand-генератори-випадкових-чисел"><code>FunRand</code> —
+генератори випадкових чисел</a></li>
+<li><a href="#netlibrary-готові-мережі"
+id="toc-netlibrary-готові-мережі"><code>NetLibrary</code> — готові
+мережі</a></li>
+<li><a href="#порядок-побудови-моделі"
+id="toc-порядок-побудови-моделі">Порядок побудови моделі</a></li>
+<li><a href="#джерело-бібліотеки" id="toc-джерело-бібліотеки">Джерело
+бібліотеки</a></li>
+<li><a href="#petrisim-за-javadoc-фактичні-сигнатури"
+id="toc-petrisim-за-javadoc-фактичні-сигнатури"><code>PetriSim</code> за
+Javadoc (фактичні сигнатури)</a></li>
+<li><a href="#графічний-редактор-discrete-event-simulation-system"
+id="toc-графічний-редактор-discrete-event-simulation-system">Графічний
+редактор — Discrete Event Simulation System</a></li>
+</ul></li>
+<li><a href="#ref-petrisim" id="toc-ref-petrisim">Клас
+<code>PetriSim</code> — Петрі-імітатор</a>
+<ul>
+<li><a href="#поля" id="toc-поля">Поля</a></li>
+<li><a href="#методи" id="toc-методи">Методи</a></li>
+<li><a href="#відповідність-математичній-моделі"
+id="toc-відповідність-математичній-моделі">Відповідність математичній
+моделі</a></li>
+<li><a href="#петрі-обєктна-модель"
+id="toc-петрі-обєктна-модель">Петрі-об’єктна модель</a></li>
+<li><a href="#помилки-в-джерелі" id="toc-помилки-в-джерелі">Помилки в
+джерелі</a></li>
+</ul></li>
+<li><a href="#ref-infarc" id="toc-ref-infarc">Інформаційна дуга —
+довідник</a>
+<ul>
+<li><a href="#означення" id="toc-означення">Означення</a></li>
+<li><a href="#приклад-зі-слайда" id="toc-приклад-зі-слайда">Приклад зі
+слайда</a></li>
+<li><a href="#два-обовязкові-правила"
+id="toc-два-обовязкові-правила">Два обов’язкові правила</a></li>
+<li><a href="#формальний-звязок" id="toc-формальний-звязок">Формальний
+зв’язок</a></li>
+<li><a href="#реалізація-в-бібліотеці-petriobj"
+id="toc-реалізація-в-бібліотеці-petriobj">Реалізація в бібліотеці
+PetriObj</a></li>
+<li><a href="#де-застосовується-в-курсі"
+id="toc-де-застосовується-в-курсі">Де застосовується в курсі</a></li>
+</ul></li>
+<li><a href="#ref-factorial" id="toc-ref-factorial">Факторний
+експеримент — довідник методу</a>
+<ul>
+<li><a href="#нормалізація-факторів" id="toc-нормалізація-факторів">1.
+Нормалізація факторів</a></li>
+<li><a href="#матриця-планування-пфе-23"
+id="toc-матриця-планування-пфе-23">2. Матриця планування ПФЕ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>3</mn></msup><annotation encoding="application/x-tex">2^3</annotation></semantics></math></a></li>
+<li><a href="#рівняння-регресії" id="toc-рівняння-регресії">3. Рівняння
+регресії</a></li>
+<li><a href="#обчислення-коефіцієнтів"
+id="toc-обчислення-коефіцієнтів">4. Обчислення коефіцієнтів</a></li>
+<li><a href="#інтерпретація-коефіцієнтів"
+id="toc-інтерпретація-коефіцієнтів">5. Інтерпретація
+коефіцієнтів</a></li>
+<li><a href="#тактичне-планування" id="toc-тактичне-планування">6.
+Тактичне планування</a></li>
+<li><a href="#порядок-роботи" id="toc-порядок-роботи">7. Порядок
+роботи</a></li>
+</ul></li>
+<li><a href="#статистична-обробка-результатів-факторного-експерименту"
+id="toc-статистична-обробка-результатів-факторного-експерименту">Статистична
+обробка результатів факторного експерименту</a>
+<ul>
+<li><a href="#крок-1.-середні-та-дисперсії-по-рядках"
+id="toc-крок-1.-середні-та-дисперсії-по-рядках">Крок 1. Середні та
+дисперсії по рядках</a></li>
+<li><a href="#крок-2.-однорідність-дисперсій-критерій-кочрена"
+id="toc-крок-2.-однорідність-дисперсій-критерій-кочрена">Крок 2.
+Однорідність дисперсій — критерій Кочрена</a></li>
+<li><a href="#крок-3.-коефіцієнти-регресії"
+id="toc-крок-3.-коефіцієнти-регресії">Крок 3. Коефіцієнти
+регресії</a></li>
+<li><a href="#крок-4.-значущість-коефіцієнтів-критерій-стьюдента"
+id="toc-крок-4.-значущість-коефіцієнтів-критерій-стьюдента">Крок 4.
+Значущість коефіцієнтів — критерій Стьюдента</a></li>
+<li><a href="#крок-5.-адекватність-моделі-критерій-фішера"
+id="toc-крок-5.-адекватність-моделі-критерій-фішера">Крок 5.
+Адекватність моделі — критерій Фішера</a></li>
+<li><a href="#дисперсійний-аналіз-впливу-факторів"
+id="toc-дисперсійний-аналіз-впливу-факторів">Дисперсійний аналіз впливу
+факторів</a></li>
+</ul></li>
+<li><a href="#ref-benchmark" id="toc-ref-benchmark">Еталонна мережа СМО
+з аналітичним розв’язком</a>
+<ul>
+<li><a href="#параметри-мережі" id="toc-параметри-мережі">Параметри
+мережі</a></li>
+<li><a href="#результати-аналітичного-моделювання-еталон"
+id="toc-результати-аналітичного-моделювання-еталон">Результати
+аналітичного моделювання (еталон)</a></li>
+<li><a href="#як-цим-користуватись" id="toc-як-цим-користуватись">Як цим
+користуватись</a></li>
+<li><a href="#що-показують-числа" id="toc-що-показують-числа">Що
+показують числа</a></li>
+</ul></li>
+<li><a href="#errors" id="toc-errors">Помилки та неточності у слайдах
+курсу</a>
+<ul>
+<li><a
+href="#змістовні-помилки-можуть-призвести-до-неправильної-відповіді"
+id="toc-змістовні-помилки-можуть-призвести-до-неправильної-відповіді">Змістовні
+помилки (можуть призвести до неправильної відповіді)</a></li>
+<li><a href="#мовна-неоднорідність-залишки-російськомовних-версій"
+id="toc-мовна-неоднорідність-залишки-російськомовних-версій">Мовна
+неоднорідність (залишки російськомовних версій)</a></li>
+<li><a href="#друкарські-помилки" id="toc-друкарські-помилки">Друкарські
+помилки</a></li>
+<li><a href="#розбіжності-між-версіями-бібліотеки-petriobj"
+id="toc-розбіжності-між-версіями-бібліотеки-petriobj">Розбіжності між
+версіями бібліотеки PetriObj</a></li>
+<li><a href="#неоднозначності-які-варто-звірити-з-оригіналом"
+id="toc-неоднозначності-які-варто-звірити-з-оригіналом">Неоднозначності,
+які варто звірити з оригіналом</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="база-знань-курсу">База знань курсу</h1>
+<p><strong>Комп’ютерне моделювання дискретно-подійних систем</strong> —
+КПІ ім. Ігоря Сікорського, 4 курс, 1 семестр. Лектор — І.В.Стеценко.</p>
+<blockquote>
+<p>Згенеровано з <code>kb/*.md</code>. Формули набрані MathML — працює
+офлайн, без інтернету. Посилання на конспекти окремих слайдів ведуть до
+<code>.md</code>-файлів у репозиторії. Перезбирання:
+<code>./kb/build.sh</code></p>
+</blockquote>
+<h1 id="formulas">Формульник курсу</h1>
+<p>Кожна формула має посилання на сторінку з повним розбором.</p>
+<h2 id="класична-мережа-петрі">1. Класична мережа Петрі</h2>
+<p><strong>Вхідні / вихідні позиції переходу</strong> — <a
+href="../pages/t17-l6/p008.md">1.7 сл.9</a></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi></mi><mo>•</mo></msup><mi>T</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>P</mi><mo>∈</mo><mi>𝐏</mi><mo>∣</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi>𝐀</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>T</mi><mo>•</mo></msup><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>P</mi><mo>∈</mo><mi>𝐏</mi><mo>∣</mo><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi>𝐀</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">^{\bullet}T = \{P \in \mathbf{P} \mid (P,T) \in \mathbf{A}\}, \qquad
+T^{\bullet} = \{P \in \mathbf{P} \mid (T,P) \in \mathbf{A}\}</annotation></semantics></math></p>
+<p><strong>Умова запуску</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>P</mi><mo>∈</mo><msup><mrow></mrow><mo>•</mo></msup><mi>T</mi><mo>:</mo><mspace width="0.222em"></mspace><msub><mi>𝐌</mi><mi>P</mi></msub><mo>≥</mo><msub><mi>W</mi><mrow><mi>P</mi><mo>,</mo><mi>T</mi></mrow></msub><mo>⇒</mo><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mspace width="2.0em"></mspace><mo>∃</mo><mi>P</mi><mo>∈</mo><msup><mrow></mrow><mo>•</mo></msup><mi>T</mi><mo>:</mo><mspace width="0.222em"></mspace><msub><mi>𝐌</mi><mi>P</mi></msub><mo>&lt;</mo><msub><mi>W</mi><mrow><mi>P</mi><mo>,</mo><mi>T</mi></mrow></msub><mo>⇒</mo><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\forall P \in {}^{\bullet}T:\ \mathbf{M}_P \ge W_{P,T} \Rightarrow I(T)=1 \qquad
+\exists P \in {}^{\bullet}T:\ \mathbf{M}_P &lt; W_{P,T} \Rightarrow I(T)=0</annotation></semantics></math></p>
+<p><strong>Запуск переходу</strong> (два кроки, порядок важливий)</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>P</mi><mo>∈</mo><msup><mrow></mrow><mo>•</mo></msup><mi>T</mi><mo>:</mo><mspace width="0.222em"></mspace><msubsup><mi>𝐌</mi><mi>P</mi><mo>′</mo></msubsup><mo>=</mo><msub><mi>𝐌</mi><mi>P</mi></msub><mo>−</mo><msub><mi>W</mi><mrow><mi>P</mi><mo>,</mo><mi>T</mi></mrow></msub><mspace width="2.0em"></mspace><mo>∀</mo><mi>P</mi><mo>∈</mo><msup><mi>T</mi><mo>•</mo></msup><mo>:</mo><mspace width="0.222em"></mspace><msubsup><mi>𝐌</mi><mi>P</mi><mo>″</mo></msubsup><mo>=</mo><msubsup><mi>𝐌</mi><mi>P</mi><mo>′</mo></msubsup><mo>+</mo><msub><mi>W</mi><mrow><mi>P</mi><mo>,</mo><mi>T</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\forall P \in {}^{\bullet}T:\ \mathbf{M}&#39;_P = \mathbf{M}_P - W_{P,T}
+\qquad
+\forall P \in T^{\bullet}:\ \mathbf{M}&#39;&#39;_P = \mathbf{M}&#39;_P + W_{P,T}</annotation></semantics></math></p>
+<h2 id="матричний-опис-1.9-сл.35">2. Матричний опис — <a
+href="../pages/t19-l9/p002.md">1.9 сл.3–5</a></h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐚</mi><mo>=</mo><msup><mi>𝐚</mi><mo>+</mo></msup><mo>−</mo><msup><mi>𝐚</mi><mo>−</mo></msup><mspace width="2.0em"></mspace><msup><mi>𝐌</mi><mo>′</mo></msup><mo>=</mo><mi>𝐌</mi><mo>+</mo><mi>𝐚</mi><mo>⋅</mo><mi>𝐯</mi></mrow><annotation encoding="application/x-tex">\mathbf{a} = \mathbf{a}^{+} - \mathbf{a}^{-}
+\qquad
+\mathbf{M}&#39; = \mathbf{M} + \mathbf{a}\cdot\mathbf{v}</annotation></semantics></math></p>
+<p><strong>Фундаментальне рівняння станів базової мережі
+Петрі</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>𝐌</mi><mi>n</mi></msub><mo>=</mo><msub><mi>𝐌</mi><mn>0</mn></msub><mo>+</mo><msup><mi>𝐀</mi><mi>T</mi></msup><mo>⋅</mo><mi>𝐱</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{\mathbf{M}_n = \mathbf{M}_0 + \mathbf{A}^{T}\cdot\mathbf{x}}</annotation></semantics></math></p>
+<p><strong>Умова запуску в матричній формі:</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>i</mi><mo>:</mo><mspace width="0.222em"></mspace><msub><mi>𝐌</mi><mi>i</mi></msub><mo>≥</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>𝐚</mi><mo>−</mo></msup><mi>𝐯</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\forall i:\ \mathbf{M}_i \ge (\mathbf{a}^{-}\mathbf{v})_i</annotation></semantics></math></p>
+<h2 id="інваріанти-1.9-сл.9-20-24">3. Інваріанти — <a
+href="../pages/t19-l9/p008.md">1.9 сл.9, 20, 24</a></h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Інваріант</th>
+<th>Рівняння</th>
+<th>Властивість</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S- (P-)</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝐚</mi><mi>T</mi></msup><mo>⋅</mo><mi>𝐰</mi><mo>=</mo><mn>𝟎</mn></mrow><annotation encoding="application/x-tex">\mathbf{a}^{T}\cdot\mathbf{w} = \mathbf{0}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>∈</mo><msub><mi>Z</mi><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">w_i \in Z_{+}</annotation></semantics></math></td>
+<td><strong>зберігання (консервативність)</strong></td>
+</tr>
+<tr>
+<td><strong>T-</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐚</mi><mo>⋅</mo><mi>𝐯</mi><mo>=</mo><mn>𝟎</mn></mrow><annotation encoding="application/x-tex">\mathbf{a}\cdot\mathbf{v} = \mathbf{0}</annotation></semantics></math></td>
+<td><strong>циклічність</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Увага на транспонування — найчастіша помилка.</p>
+</blockquote>
+<h2 id="стохастична-мережа-петрі-1.9-сл.217">4. Стохастична мережа Петрі
+— <a href="../pages/t19-l11/p001.md">1.9 сл.2–17</a></h2>
+<p><strong>Кортеж мережі</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>𝐏</mi><mi>N</mi></msub><mo>,</mo><msub><mi>𝐓</mi><mi>N</mi></msub><mo>,</mo><msub><mi>𝐀</mi><mi>N</mi></msub><mo>,</mo><msub><mi>𝐖</mi><mi>N</mi></msub><mo>,</mo><msub><mi>𝐊</mi><mi>N</mi></msub><mo>,</mo><msub><mi>𝐈</mi><mi>N</mi></msub><mo>,</mo><msub><mi>𝐑</mi><mi>N</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N = (\mathbf{P}_N, \mathbf{T}_N, \mathbf{A}_N, \mathbf{W}_N, \mathbf{K}_N, \mathbf{I}_N, \mathbf{R}_N)</annotation></semantics></math></p>
+<p><strong>Стан</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐒</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>𝐌</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.222em"></mspace><mi>𝐄</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>E</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>E</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">]</mo><mi>q</mi></msub><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>E</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>∞</mi><mo stretchy="false" form="postfix">}</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">якщо подій немає</mtext></mrow><annotation encoding="application/x-tex">\mathbf{S}(t) = (\mathbf{M}(t),\ \mathbf{E}(t)), \qquad
+E_T(t) = \{[E_T(t)]_q\},\quad E_T(t)=\{\infty\}\ \text{якщо подій немає}</annotation></semantics></math></p>
+<p><strong>Момент найближчої події</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">min</mi><mi>q</mi></munder><mo stretchy="false" form="prefix">[</mo><msub><mi>E</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">]</mo><mi>q</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>t</mi><mi>n</mi></msub><mo>=</mo><munder><mi mathvariant="normal">min</mi><mi>T</mi></munder><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><munder><mi mathvariant="normal">min</mi><mi>q</mi></munder><mo stretchy="false" form="prefix">[</mo><msub><mi>E</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">]</mo><mi>q</mi></msub><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tau_T(t) = \min_q [E_T(t)]_q, \qquad t_n = \min_T\Big(\min_q [E_T(t_{n-1})]_q\Big)</annotation></semantics></math></p>
+<p><strong>Предикати</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Предикат</th>
+<th>Означення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Y(T,t&#39;)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>t</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\tau_T(t) = t&#39;</annotation></semantics></math>
+— час події настав
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>+</mo></msup><annotation encoding="application/x-tex">D^{+}</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z(T,t&#39;)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>P</mi><mo>∈</mo><msup><mrow></mrow><mo>•</mo></msup><mi>T</mi><mo>:</mo><mspace width="0.222em"></mspace><msubsup><mi>M</mi><mi>P</mi><mo>+</mo></msubsup><mo>≥</mo><msub><mi>W</mi><mrow><mi>P</mi><mo>,</mo><mi>T</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\forall P \in {}^{\bullet}T:\ M_P^{+} \ge W_{P,T}</annotation></semantics></math>
+— умова запуску</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X(T,t&#39;)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><msup><mi mathvariant="normal">Ψ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T \in \Psi&#39;(t&#39;)</annotation></semantics></math>
+— вибраний після вирішення конфлікту</td>
+</tr>
+</tbody>
+</table>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ψ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>T</mi><mo>∣</mo><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msup><mi mathvariant="normal">Ψ</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mover><msub><mi>𝐓</mi><mi mathvariant="normal">Ψ</mi></msub><mo accent="true">¯</mo></mover><mo>∪</mo><msub><mover><mi>𝐓</mi><mo accent="true">̃</mo></mover><mi mathvariant="normal">Ψ</mi></msub></mrow><annotation encoding="application/x-tex">\Psi(t&#39;) = \{T \mid Z(T,t&#39;)=1\}, \qquad
+\Psi&#39;(t&#39;) = \overline{\mathbf{T}_{\Psi}} \cup \widetilde{\mathbf{T}}_{\Psi}</annotation></semantics></math></p>
+<p><strong>Вихід маркерів
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>+</mo></msup><annotation encoding="application/x-tex">D^{+}</annotation></semantics></math></strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>M</mi><mi>P</mi><mo>+</mo></msubsup><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>M</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><munder><mo>∑</mo><mrow><mi>T</mi><mo>∈</mo><msup><mrow></mrow><mo>•</mo></msup><mi>P</mi></mrow></munder><mi>Y</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>⋅</mo><msub><mi>W</mi><mrow><mi>T</mi><mo>,</mo><mi>P</mi></mrow></msub><mo>⋅</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>s</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">M_P^{+}(t&#39;) = M_P(t) + \sum_{T \in {}^{\bullet}P} Y(T,t&#39;)\cdot W_{T,P}\cdot|s_T(t)|</annotation></semantics></math></p>
+<p><strong>Вхід маркерів
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>−</mo></msup><annotation encoding="application/x-tex">D^{-}</annotation></semantics></math></strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>M</mi><mi>P</mi><mo>+</mo></msubsup><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><munder><mo>∑</mo><mrow><mi>T</mi><mo>∈</mo><msup><mi>P</mi><mo>•</mo></msup><mo>\</mo><msup><mi>P</mi><mo>∘</mo></msup></mrow></munder><msub><mi>W</mi><mrow><mi>P</mi><mo>,</mo><mi>T</mi></mrow></msub><mo>⋅</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_P(t&#39;) = M_P^{+}(t&#39;) - \sum_{T \in P^{\bullet}\setminus P^{\circ}} W_{P,T}\cdot X(T,t&#39;)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mo stretchy="false" form="prefix">{</mo><msup><mi>t</mi><mo>′</mo></msup><mo>+</mo><msub><mi>R</mi><mi>T</mi></msub><mo stretchy="false" form="postfix">}</mo></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>τ</mi><mi>T</mi></msub><mo>=</mo><mi>∞</mi></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><msubsup><mi>E</mi><mi>T</mi><mo>+</mo></msubsup><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><msup><mi>t</mi><mo>′</mo></msup><mo>+</mo><msub><mi>R</mi><mi>T</mi></msub><mo stretchy="false" form="postfix">}</mo></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>τ</mi><mi>T</mi></msub><mo>&lt;</mo><mi>∞</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">E_T(t&#39;) = \begin{cases}\{t&#39;+R_T\} &amp; \tau_T = \infty\\ E_T^{+}(t&#39;)\cup\{t&#39;+R_T\} &amp; \tau_T &lt; \infty\end{cases}</annotation></semantics></math></p>
+<p><strong>Кратність запуску</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u_T(t&#39;)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><munder><mi mathvariant="normal">min</mi><mrow><mi>P</mi><mo>∈</mo><msup><mrow></mrow><mo>•</mo></msup><mi>T</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">{</mo><mfrac><mrow><msubsup><mi>M</mi><mi>P</mi><mo>+</mo></msubsup><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><msub><mi>W</mi><mrow><mi>P</mi><mo>,</mo><mi>T</mi></mrow></msub></mfrac><mo stretchy="true" form="postfix">}</mo></mrow></mrow><annotation encoding="application/x-tex">u_T(t&#39;) \le \min_{P \in {}^{\bullet}T}\left\{\frac{M_P^{+}(t&#39;)}{W_{P,T}}\right\}</annotation></semantics></math></p>
+<p><strong>РІВНЯННЯ СТАНІВ</strong> — <a
+href="../pages/t19-l11/p010.md">1.9 сл.11</a></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><msub><mi>t</mi><mi>n</mi></msub><mo>=</mo><munder><mi mathvariant="normal">min</mi><mi>T</mi></munder><msub><mi>τ</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>t</mi><mi>n</mi></msub><mo>≥</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>𝐒</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>D</mi><mo>−</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>m</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>𝐒</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>𝐒</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>D</mi><mo>−</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>m</mi></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mi>D</mi><mo>+</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>𝐒</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mtd></mtr></mtable></mrow></menclose><annotation encoding="application/x-tex">\boxed{\begin{cases}
+t_n = \min\limits_{T}\tau_T(t_{n-1}),\ t_n \ge t_{n-1}\\
+\mathbf{S}(t_1) = (D^{-})^m(\mathbf{S}(t_0))\\
+\mathbf{S}(t_n) = (D^{-})^m\big(D^{+}(\mathbf{S}(t_{n-1}))\big)
+\end{cases}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>:</mo><mspace width="0.222em"></mspace><munder><mo>⋁</mo><mi>T</mi></munder><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m:\ \bigvee_T Z(T,t_n) = 0</annotation></semantics></math></p>
+<h2 id="матричні-рівняння-стохастичної-мережі-1.9-сл.1315">5. Матричні
+рівняння стохастичної мережі — <a href="../pages/t19-l11/p012.md">1.9
+сл.13–15</a></h2>
+<p><strong>Вектор розширеного маркірування</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>𝛍</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝐌</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msup><mi>𝐚</mi><mo>+</mo></msup><mo>⋅</mo><mi>𝐯</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></menclose><annotation encoding="application/x-tex">\boxed{\boldsymbol{\mu}(t) = \mathbf{M}(t) + \mathbf{a}^{+}\cdot\mathbf{v}(t)}</annotation></semantics></math></p>
+<p><strong>Фундаментальні рівняння</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mrow><mi>𝛍</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝛍</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>𝐚</mi><mo>⋅</mo><mi>𝛄</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></menclose><mspace width="2.0em"></mspace><menclose notation="box"><mrow><mi>𝛈</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>𝐯</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>𝐯</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>𝛄</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></menclose></mrow><annotation encoding="application/x-tex">\boxed{\boldsymbol{\mu}(t_n) = \boldsymbol{\mu}(t_0) + \mathbf{a}\cdot\boldsymbol{\gamma}(t_n)}
+\qquad
+\boxed{\boldsymbol{\eta}(t_n) = -\mathbf{v}(t_n) + \mathbf{v}(t_0) + \boldsymbol{\gamma}(t_n)}</annotation></semantics></math></p>
+<p><strong>Зведення до окремих випадків</strong> — <a
+href="../pages/t19-l11/p014.md">1.9 сл.15</a></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Умова</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R_T = 0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝐌</mi><mi>n</mi></msub><mo>=</mo><msub><mi>𝐌</mi><mn>0</mn></msub><mo>+</mo><msup><mi>𝐀</mi><mi>T</mi></msup><mi>𝐱</mi></mrow><annotation encoding="application/x-tex">\mathbf{M}_n = \mathbf{M}_0 + \mathbf{A}^{T}\mathbf{x}</annotation></semantics></math>
+(базова мережа)</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>T</mi></msub><mo>=</mo><mi>c</mi><mi>o</mi><mi>n</mi><mi>s</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">R_T = const</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐌</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>𝐌</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>𝐚</mi><mo>+</mo></msup><mi>𝛈</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msup><mi>𝐚</mi><mo>−</mo></msup><mi>𝛄</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{M}(n)-\mathbf{M}(0) = \mathbf{a}^{+}\boldsymbol{\eta}(n) - \mathbf{a}^{-}\boldsymbol{\gamma}(n)</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐈</mi><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">\mathbf{I} = \varnothing</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>𝐌</mi><mo>=</mo><mi>𝐚</mi><mo>⋅</mo><mi>𝛘</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Delta\mathbf{M} = \mathbf{a}\cdot\boldsymbol{\chi}(t_n)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<h2 id="петрі-обєктна-модель-2.1">6. Петрі-об’єктна модель — <a
+href="../pages/t21-l14/p001.md">2.1</a></h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi><mo>=</mo><munder><mo>⋃</mo><mi>N</mi></munder><msub><mi>O</mi><mi>N</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>O</mi><mi>N</mi></msub><mover><mo>→</mo><mrow><mi>i</mi><mi>n</mi><mi>h</mi><mi>e</mi><mi>r</mi><mi>i</mi><mi>t</mi></mrow></mover><mi>P</mi><mi>e</mi><mi>t</mi><mi>r</mi><mi>i</mi><mi>S</mi><mi>i</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">Model = \bigcup_N O_N, \qquad O_N \xrightarrow{inherit} PetriSim</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi><mi>N</mi><mi>e</mi><mi>t</mi><mo>=</mo><munder><mo>⋃</mo><mover><mi>N</mi><mo accent="true">̃</mo></mover></munder><mover><mi>N</mi><mo accent="true">̃</mo></mover><mo>,</mo><mspace width="2.0em"></mspace><msub><mover><mi>𝐏</mi><mo accent="true">̃</mo></mover><mi>N</mi></msub><mo>=</mo><munder><mo>⋃</mo><mi>N</mi></munder><mo stretchy="false" form="prefix">(</mo><msup><mrow></mrow><mo>•</mo></msup><msub><mi>𝐓</mi><mi>N</mi></msub><mo>∪</mo><msubsup><mi>𝐓</mi><mi>N</mi><mo>•</mo></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ModelNet = \bigcup_{\widetilde N}\widetilde N, \qquad
+\widetilde{\mathbf{P}}_N = \bigcup_N({}^{\bullet}\mathbf{T}_N \cup \mathbf{T}_N^{\bullet})</annotation></semantics></math></p>
+<p><strong>Рівняння станів</strong> — <a
+href="../pages/t21-l14/p004.md">2.1 сл.5</a></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>n</mi></msub><mo>=</mo><munder><mi mathvariant="normal">min</mi><mi>N</mi></munder><msub><mi>τ</mi><mi>N</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>𝐒</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo stretchy="false" form="prefix">(</mo><msup><mi>D</mi><mo>−</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>m</mi></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>D</mi><mo>+</mo></msup><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>𝐒</mi><mo accent="true">̃</mo></mover><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>⋮</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t_n = \min_N \tau_N, \qquad
+\mathbf{S}(t_n) = \begin{pmatrix}(D^{-})^m(D^{+}(\widetilde{\mathbf{S}}_1(t_{n-1})))\\ \vdots\end{pmatrix}</annotation></semantics></math></p>
+<p><strong>Фундаментальні рівняння</strong> — та сама форма, що й для
+мережі:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝛍</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝛍</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>𝐚</mi><mo>⋅</mo><mi>𝛄</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\boldsymbol{\mu}(t_n) = \boldsymbol{\mu}(t_0) + \mathbf{a}\cdot\boldsymbol{\gamma}(t_n)</annotation></semantics></math></p>
+<h2 id="обчислювальна-складність">7. Обчислювальна складність</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Оцінка</th>
+<th>Джерело</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>базова (СМО)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo>⋅</mo><mi>t</mi><mi>i</mi><mi>m</mi><mi>e</mi><mi>M</mi><mi>o</mi><mi>d</mi><mo>⋅</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(v\cdot timeMod\cdot k)</annotation></semantics></math></td>
+<td><a href="../pages/t16-l6/p006.md">1.6 сл.7</a></td>
+</tr>
+<tr>
+<td>стохастична мережа Петрі</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mi>V</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">∥</mo><mi>𝐓</mi><mo stretchy="false" form="postfix">∥</mo><mo>⋅</mo><mi>t</mi><mi>i</mi><mi>m</mi><mi>e</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>𝐓</mi><mo stretchy="false" form="postfix">∥</mo><mo>+</mo><msup><mi>K</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>𝐓</mi><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>𝐓</mi><mo stretchy="false" form="postfix">∥</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O\big(V^2\|\mathbf{T}\|\cdot time\cdot(\|\mathbf{T}\| + K^2(\|\mathbf{T}\|) + K(\|\mathbf{T}\|))\big)</annotation></semantics></math></td>
+<td><a href="../pages/t21-l14/p009.md">2.1 сл.10</a></td>
+</tr>
+<tr>
+<td>Петрі-об’єктна модель</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msup><mi>V</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">∥</mo><mi>𝐓</mi><mo stretchy="false" form="postfix">∥</mo><mo>⋅</mo><mi>t</mi><mi>i</mi><mi>m</mi><mi>e</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>𝐓</mi><mo stretchy="false" form="postfix">∥</mo><mi>/</mi><mi>q</mi><mo>+</mo><msup><mi>K</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>𝐓</mi><mo stretchy="false" form="postfix">∥</mo><mi>/</mi><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="postfix">∥</mo><mi>𝐓</mi><mo stretchy="false" form="postfix">∥</mo><mi>/</mi><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msup><mi>q</mi><mn>2</mn></msup><mo>+</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O\big(V^2\|\mathbf{T}\|\cdot time\cdot(\|\mathbf{T}\|/q + K^2(\|\mathbf{T}\|/q) + K(\|\mathbf{T}\|/q) + q^2 + q)\big)</annotation></semantics></math></td>
+<td><a href="../pages/t21-l14/p009.md">2.1 сл.10</a></td>
+</tr>
+</tbody>
+</table>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+— середня кількість активних каналів,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+— середня кількість конфліктних переходів,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+— кількість об’єктів.</p>
+<h2 id="вихідні-характеристики-моделей">8. Вихідні характеристики
+моделей</h2>
+<p><strong>Середнє, зважене за часом</strong> (універсальна форма)</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>X</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>k</mi></msub><mo>⋅</mo><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>k</mi></msub></mrow><msub><mi>T</mi><mrow><mi>s</mi><mi>i</mi><mi>m</mi></mrow></msub></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>T</mi><mrow><mi>s</mi><mi>i</mi><mi>m</mi></mrow></msub><mo>=</mo><mo>∑</mo><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\bar{X} = \frac{\sum\limits_{k=1}^{n} x_k \cdot \Delta t_k}{T_{sim}}, \qquad T_{sim} = \sum\Delta t_k</annotation></semantics></math></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Характеристика</th>
+<th>Формула</th>
+<th>Джерело</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>середня довжина черги</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo>∑</mo><msub><mi>q</mi><mi>k</mi></msub><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>k</mi></msub></mrow><msub><mi>T</mi><mrow><mi>s</mi><mi>i</mi><mi>m</mi></mrow></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">Q = \dfrac{\sum q_k \Delta t_k}{T_{sim}}</annotation></semantics></math></td>
+<td><a href="../pages/t17-l7/p012.md">1.7 сл.13</a></td>
+</tr>
+<tr>
+<td>середній час очікування</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo>∑</mo><msub><mi>M</mi><mrow><mi>q</mi><mi>u</mi><mi>e</mi><mi>u</mi><mi>e</mi></mrow></msub><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>k</mi></msub></mrow><mi>N</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">W = \dfrac{\sum M_{queue}\Delta t_k}{N}</annotation></semantics></math></td>
+<td><a href="../pages/t17-l7/p027.md">1.7 сл.28</a></td>
+</tr>
+<tr>
+<td>частка відмов</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><msub><mi>N</mi><mn>0</mn></msub><mrow><msub><mi>N</mi><mn>0</mn></msub><mo>+</mo><msub><mi>N</mi><mn>1</mn></msub></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">P = \dfrac{N_0}{N_0+N_1}</annotation></semantics></math></td>
+<td><a href="../pages/t17-l7/p012.md">1.7 сл.13, 35</a></td>
+</tr>
+<tr>
+<td>середнє завантаження ресурсу</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>n</mi><mo>−</mo><mstyle displaystyle="true"><mfrac><mrow><mo>∑</mo><msub><mi>M</mi><mrow><mi>f</mi><mi>r</mi><mi>e</mi><mi>e</mi></mrow></msub><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>k</mi></msub></mrow><msub><mi>T</mi><mrow><mi>s</mi><mi>i</mi><mi>m</mi></mrow></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">L = n - \dfrac{\sum M_{free}\Delta t_k}{T_{sim}}</annotation></semantics></math></td>
+<td><a href="../pages/t17-l7/p019.md">1.7 сл.20</a></td>
+</tr>
+<tr>
+<td>середній запас</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo>∑</mo><msub><mi>y</mi><mi>k</mi></msub><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>k</mi></msub></mrow><msub><mi>T</mi><mrow><mi>s</mi><mi>i</mi><mi>m</mi></mrow></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">Y = \dfrac{\sum y_k\Delta t_k}{T_{sim}}</annotation></semantics></math></td>
+<td><a href="../pages/t17-l7/p034.md">1.7 сл.35</a></td>
+</tr>
+<tr>
+<td>виручка</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>p</mi><mi>r</mi><mi>o</mi><mi>f</mi><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>M</mi><mrow><mi>l</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">M_{profit} - M_{loss}</annotation></semantics></math></td>
+<td><a href="../pages/t17-l7/p027.md">1.7 сл.28</a></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+і
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+мають <strong>той самий чисельник</strong>, різні знаменники (формула
+Літтла).</p>
+</blockquote>
+<h2 id="факторний-експеримент-4.1">9. Факторний експеримент — <a
+href="#ref-factorial">4.1</a></h2>
+<p><strong>Нормалізація</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><msub><mi>X</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub></mrow><msub><mi mathvariant="normal">Δ</mi><mi>i</mi></msub></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>X</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi mathvariant="normal">max</mi></mrow></msub><mo>+</mo><msub><mi>X</mi><mrow><mi>i</mi><mi mathvariant="normal">min</mi></mrow></msub></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mi mathvariant="normal">Δ</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi mathvariant="normal">max</mi></mrow></msub><mo>−</mo><msub><mi>X</mi><mrow><mi>i</mi><mi mathvariant="normal">min</mi></mrow></msub></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">x_i = \frac{X_i - X_{i0}}{\Delta_i},\quad
+X_{i0} = \frac{X_{i\max}+X_{i\min}}{2},\quad
+\Delta_i = \frac{X_{i\max}-X_{i\min}}{2}</annotation></semantics></math></p>
+<p><strong>Коефіцієнти регресії</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>b</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>y</mi><mi>i</mi></msub><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub></mrow><mi>N</mi></mfrac></mrow></menclose><annotation encoding="application/x-tex">\boxed{b_k = \frac{\sum_i y_i x_{ik}}{N}}</annotation></semantics></math></p>
+<p><strong>Кількість прогонів</strong></p>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Формула</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>нерівність Чебишева</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">p = \dfrac{\sigma^2}{\varepsilon^2(1-\beta)}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>ЦГТ</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mi>σ</mi><mn>2</mn></msup><msubsup><mi>t</mi><mi>φ</mi><mn>2</mn></msubsup></mrow><msup><mi>ε</mi><mn>2</mn></msup></mfrac></mstyle></mrow><annotation encoding="application/x-tex">p = \dfrac{\sigma^2 t_\varphi^2}{\varepsilon^2}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Статистична обробка</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Крок</th>
+<th>Формула</th>
+<th>Критерій</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>середні / дисперсії</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>j</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>p</mi></mfrac><mo>∑</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">y_j = \frac1p\sum y_{ji}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>j</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>y</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">D_j = \frac{1}{p-1}\sum(y_{ji}-y_j)^2</annotation></semantics></math></td>
+<td></td>
+</tr>
+<tr>
+<td>однорідність</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><msub><mi>D</mi><mi mathvariant="normal">max</mi></msub><mi>/</mi><msub><mi>D</mi><mi mathvariant="normal">Σ</mi></msub></mrow><annotation encoding="application/x-tex">G = D_{\max}/D_\Sigma</annotation></semantics></math></td>
+<td><strong>Кочрена</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>&lt;</mo><msub><mi>G</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub></mrow><annotation encoding="application/x-tex">G&lt;G_{кр}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>значущість</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>j</mi></msub><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">∥</mo><msqrt><mrow><mi>N</mi><mi>p</mi><mi>/</mi><mi>D</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">t_j = \|b_j\|\sqrt{Np/D}</annotation></semantics></math></td>
+<td><strong>Стьюдента</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>j</mi></msub><mo>&gt;</mo><msub><mi>t</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub></mrow><annotation encoding="application/x-tex">t_j&gt;t_{кр}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>адекватність</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>а</mi><mi>д</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>N</mi><mo>−</mo><mi>d</mi></mrow></mfrac><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msubsup><mi>y</mi><mi>i</mi><mrow><mi>р</mi><mi>е</mi><mi>г</mi></mrow></msubsup><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">D_{ад} = \frac{1}{N-d}\sum(y_i-y_i^{рег})^2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><msub><mi>D</mi><mrow><mi>а</mi><mi>д</mi></mrow></msub><mi>/</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">F = D_{ад}/D</annotation></semantics></math></td>
+<td><strong>Фішера</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>&lt;</mo><msub><mi>F</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub></mrow><annotation encoding="application/x-tex">F&lt;F_{кр}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Дисперсійний аналіз</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>+</mo><msub><mi>δ</mi><mi>j</mi></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mo>=</mo><mfrac><msub><mi>d</mi><mrow><mi>ф</mi><mi>а</mi><mi>к</mi><mi>т</mi></mrow></msub><msub><mi>d</mi><mrow><mi>з</mi><mi>а</mi><mi>л</mi><mi>и</mi><mi>ш</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">y_{ij} = \bar{y} + \delta_j + \varepsilon_{ij}, \qquad
+F = \frac{d_{факт}}{d_{залиш}}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi>ф</mi><mi>а</mi><mi>к</mi><mi>т</mi></mrow></msub><mo>=</mo><mi>p</mi><munder><mo>∑</mo><mi>j</mi></munder><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>d</mi><mrow><mi>з</mi><mi>а</mi><mi>л</mi><mi>и</mi><mi>ш</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mn>1</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mn>2</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">d_{факт} = p\sum_j(\bar{y}_j-\bar{y})^2, \qquad
+d_{залиш} = \frac{\sum(y_{i1}-\bar{y}_1)^2+\sum(y_{i2}-\bar{y}_2)^2}{2(p-1)}</annotation></semantics></math></p>
+<blockquote>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>&gt;</mo><msub><mi>F</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub></mrow><annotation encoding="application/x-tex">F &gt; F_{кр}</annotation></semantics></math>
+→ вплив фактора <strong>значимий</strong>. (Увага: у перевірці
+<strong>адекватності</strong> висновок протилежний — там хочемо
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>&lt;</mo><msub><mi>F</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub></mrow><annotation encoding="application/x-tex">F &lt; F_{кр}</annotation></semantics></math>.)</p>
+</blockquote>
+<h1 id="algorithms">Алгоритми курсу</h1>
+<h2 id="алгоритм-імітації-стохастичної-мережі-петрі">1. Алгоритм
+імітації стохастичної мережі Петрі</h2>
+<p>Джерело: <a href="../pages/t19-l11/p010.md">Лекція 11, сл.11</a></p>
+<pre><code>S ← S(t0)                       # початковий стан
+S ← (D⁻)^m (S)                  # початковий вхід маркерів
+n ← 1
+while t_n &lt; timeModeling:
+    t_n ← min_T min_q [E_T]_q   # 1. просунути час до найближчої події
+    S ← D⁺(S)                   # 2. вихід маркерів з переходів
+    repeat:                     # 3. вхід маркерів, доки можливо
+        Ψ  ← {T | Z(T, t_n) = 1}
+        Ψ&#39; ← вирішити_конфлікт(Ψ)
+        S  ← D⁻(S, Ψ&#39;)
+    until ⋁_T Z(T, t_n) = 0
+    n ← n + 1</code></pre>
+<p><strong>Три деталі, які легко зіпсувати:</strong></p>
+<ol type="1">
+<li><strong>Порядок
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>+</mo></msup><annotation encoding="application/x-tex">D^{+}</annotation></semantics></math>
+перед
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>−</mo></msup><annotation encoding="application/x-tex">D^{-}</annotation></semantics></math>.</strong>
+Спочатку всі переходи, чий час настав, віддають маркери; лише потім
+відбувається захоплення. Інакше маркер, що щойно вийшов, міг би бути
+захоплений у тому самому такті непередбачувано.</li>
+<li><strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>D</mi><mo>−</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">(D^{-})^m</annotation></semantics></math>
+— це цикл, а не один крок.</strong> Повторювати, доки
+<strong>жоден</strong> перехід більше не запускається.</li>
+<li><strong>Початковий крок без
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>+</mo></msup><annotation encoding="application/x-tex">D^{+}</annotation></semantics></math></strong>
+— на старті запланованих подій ще немає.</li>
+</ol>
+<h2 id="алгоритм-імітації-петрі-обєктної-моделі">2. Алгоритм імітації
+Петрі-об’єктної моделі</h2>
+<p>Джерело: <a href="../pages/t21-l14/p005.md">Лекція 14, сл.6</a></p>
+<pre><code>1. Формувати список Петрі-об&#39;єктів
+2. Для всіх об&#39;єктів: (D⁻)^m            [input()]
+3. Доки не досягнутий момент завершення моделювання:
+     3.1. Просунути час у момент найближчої події   [eventMin()]
+     3.2. Визначити список конфліктних об&#39;єктів
+          та вибрати об&#39;єкт із нього                [doConflikt(), SortObj()]
+     3.3. Для вибраного об&#39;єкта: (D⁻)^m ∘ D⁺        [output(), input(), doT()]
+     3.4. Для всіх інших об&#39;єктів: (D⁻)^m           [input()]
+4. Вивести результати моделювання</code></pre>
+<p><strong>Крок 3.4 обов’язковий.</strong> Навіть якщо в об’єкті не було
+події, він мусить спробувати <code>input()</code> — маркери могли
+з’явитись у його <strong>спільних позиціях</strong> через дії вибраного
+об’єкта.</p>
+<h2 id="побудова-дерева-досяжності">3. Побудова дерева досяжності</h2>
+<p>Джерело: <a href="../pages/t19-l9/p020.md">Лекція 9, сл.21</a></p>
+<pre><code>корінь ← M0
+черга ← [M0]
+while черга не порожня:
+    M ← черга.pop()
+    if M — дублююче (вже є в дереві):  позначити, не розгортати
+    if жоден перехід не запускається:  позначити ТЕРМІНАЛЬНЕ
+    for кожного запускного T:
+        M&#39; ← M + a·v_T
+        # правило омега:
+        if на шляху до M&#39; є M&#39;&#39; таке, що
+           M&#39;&#39;_j &lt; M&#39;_j і M&#39;&#39;_i ≤ M&#39;_i для всіх i ≠ j:
+              M&#39;_j ← ω
+        додати M&#39; у дерево, черга.push(M&#39;)</code></pre>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>,
+одного разу з’явившись, <strong>не зникає</strong>: додавання чи
+віднімання від нескінченності є нескінченність.</p>
+<h2 id="аналіз-властивостей-мережі">4. Аналіз властивостей мережі</h2>
+<p>Джерело: <a href="../pages/t19-l9/p026.md">Лекція 9, сл.27</a></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Властивість</th>
+<th>Матричний підхід</th>
+<th>Дерево досяжності</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-обмеженість</td>
+<td>не досліджується</td>
+<td>необхідна і достатня умова</td>
+</tr>
+<tr>
+<td>зберігання</td>
+<td>необхідна і достатня умова</td>
+<td>необхідна і достатня умова</td>
+</tr>
+<tr>
+<td>досяжність</td>
+<td>тільки <strong>необхідна</strong> умова</td>
+<td>послідовність переходів невідома</td>
+</tr>
+<tr>
+<td>активність</td>
+<td><strong>не досліджується</strong></td>
+<td><strong>не досліджується</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Практичний порядок дій для власної моделі:</strong></p>
+<pre><code>1. Перевірити коректність конструювання:
+   ∀T: •T ≠ ∅ ∧ T• ≠ ∅
+2. Знайти S-інваріант (a^T w = 0, w &gt; 0):
+   є → модель нічого не втрачає
+3. Знайти T-інваріант (a v = 0, v &gt; 0):
+   є → модель повертається у вихідний стан
+4. За потреби — дерево досяжності для обмеженості</code></pre>
+<h2 id="статистична-обробка-факторного-експерименту">5. Статистична
+обробка факторного експерименту</h2>
+<p>Джерело: <a href="../pages/t41-l16/p012.md">Лекція 16, сл.13–18</a>,
+довідник: <a href="#ref-factorial">factorial-experiment.md</a></p>
+<pre><code>1. Нормалізувати фактори:  x_i = (X_i − X_i0) / Δ_i
+2. Скласти матрицю планування 2^n (стовпці взаємодій = добутки знаків)
+3. Для кожного рядка: p прогонів → y_j, D_j
+4. Кочрен:   G = D_max / D_Σ ;  G &lt; G_кр → експеримент відтворюваний
+             D = D_Σ / N
+5. Коефіцієнти:  b_k = Σ x_ik·y_i / N
+6. Стьюдент: t_j = |b_j|·sqrt(N·p / D) ;  t_j &lt; t_кр → ВИКРЕСЛИТИ доданок
+7. Фішер:    D_ад = Σ(y_i − y_i^рег)² / (N − d) ;  F = D_ад / D
+             F &lt; F_кр → рівняння адекватне</code></pre>
+<h2 id="метод-найшвидшого-підйому-оптимізація">6. Метод найшвидшого
+підйому (оптимізація)</h2>
+<p>Джерело: <a href="../pages/t42-l17/p001.md">Лекція 17, сл.2</a></p>
+<pre><code>X ← початкова точка
+repeat:
+    поставити факторний план 2^n навколо X
+    обчислити рівняння регресії → коефіцієнти b_i
+    напрямок ← (b_1, b_2, ..., b_n)      # градієнт
+    рухатись уздовж напрямку, доки відгук зростає
+    X ← нова точка
+until крок не дає приросту</code></pre>
+<h2 id="генетичний-алгоритм-еволюційна-стратегія">7. Генетичний алгоритм
+(еволюційна стратегія)</h2>
+<p>Джерело: <a href="../pages/t42-l17/p007.md">Лекція 17, сл.8</a></p>
+<pre><code>популяція ← {A_1, ..., A_20}          # A = (r_1, g_1, ..., r_n, g_n)
+repeat:
+    for A у популяції:
+        y_A ← ІМІТАЦІЙНА_МОДЕЛЬ(A)     # функція пристосованості
+    сортувати за y
+    знищити гіршу половину → {A_1, ..., A_10}
+    for пар (A^(j), A^(k)):
+        A^(m) ← кросовер(A^(j), A^(k))
+        A^(m) ← мутація(A^(m))          # A + ξ покомпонентно
+        додати A^(m) у популяцію
+until збіжність</code></pre>
+<p><strong>Емпірична збіжність</strong> (<a
+href="../pages/t42-l17/p011.md">сл.12</a>): сума 5438 → 2979 → 1387 →
+139 за 5 поколінь; після 3–5 поколінь покращення різко сповільнюється —
+це і є критерій зупинки.</p>
+<h1 id="glossary">Глосарій курсу</h1>
+<h2 id="базові-елементи-мережі-петрі">Базові елементи мережі Петрі</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Термін</th>
+<th>Означення</th>
+<th>Джерело</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Позиція</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>)</td>
+<td>коло; позначає <strong>умову</strong></td>
+<td><a href="../pages/t17-l6/p005.md">1.7 сл.6</a></td>
+</tr>
+<tr>
+<td><strong>Перехід</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>)</td>
+<td>вертикальна риска; позначає <strong>подію</strong></td>
+<td><a href="../pages/t17-l6/p005.md">1.7 сл.6</a></td>
+</tr>
+<tr>
+<td><strong>Дуга</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>)</td>
+<td>стрілка позиція→перехід або перехід→позиція</td>
+<td><a href="../pages/t17-l6/p005.md">1.7 сл.6</a></td>
+</tr>
+<tr>
+<td><strong>Маркер</strong></td>
+<td>крапка або число в позиції; виконання умови</td>
+<td><a href="../pages/t17-l6/p005.md">1.7 сл.6</a></td>
+</tr>
+<tr>
+<td><strong>Маркування</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐌</mi><annotation encoding="application/x-tex">\mathbf{M}</annotation></semantics></math>)</td>
+<td>вектор кількостей маркерів у всіх позиціях</td>
+<td><a href="../pages/t19-l9/p002.md">1.9 сл.3</a></td>
+</tr>
+<tr>
+<td><strong>Кратність дуги</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>)</td>
+<td>число над дугою; скільки маркерів проходить</td>
+<td><a href="../pages/t17-l6/p022.md">1.7 сл.23</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="правила-поведінки">Правила поведінки</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Термін</th>
+<th>Означення</th>
+<th>Джерело</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Умова запуску</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>P</mi><mo>∈</mo><msup><mrow></mrow><mo>•</mo></msup><mi>T</mi><mo>:</mo><mspace width="0.222em"></mspace><msub><mi>M</mi><mi>P</mi></msub><mo>≥</mo><msub><mi>W</mi><mrow><mi>P</mi><mo>,</mo><mi>T</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\forall P \in {}^{\bullet}T:\ M_P \ge W_{P,T}</annotation></semantics></math></td>
+<td><a href="../pages/t18-l10/p003.md">1.8 сл.4</a></td>
+</tr>
+<tr>
+<td><strong>Вхід маркерів</strong></td>
+<td>вилучення з усіх вхідних позицій
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>−</mo></msup><annotation encoding="application/x-tex">D^{-}</annotation></semantics></math>)</td>
+<td><a href="../pages/t18-l10/p004.md">1.8 сл.5</a></td>
+</tr>
+<tr>
+<td><strong>Вихід маркерів</strong></td>
+<td><strong>додавання</strong> в усі вихідні позиції
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>+</mo></msup><annotation encoding="application/x-tex">D^{+}</annotation></semantics></math>)</td>
+<td><a href="../pages/t18-l10/p005.md">1.8 сл.6</a></td>
+</tr>
+<tr>
+<td><strong>Конфлікт</strong></td>
+<td>переходи мають <strong>спільну вхідну позицію</strong>, маркерів не
+вистачає на всіх</td>
+<td><a href="../pages/t17-l6/p017.md">1.7 сл.18</a></td>
+</tr>
+<tr>
+<td><strong>Багатоканальний перехід</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+каналів = позиція ресурсу з
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+маркерами</td>
+<td><a href="../pages/t17-l6/p024.md">1.7 сл.25</a></td>
+</tr>
+<tr>
+<td><strong>Часова затримка</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>T</mi></msub><annotation encoding="application/x-tex">R_T</annotation></semantics></math>)</td>
+<td>час між входом і виходом маркерів; робить перехід невмиттєвим</td>
+<td><a href="../pages/t17-l6/p027.md">1.7 сл.28</a></td>
+</tr>
+<tr>
+<td><strong>Інформаційна дуга</strong></td>
+<td>вхідна дуга, вздовж якої маркери <strong>не
+вилучаються</strong></td>
+<td><a href="../pages/t17-l7/p046.md">1.7 сл.47</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="стан-стохастичної-мережі">Стан стохастичної мережі</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Термін</th>
+<th>Позначення</th>
+<th>Зміст</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Стан</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐒</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>𝐌</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>𝐄</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{S}(t) = (\mathbf{M}(t), \mathbf{E}(t))</annotation></semantics></math></td>
+<td>маркування + заплановані події</td>
+</tr>
+<tr>
+<td><strong>Список подій переходу</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E_T(t)</annotation></semantics></math></td>
+<td>моменти виходу маркерів;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>∞</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{\infty\}</annotation></semantics></math>
+якщо порожній</td>
+</tr>
+<tr>
+<td><strong>Активні канали</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><msub><mi>E</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">v_T(t) = \|E_T(t)\|</annotation></semantics></math></td>
+<td>скільки маркерів «усередині» переходу</td>
+</tr>
+<tr>
+<td><strong>Розширене маркірування</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝛍</mi><mo>=</mo><mi>𝐌</mi><mo>+</mo><msup><mi>𝐚</mi><mo>+</mo></msup><mi>𝐯</mi></mrow><annotation encoding="application/x-tex">\boldsymbol{\mu} = \mathbf{M} + \mathbf{a}^{+}\mathbf{v}</annotation></semantics></math></td>
+<td>маркери в позиціях <strong>і</strong> в переходах</td>
+</tr>
+<tr>
+<td><strong>Пріоритет</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>T</mi></msub><annotation encoding="application/x-tex">c_T</annotation></semantics></math></td>
+<td>вирішення конфлікту</td>
+</tr>
+<tr>
+<td><strong>Ймовірність запуску</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>T</mi></msub><annotation encoding="application/x-tex">b_T</annotation></semantics></math></td>
+<td>вирішення конфлікту</td>
+</tr>
+</tbody>
+</table>
+<h2 id="властивості-мереж-петрі-1.9">Властивості мереж Петрі — <a
+href="../pages/t19-l9/p012.md">1.9</a></h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Властивість</th>
+<th>Означення</th>
+<th>Як перевірити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Досяжність</strong></td>
+<td>чи існує послідовність запусків з
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐌</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\mathbf{M}_0</annotation></semantics></math>
+у
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>𝐌</mi><mo>′</mo></msup><annotation encoding="application/x-tex">\mathbf{M}&#39;</annotation></semantics></math></td>
+<td>рівняння станів — лише <strong>необхідна</strong> умова; дерево
+досяжності</td>
+</tr>
+<tr>
+<td><strong>Обмеженість</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-обмеженість)</td>
+<td>кількість маркерів у позиції не перевищує
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></td>
+<td>дерево досяжності (відсутність
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td><strong>Зберігання (консервативність)</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∃</mo><mi>𝐰</mi><mo>&gt;</mo><mn>0</mn><mo>:</mo><mspace width="0.222em"></mspace><msup><mi>𝐰</mi><mi>T</mi></msup><mi>𝐌</mi><mo>=</mo><mi>c</mi><mi>o</mi><mi>n</mi><mi>s</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\exists\mathbf{w} &gt; 0:\ \mathbf{w}^{T}\mathbf{M} = const</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝐚</mi><mi>T</mi></msup><mi>𝐰</mi><mo>=</mo><mn>𝟎</mn></mrow><annotation encoding="application/x-tex">\mathbf{a}^{T}\mathbf{w} = \mathbf{0}</annotation></semantics></math>
+(S-інваріант)</td>
+</tr>
+<tr>
+<td><strong>Циклічність</strong></td>
+<td>існує послідовність, що повертає у вихідний стан</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐚</mi><mi>𝐯</mi><mo>=</mo><mn>𝟎</mn></mrow><annotation encoding="application/x-tex">\mathbf{a}\mathbf{v} = \mathbf{0}</annotation></semantics></math>
+(T-інваріант)</td>
+</tr>
+<tr>
+<td><strong>Активність</strong></td>
+<td>рівні 0–4 (Мурата)</td>
+<td>безпосередній аналіз; аналітично <strong>не
+досліджується</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="рівні-активності-1.9-сл.16">Рівні активності — <a
+href="../pages/t19-l9/p015.md">1.9 сл.16</a></h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Рівень</th>
+<th>Означення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>перехід <strong>ніколи</strong> не запускається (мертвий)</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>може бути запущений хоча б <strong>один раз</strong></td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>може бути запущений довільну задану кількість разів
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>може бути запущений <strong>нескінченно</strong> багато разів у
+деякій послідовності</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>активний: запускається з <strong>будь-якого</strong> досяжного
+маркірування</td>
+</tr>
+</tbody>
+</table>
+<h3 id="дерево-досяжності-1.9-сл.21">Дерево досяжності — <a
+href="../pages/t19-l9/p020.md">1.9 сл.21</a></h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Термін</th>
+<th>Означення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Термінальне маркірування</strong></td>
+<td>жоден перехід не запускається</td>
+</tr>
+<tr>
+<td><strong>Дублююче маркірування</strong></td>
+<td>вже зустрічалося в дереві</td>
+</tr>
+<tr>
+<td><strong>Символ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math></strong></td>
+<td>позиція може накопичити <strong>необмежено</strong> багато
+маркерів</td>
+</tr>
+</tbody>
+</table>
+<h2 id="петрі-обєктне-моделювання-2.1">Петрі-об’єктне моделювання — <a
+href="../pages/t21-l12/p007.md">2.1</a></h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Термін</th>
+<th>Означення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Петрі-об’єкт</strong></td>
+<td>об’єкт, що є нащадком <code>PetriSim</code></td>
+</tr>
+<tr>
+<td><strong>Петрі-об’єктна модель</strong></td>
+<td>агрегація Петрі-об’єктів:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi><mo>=</mo><msub><mo>⋃</mo><mi>N</mi></msub><msub><mi>O</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">Model = \bigcup_N O_N</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><strong>Спільна позиція</strong></td>
+<td>позиція, що належить двом об’єктам — обмін маркерами</td>
+</tr>
+<tr>
+<td><strong>Ініціалізація подій</strong></td>
+<td>дуги
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐔</mi><mi>N</mi></msub><annotation encoding="application/x-tex">\mathbf{U}_N</annotation></semantics></math>,
+що з’єднують об’єкт з іншими</td>
+</tr>
+</tbody>
+</table>
+<h2 id="мережі-масового-обслуговування-1.6">Мережі масового
+обслуговування — <a href="../pages/t16-l4/p006.md">1.6</a></h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Термін</th>
+<th>Позначення</th>
+<th>Параметри</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Черга</strong></td>
+<td>прямокутник зі штрихуванням</td>
+<td><code>max</code> — кількість місць (за замовчуванням не
+обмежена)</td>
+</tr>
+<tr>
+<td><strong>СМО</strong></td>
+<td>черга + кола
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub><mi>.</mi><mi>.</mi><msub><mi>D</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">D_1..D_m</annotation></semantics></math></td>
+<td><code>m</code> — пристроїв, <code>max</code>, <code>d</code> —
+затримка</td>
+</tr>
+<tr>
+<td><strong>Розгалуження маршруту</strong></td>
+<td>розгалуження зі ймовірностями</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>p</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum p_j = 1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><strong>Блокування маршруту</strong></td>
+<td>трикутник + штрихова дуга
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(S,t)</annotation></semantics></math></td>
+<td>предикат від стану/часу</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Блокування ≠ відмова.</strong> При відмові запит
+<strong>втрачається</strong>; при блокуванні він
+<strong>залишається</strong> і займає пристрій.</p>
+</blockquote>
+<h2 id="планування-експерименту-4.1">Планування експерименту — <a
+href="#ref-factorial">4.1</a></h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Термін</th>
+<th>Означення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Фактор</strong></td>
+<td>вхідна змінна моделі, яку варіюють</td>
+</tr>
+<tr>
+<td><strong>Відгук</strong></td>
+<td>вихідна змінна моделі</td>
+</tr>
+<tr>
+<td><strong>ПФЕ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>n</mi></msup><annotation encoding="application/x-tex">2^n</annotation></semantics></math></strong></td>
+<td>повний факторний експеримент: усі
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>n</mi></msup><annotation encoding="application/x-tex">2^n</annotation></semantics></math>
+комбінацій рівнів</td>
+</tr>
+<tr>
+<td><strong>Перехідний період</strong></td>
+<td>початкова ділянка прогону, коли відгук ще не вийшов на сталий
+рівень</td>
+</tr>
+<tr>
+<td><strong>Тактичне планування</strong></td>
+<td>визначення кількості прогонів та тривалості одного прогону</td>
+</tr>
+<tr>
+<td><strong>Регресійний аналіз</strong></td>
+<td>дає <strong>кількісну</strong> залежність
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>b</mi><mn>0</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">y = b_0 + b_1x_1 + \dots</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><strong>Дисперсійний аналіз</strong></td>
+<td>дає <strong>якісну</strong> відповідь: впливає / не впливає</td>
+</tr>
+</tbody>
+</table>
+<h2 id="оптимізація-4.2">Оптимізація — <a
+href="../pages/t42-l17/p001.md">4.2</a></h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Термін</th>
+<th>Означення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Метод найшвидшого підйому</strong></td>
+<td>рух уздовж градієнта, заданого коефіцієнтами
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><strong>Еволюційна стратегія</strong></td>
+<td>генетичний алгоритм; імітаційна модель = функція
+пристосованості</td>
+</tr>
+<tr>
+<td><strong>Критерій мінімакс</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>L</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>L</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">}</mo><mo>→</mo><mi mathvariant="normal">min</mi></mrow><annotation encoding="application/x-tex">L = \max\{L_1,\dots,L_n\} \to \min</annotation></semantics></math>
+— критерій справедливості</td>
+</tr>
+<tr>
+<td><strong>ОДЗ</strong></td>
+<td>область допустимих значень параметрів</td>
+</tr>
+</tbody>
+</table>
+<h1 id="ref-petriobj">Бібліотека класів Петрі-об’єктного моделювання
+(<code>PetriObj</code> package)</h1>
+<p>Джерело: Лекція 12 «Формалізм Петрі-об’єктної моделі», слайд 17
+(<code>docs/10 Тема 2.1 .../Лекція 12 Формалізм Петрі-обєктної моделі.pdf#page=17</code>)</p>
+<p>Це API, з яким виконується <strong>комп’ютерний практикум
+7</strong>.</p>
+<h2 id="petriobjmodel-модель-загалом"><code>PetriObjModel</code> —
+модель загалом</h2>
+<table>
+<thead>
+<tr>
+<th>Член</th>
+<th>Сигнатура</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>поле</td>
+<td><code>listObj: ArrayList&lt;PetriSim&gt;</code></td>
+</tr>
+<tr>
+<td>поле</td>
+<td><code>t: double</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>go(double time)</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>sortObj(ArrayList&lt;PetriSim&gt; listObj): ArrayList&lt;PetriSim&gt;</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>getListObj(): ArrayList&lt;PetriSim&gt;</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>setListObj(ArrayList&lt;PetriSim&gt; listObj)</code></td>
+</tr>
+</tbody>
+</table>
+<h2
+id="petrisim-петрі-імітатор-базовий-клас-обєкта"><code>PetriSim</code> —
+Петрі-імітатор (базовий клас об’єкта)</h2>
+<table>
+<thead>
+<tr>
+<th>Член</th>
+<th>Сигнатура</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>поле</td>
+<td><code>net: PetriNet</code></td>
+</tr>
+<tr>
+<td>поле</td>
+<td><code>timeModeling: double</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>doT()</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>input()</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>output()</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>doStatistica()</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="petrinet-мережа-петрі"><code>PetriNet</code> — мережа Петрі</h2>
+<table>
+<thead>
+<tr>
+<th>Член</th>
+<th>Сигнатура</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>поле</td>
+<td><code>name: String</code></td>
+</tr>
+<tr>
+<td>поле</td>
+<td><code>ListP: PetriP[]</code></td>
+</tr>
+<tr>
+<td>поле</td>
+<td><code>listT: PetriT[]</code></td>
+</tr>
+<tr>
+<td>поле</td>
+<td><code>listIn: ArcIn[]</code></td>
+</tr>
+<tr>
+<td>поле</td>
+<td><code>listOut: ArcOut[]</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>getListP(): PetriP[]</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>getListT(): PetriT[]</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="petrip-позиція"><code>PetriP</code> — позиція</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Член</th>
+<th>Сигнатура</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>поле</td>
+<td><code>name: String</code>, <code>number: int</code>,
+<code>mark: Integer</code>, <code>mean: double</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>decreaseMark(int a)</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>increaseMark(int a)</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>setMark(int a)</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>getMark()</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>mark</code> — поточна кількість маркерів
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>P</mi></msub><annotation encoding="application/x-tex">M_P</annotation></semantics></math>);
+<code>mean</code> — накопичене середнє (для статистики: середня довжина
+черги тощо).</p>
+<h2 id="petrit-перехід"><code>PetriT</code> — перехід</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Зміст</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>String</code></td>
+<td>ім’я</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td><code>int</code></td>
+<td>номер</td>
+</tr>
+<tr>
+<td><code>buffer</code></td>
+<td><code>Integer</code></td>
+<td>скільки маркерів «усередині» переходу</td>
+</tr>
+<tr>
+<td><code>timeServ</code></td>
+<td><code>double</code></td>
+<td>час обслуговування
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>T</mi></msub><annotation encoding="application/x-tex">R_T</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td><code>priority</code></td>
+<td><code>int</code></td>
+<td>пріоритет
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>T</mi></msub><annotation encoding="application/x-tex">c_T</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><code>probability</code></td>
+<td><code>double</code></td>
+<td>ймовірність запуску
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>T</mi></msub><annotation encoding="application/x-tex">b_T</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><code>minTime</code></td>
+<td><code>double</code></td>
+<td>найближчий момент події
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mi>T</mi></msub><annotation encoding="application/x-tex">\tau_T</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td><code>distribution</code></td>
+<td><code>String</code></td>
+<td>закон розподілу затримки</td>
+</tr>
+<tr>
+<td><code>parametr</code></td>
+<td><code>double</code></td>
+<td>параметр розподілу</td>
+</tr>
+<tr>
+<td><code>timeOut</code></td>
+<td><code>ArrayList&lt;Double&gt;</code></td>
+<td>список запланованих подій
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>T</mi></msub><annotation encoding="application/x-tex">E_T</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td><code>inP</code></td>
+<td><code>ArrayList&lt;Integer&gt;</code></td>
+<td>вхідні позиції</td>
+</tr>
+<tr>
+<td><code>inPwithInf</code></td>
+<td><code>ArrayList&lt;Integer&gt;</code></td>
+<td>вхідні позиції з інформаційними дугами</td>
+</tr>
+<tr>
+<td><code>outP</code></td>
+<td><code>ArrayList&lt;Integer&gt;</code></td>
+<td>вихідні позиції</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setDistribution(String s, double parametr)</code></td>
+<td>задати закон розподілу затримки</td>
+</tr>
+<tr>
+<td><code>generateTimeserv(): double</code></td>
+<td>згенерувати випадкову затримку</td>
+</tr>
+<tr>
+<td><code>getMinTime()</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>τ</mi><mi>T</mi></msub><annotation encoding="application/x-tex">\tau_T</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><code>creatInP(Petri_P[] pp, TiesIn[] ties)</code></td>
+<td>побудувати вхідні дуги</td>
+</tr>
+<tr>
+<td><code>creatOutP(Petri_P[] pp, TiesOut[] ties)</code></td>
+<td>побудувати вихідні дуги</td>
+</tr>
+<tr>
+<td><code>condition(PetriP[] pp): boolean</code></td>
+<td>предикат
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z(T,t)</annotation></semantics></math>
+— умова запуску</td>
+</tr>
+<tr>
+<td><code>input(double currentTime)</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>−</mo></msup><annotation encoding="application/x-tex">D^{-}</annotation></semantics></math>
+для цього переходу</td>
+</tr>
+<tr>
+<td><code>output(double currentTime)</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>+</mo></msup><annotation encoding="application/x-tex">D^{+}</annotation></semantics></math>
+для цього переходу</td>
+</tr>
+<tr>
+<td><code>minEvent()</code></td>
+<td>визначити найближчу подію</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Відповідність теорії:</strong> <code>timeOut</code> — це
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E_T(t)</annotation></semantics></math>
+з Лекції 11; <code>condition()</code> — предикат
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>;
+<code>buffer</code> — кількість активних каналів
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>T</mi></msub><annotation encoding="application/x-tex">v_T</annotation></semantics></math>.</p>
+<h2 id="arcin-вхідна-дуга-позиція-перехід"><code>ArcIn</code> — вхідна
+дуга (позиція → перехід)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Член</th>
+<th>Сигнатура</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>поле</td>
+<td><code>numP: Integer</code>, <code>numT: Integer</code>,
+<code>k: Integer</code>, <code>inf: boolean</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>getNumP()</code>, <code>getNumT()</code>,
+<code>setInf(boolean s)</code>, <code>getIsInf()</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>k</code> — кратність дуги
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mrow><mi>P</mi><mo>,</mo><mi>T</mi></mrow></msub><annotation encoding="application/x-tex">W_{P,T}</annotation></semantics></math>).
+<strong><code>inf: boolean</code> — ознака інформаційної дуги</strong>:
+якщо <code>true</code>, маркери перевіряються, але <strong>не
+вилучаються</strong> (множина
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>P</mi><mo>∘</mo></msup><annotation encoding="application/x-tex">P^{\circ}</annotation></semantics></math>
+з Лекції 11).</p>
+<h2 id="arcout-вихідна-дуга-перехід-позиція"><code>ArcOut</code> —
+вихідна дуга (перехід → позиція)</h2>
+<table>
+<thead>
+<tr>
+<th>Член</th>
+<th>Сигнатура</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>поле</td>
+<td><code>numP: Integer</code>, <code>numT: Integer</code>,
+<code>k: Integer</code></td>
+</tr>
+<tr>
+<td>метод</td>
+<td><code>getNumP()</code>, <code>getNumT()</code>,
+<code>getQuantity()</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="funrand-генератори-випадкових-чисел"><code>FunRand</code> —
+генератори випадкових чисел</h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Розподіл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exp(double t)</code></td>
+<td>експоненційний із середнім <code>t</code></td>
+</tr>
+<tr>
+<td><code>unif(double a, double b)</code></td>
+<td>рівномірний на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a; b]</annotation></semantics></math></td>
+</tr>
+<tr>
+<td><code>norm(double a, double s)</code></td>
+<td>нормальний із середнім <code>a</code>, СКВ <code>s</code></td>
+</tr>
+</tbody>
+</table>
+<p>Використовується в <code>PetriT.generateTimeserv()</code>. Зв’язок із
+Темою 1.2 (генератори випадкових чисел) та практикумом 1.</p>
+<h2 id="netlibrary-готові-мережі"><code>NetLibrary</code> — готові
+мережі</h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createNetStudent()</code></td>
+</tr>
+<tr>
+<td><code>createNetDiscipline()</code></td>
+</tr>
+<tr>
+<td><code>createNetDeansOffice()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Фабричні методи, що будують типові мережі — приклади з моделі
+навчального процесу (та сама предметна область, що й «нечитабельна»
+мережа на слайді 6 Лекції 12).</p>
+<h2 id="порядок-побудови-моделі">Порядок побудови моделі</h2>
+<ol type="1">
+<li>Створити масиви <code>PetriP[]</code> та <code>PetriT[]</code>.</li>
+<li>Задати дуги через <code>ArcIn[]</code> / <code>ArcOut[]</code> (або
+<code>creatInP</code> / <code>creatOutP</code>).</li>
+<li>Зібрати <code>PetriNet</code>.</li>
+<li>Успадкувати від <code>PetriSim</code>, перевизначити
+<code>doT()</code> за потреби.</li>
+<li>Додати об’єкти у <code>PetriObjModel.listObj</code>.</li>
+<li>Викликати <code>PetriObjModel.go(timeModeling)</code>.</li>
+</ol>
+<hr />
+<h2 id="джерело-бібліотеки">Джерело бібліотеки</h2>
+<p><strong>GitHub: <a
+href="https://github.com/StetsenkoInna/PetriObjModelPaint"
+class="uri">https://github.com/StetsenkoInna/PetriObjModelPaint</a></strong></p>
+<p>(вказано на слайді 3 Лекції 15 «ПЗ Петрі-об’єктного моделювання»)</p>
+<p>Проєкт містить Javadoc:
+<code>dist/javadoc/PetriObj/PetriSim.html</code>.</p>
+<h2 id="petrisim-за-javadoc-фактичні-сигнатури"><code>PetriSim</code> за
+Javadoc (фактичні сигнатури)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Тип</th>
+<th>Метод і опис</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PetriSim</code></td>
+<td><code>clone()</code></td>
+</tr>
+<tr>
+<td><code>PetriT</code></td>
+<td><code>doConflikt(java.util.ArrayList&lt;PetriT&gt; transitions)</code>
+— <em>solves conflict between transitions given in parametr
+transitions</em></td>
+</tr>
+<tr>
+<td><code>void</code></td>
+<td><code>doStatistics()</code> — <em>calculates mean value of quantity
+of markers in places and quantity of active channels of
+transitions</em></td>
+</tr>
+<tr>
+<td><code>void</code></td>
+<td><code>doStatistics(double dt)</code></td>
+</tr>
+<tr>
+<td><code>void</code></td>
+<td><code>doT()</code> — <em>used for describing other actions
+associated with transition markers output. Such as the output markers
+into the other Petri-object. The method is overridden in
+subclass.</em></td>
+</tr>
+<tr>
+<td><code>void</code></td>
+<td><code>eventMin()</code> — <em>determines the next event and its
+moment</em></td>
+</tr>
+<tr>
+<td><code>java.util.ArrayList&lt;PetriT&gt;</code></td>
+<td><code>findActiveT()</code> — <em>finds the set of transitions for
+which the firing condition is true and sorts it on priority
+value</em></td>
+</tr>
+<tr>
+<td><code>static java.util.Comparator&lt;PetriSim&gt;</code></td>
+<td><code>getComparatorByNum()</code></td>
+</tr>
+<tr>
+<td><code>static java.util.Comparator&lt;PetriSim&gt;</code></td>
+<td><code>getComparatorByPriority()</code></td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td><code>getCurrentTime()</code></td>
+</tr>
+<tr>
+<td><code>PetriT</code></td>
+<td><code>getEventMin()</code></td>
+</tr>
+<tr>
+<td><code>java.lang.String</code></td>
+<td><code>getId()</code></td>
+</tr>
+<tr>
+<td><code>java.util.ArrayList&lt;PetriP&gt;</code></td>
+<td><code>getListPositionsForStatistica()</code></td>
+</tr>
+<tr>
+<td><code>java.lang.String</code></td>
+<td><code>getName()</code></td>
+</tr>
+<tr>
+<td><code>PetriNet</code></td>
+<td><code>getNet()</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="важливі-уточнення-з-javadoc">Важливі уточнення з Javadoc</h3>
+<ul>
+<li>Метод статистики називається
+<strong><code>doStatistics()</code></strong> (не
+<code>doStatistica()</code>, як на діаграмі класів).</li>
+<li><strong><code>findActiveT()</code> вже сортує</strong> знайдені
+переходи за пріоритетом — окремо сортувати не треба.</li>
+<li><strong><code>doT()</code> призначений саме для передачі маркерів в
+інший Петрі-об’єкт</strong> — це офіційна точка розширення для зв’язків
+між об’єктами.</li>
+<li>Є два компаратори — <code>getComparatorByNum()</code> та
+<code>getComparatorByPriority()</code> — для впорядкування списку
+об’єктів (крок 3.2 алгоритму імітації).</li>
+</ul>
+<h2 id="графічний-редактор-discrete-event-simulation-system">Графічний
+редактор — Discrete Event Simulation System</h2>
+<p>Застосунок із трьома вкладками:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Вкладка</th>
+<th>Призначення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Net designer</strong></td>
+<td>побудова мережі Петрі мишею (позиція / перехід / дуга)</td>
+</tr>
+<tr>
+<td><strong>Model designer</strong></td>
+<td>збирання моделі з Петрі-об’єктів</td>
+</tr>
+<tr>
+<td><strong>Experiment designer</strong></td>
+<td>планування серії експериментів</td>
+</tr>
+</tbody>
+</table>
+<p>Меню: <code>File</code>, <code>Edit</code>, <code>Save</code>,
+<code>Animate</code>, <code>Run</code>.</p>
+<p>Нижня панель: <code>Net name</code>, <code>Time start</code>,
+<strong><code>Time modeling</code></strong>,
+<code>Animation speed</code>.</p>
+<h3 id="діалог-transition-parameters">Діалог «Transition
+parameters»</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Група</th>
+<th>Поле</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic parameters</td>
+<td><code>Name</code></td>
+</tr>
+<tr>
+<td><strong>Time delay</strong></td>
+<td><code>Delay mean value</code>; <code>Standard deviation</code>;
+<code>Time delay distribution</code> (випадний список);
+<code>Distribution (parameter name)</code></td>
+</tr>
+<tr>
+<td><strong>Transition priority</strong></td>
+<td><code>Priority value</code>;
+<code>Priority (parameter name)</code></td>
+</tr>
+<tr>
+<td><strong>Activation probability</strong></td>
+<td><code>Probability value</code> (за замовчуванням
+<code>1.0</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Ці поля — прямі відповідники полів <code>PetriT</code>:
+<code>timeServ</code>, <code>distribution</code>, <code>parametr</code>,
+<code>priority</code>, <code>probability</code>.</p>
+<h3 id="готові-мережі-у-списку-редактора">Готові мережі у списку
+редактора</h3>
+<p><code>CreateNetAdmin()</code>,
+<code>CreateNetConsistency(double...)</code>,
+<code>CreateNetFriend()</code>,
+<code>CreateNetFriendUsingCores...</code>,
+<code>CreateNetGenerator2(double...)</code>,
+<code>CreateNetMalware()</code>, <code>CreateNetNewPool()</code>,
+<code>CreateNetTask(double a)</code>, <code>CreateNetTest3()</code>,
+<code>CreateNetTestInfArc()</code>,
+<code>CreateNetTestStatistics()</code>, <code>CreateNetThread3()</code>,
+<code>CreateNetThreadStartAndEnd...</code></p>
+<p><code>CreateNetTestInfArc()</code> — тестова мережа для
+<strong>інформаційних дуг</strong>.</p>
+<h1 id="ref-petrisim">Клас <code>PetriSim</code> — Петрі-імітатор</h1>
+<p>Джерело: Лекція 12 «Формалізм Петрі-об’єктної моделі», слайд 8
+(<code>docs/10 Тема 2.1 .../Лекція 12 Формалізм Петрі-обєктної моделі.pdf#page=8</code>)</p>
+<p>Базовий клас пакета Петрі-об’єктного моделювання.
+<strong>Петрі-об’єкт</strong> — це об’єкт, що є нащадком
+<code>PetriSim</code>.</p>
+<h2 id="поля">Поля</h2>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Призначення (за слайдом)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>String</code></td>
+<td>ім’я об’єкта</td>
+</tr>
+<tr>
+<td><code>Net</code></td>
+<td><code>PetriNet</code></td>
+<td><strong>Мережа Петрі</strong></td>
+</tr>
+<tr>
+<td><code>priority</code></td>
+<td><code>int</code></td>
+<td>пріоритет об’єкта</td>
+</tr>
+<tr>
+<td><code>timeMod</code></td>
+<td><code>double</code></td>
+<td><strong>Час моделювання</strong></td>
+</tr>
+<tr>
+<td><code>eventMin</code></td>
+<td><code>PetriT</code></td>
+<td>перехід, у якому відбудеться найближча подія</td>
+</tr>
+<tr>
+<td><code>timeMin</code></td>
+<td><code>double</code></td>
+<td><strong>Момент часу найближчої події</strong></td>
+</tr>
+<tr>
+<td><code>STOP</code></td>
+<td><code>boolean</code></td>
+<td>ознака зупинки імітації</td>
+</tr>
+<tr>
+<td><code>timeCurr</code></td>
+<td><code>double</code></td>
+<td><strong>Поточний момент часу</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="методи">Методи</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Призначення (за слайдом)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setPriority(int a)</code></td>
+<td>встановити пріоритет</td>
+</tr>
+<tr>
+<td><code>eventMin()</code></td>
+<td>визначити найближчу подію</td>
+</tr>
+<tr>
+<td><code>findActiveT()</code></td>
+<td>знайти переходи, для яких виконана умова запуску
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Ψ</mi><annotation encoding="application/x-tex">\Psi</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td><code>doConflikt(ArrayList&lt;Petri_T&gt; TT)</code></td>
+<td>вирішити конфлікт
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ψ</mi><mo>→</mo><msup><mi mathvariant="normal">Ψ</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\Psi \to \Psi&#39;</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td><code>input()</code></td>
+<td><strong>Вхід маркерів в переходи</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>−</mo></msup><annotation encoding="application/x-tex">D^{-}</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td><code>output()</code></td>
+<td><strong>Вихід маркерів з переходів</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>+</mo></msup><annotation encoding="application/x-tex">D^{+}</annotation></semantics></math>)</td>
+</tr>
+<tr>
+<td><code>doStatistica()</code></td>
+<td><strong>Виконати статистичні обчислення</strong></td>
+</tr>
+<tr>
+<td><code>doT()</code></td>
+<td><strong>Виконати специфічні дії, що відповідають
+переходу</strong></td>
+</tr>
+<tr>
+<td><code>go(double time)</code></td>
+<td><strong>Виконати імітацію до моменту часу
+<code>time</code></strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="відповідність-математичній-моделі">Відповідність математичній
+моделі</h2>
+<p>Клас — пряма реалізація рівнянь станів із Лекції 11:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Математика (Лекція 11)</th>
+<th>Код</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mi>q</mi></msub><mo stretchy="false" form="prefix">[</mo><msub><mi>E</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mo stretchy="false" form="postfix">]</mo><mi>q</mi></msub></mrow><annotation encoding="application/x-tex">\tau_T(t) = \min_q [E_T(t)]_q</annotation></semantics></math></td>
+<td><code>eventMin()</code>, поле <code>timeMin</code></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z(T,t&#39;)</annotation></semantics></math>,
+множина
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Ψ</mi><annotation encoding="application/x-tex">\Psi</annotation></semantics></math></td>
+<td><code>findActiveT()</code></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ψ</mi><mo>→</mo><msup><mi mathvariant="normal">Ψ</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\Psi \to \Psi&#39;</annotation></semantics></math>
+(вирішення конфлікту)</td>
+<td><code>doConflikt(...)</code></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>−</mo></msup><annotation encoding="application/x-tex">D^{-}</annotation></semantics></math></td>
+<td><code>input()</code></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>+</mo></msup><annotation encoding="application/x-tex">D^{+}</annotation></semantics></math></td>
+<td><code>output()</code></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐒</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>D</mi><mo>−</mo></msup><msup><mo stretchy="false" form="postfix">)</mo><mi>m</mi></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>D</mi><mo>+</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>𝐒</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{S}(t_n) = (D^{-})^m(D^{+}(\mathbf{S}(t_{n-1})))</annotation></semantics></math></td>
+<td><code>go(double time)</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>doT()</code> — точка розширення: перевизначається в нащадку,
+щоб додати предметну логіку, якої немає в чистій мережі Петрі.</p>
+<h2 id="петрі-обєктна-модель">Петрі-об’єктна модель</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi><mo>=</mo><munder><mo>⋃</mo><mi>N</mi></munder><msub><mi>O</mi><mi>N</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>O</mi><mi>N</mi></msub><mover><mo>→</mo><mrow><mspace width="0.222em"></mspace><mi>i</mi><mi>n</mi><mi>h</mi><mi>e</mi><mi>r</mi><mi>i</mi><mi>t</mi><mspace width="0.222em"></mspace></mrow></mover><mi>P</mi><mi>e</mi><mi>t</mi><mi>r</mi><mi>i</mi><mi>S</mi><mi>i</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">Model = \bigcup_{N} O_N, \qquad O_N \xrightarrow{\ inherit\ } PetriSim</annotation></semantics></math></p>
+<p>Модель — <strong>агрегація</strong> Петрі-об’єктів. Об’єкти
+з’єднуються <strong>спільними позиціями</strong>.</p>
+<h2 id="помилки-в-джерелі">Помилки в джерелі</h2>
+<ul>
+<li>На слайді 8 підпис методу <code>doT()</code> подано частково
+російською: «Виконати <strong>специфические</strong> дії, що
+відповідають переходу».</li>
+</ul>
+<h1 id="ref-infarc">Інформаційна дуга — довідник</h1>
+<p>Джерело: Лекція 7 «Приклади моделювання мережею Петрі», слайд 48
+(<code>docs/07 Тема 1.7 .../Лекція 7 Приклади моделювання мережею Петрі.pdf#page=48</code>)</p>
+<h2 id="означення">Означення</h2>
+<blockquote>
+<p><strong>Інформаційна дуга</strong> — це дуга, вздовж якої маркери під
+час входу в перехід <strong>НЕ видаляються</strong>.</p>
+<p>Наявність маркерів у вхідній позиції, яка з’єднана з переходом
+інформаційною дугою, <strong>перевіряється</strong>, але при вході
+маркерів в перехід маркери з такої позиції <strong>не
+віднімаються</strong>.</p>
+</blockquote>
+<h2 id="приклад-зі-слайда">Приклад зі слайда</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Позиція з інформаційною дугою</th>
+<th>Позиція зі звичайною дугою</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>До входу маркерів</strong></td>
+<td><strong>1</strong></td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td><strong>Після входу маркерів</strong></td>
+<td><strong>1</strong> ← не змінилась</td>
+<td><strong>2</strong> ← зменшилась на 1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="два-обовязкові-правила">Два обов’язкові правила</h2>
+<blockquote>
+<p><strong>Зауваження 1.</strong> Інформаційною може бути <strong>тільки
+вхідна</strong> дуга.</p>
+<p><strong>Зауваження 2.</strong> Перехід, який має інформаційну дугу,
+<strong>обов’язково</strong> повинен мати звичайну (неінформаційну)
+дугу.</p>
+</blockquote>
+<h3 id="чому-правило-1">Чому правило 1</h3>
+<p>Інформаційна дуга — про <strong>перевірку умови запуску</strong>.
+Вихідні дуги нічого не перевіряють, вони лише додають маркери. Тому
+поняття для них не має сенсу.</p>
+<h3 id="чому-правило-2">Чому правило 2</h3>
+<p>Якби <strong>всі</strong> вхідні дуги переходу були інформаційними,
+жоден маркер не вилучався б. Умова запуску залишалася б виконаною
+<strong>назавжди</strong>, і перехід запускався б нескінченно в один
+момент часу — модель зациклилася б.</p>
+<p><strong>Звичайна дуга гарантує прогрес:</strong> щось таки
+споживається.</p>
+<h2 id="формальний-звязок">Формальний зв’язок</h2>
+<p>У рівняннях стану (Лекція 11) інформаційні позиції утворюють множину
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>P</mi><mo>∘</mo></msup><annotation encoding="application/x-tex">P^{\circ}</annotation></semantics></math>,
+яка <strong>виключається</strong> із суми вилучення:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>P</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>M</mi><mi>P</mi><mo>+</mo></msubsup><mo stretchy="false" form="prefix">(</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>−</mo><munder><mo>∑</mo><mrow><mi>T</mi><mo>∈</mo><msup><mi>P</mi><mo>•</mo></msup><mo>\</mo><msup><mi>P</mi><mo>∘</mo></msup></mrow></munder><msub><mi>W</mi><mrow><mi>P</mi><mo>,</mo><mi>T</mi></mrow></msub><mo>⋅</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_P(t&#39;) = M_P^{+}(t&#39;) - \sum_{T \in P^{\bullet} \setminus P^{\circ}} W_{P,T} \cdot X(T,t&#39;)</annotation></semantics></math></p>
+<p>При цьому в <strong>умові запуску</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><msup><mi>t</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z(T,t&#39;)</annotation></semantics></math>
+такі позиції беруть участь нарівні з рештою:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>P</mi><mo>∈</mo><msup><mrow></mrow><mo>•</mo></msup><mi>T</mi><mo>:</mo><mspace width="0.222em"></mspace><msubsup><mi>M</mi><mi>P</mi><mo>+</mo></msubsup><mo>≥</mo><msub><mi>W</mi><mrow><mi>P</mi><mo>,</mo><mi>T</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\forall P \in {}^{\bullet}T:\ M_P^{+} \ge W_{P,T}</annotation></semantics></math>.</p>
+<h2 id="реалізація-в-бібліотеці-petriobj">Реалізація в бібліотеці
+PetriObj</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Елемент</th>
+<th>Код</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ознака інформаційної дуги</td>
+<td><strong><code>ArcIn.inf: boolean</code></strong></td>
+</tr>
+<tr>
+<td>встановити</td>
+<td><code>ArcIn.setInf(boolean s)</code></td>
+</tr>
+<tr>
+<td>прочитати</td>
+<td><code>ArcIn.getIsInf()</code></td>
+</tr>
+<tr>
+<td>список таких позицій у переході</td>
+<td><code>PetriT.inPwithInf: ArrayList&lt;Integer&gt;</code></td>
+</tr>
+<tr>
+<td>тестова мережа</td>
+<td><code>NetLibrary.CreateNetTestInfArc()</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="де-застосовується-в-курсі">Де застосовується в курсі</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Модель</th>
+<th>Що перевіряється інформаційною дугою</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Регульоване перехрестя</td>
+<td>дозвіл на рух (зелене світло) — світлофор не «витрачається»</td>
+</tr>
+<tr>
+<td>«Маршрутки»</td>
+<td>поріг черги 30 — пасажири не зникають при фіксації втрати</td>
+</tr>
+<tr>
+<td>Планувальник грід-системи</td>
+<td>кількість вільного ресурсу — планувальник читає, не витрачає</td>
+</tr>
+<tr>
+<td>Регулювання знаками</td>
+<td>наявність авто на головній дорозі</td>
+</tr>
+<tr>
+<td>Блокування маршруту в СМО</td>
+<td>заповненість наступної черги
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>j</mi></msub><mo>=</mo><msub><mi>L</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_j = L_{max}</annotation></semantics></math>)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Спільна ознака всіх випадків:</strong> перехід має
+<strong>прочитати стан</strong>, не змінюючи його. Це «датчик», а не
+«споживач».</p>
+</blockquote>
+<h1 id="ref-factorial">Факторний експеримент — довідник методу</h1>
+<p>Джерело: Лекція 16 «Факторний експеримент» (Тема 4.1)</p>
+<h2 id="нормалізація-факторів">1. Нормалізація факторів</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><msub><mi>X</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub></mrow><msub><mi mathvariant="normal">Δ</mi><mi>i</mi></msub></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>X</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi mathvariant="normal">max</mi></mrow></msub><mo>+</mo><msub><mi>X</mi><mrow><mi>i</mi><mi mathvariant="normal">min</mi></mrow></msub></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi mathvariant="normal">Δ</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mrow><mi>i</mi><mi mathvariant="normal">max</mi></mrow></msub><mo>−</mo><msub><mi>X</mi><mrow><mi>i</mi><mi mathvariant="normal">min</mi></mrow></msub></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">x_i = \frac{X_i - X_{i0}}{\Delta_i}, \qquad
+X_{i0} = \frac{X_{i\max} + X_{i\min}}{2}, \qquad
+\Delta_i = \frac{X_{i\max} - X_{i\min}}{2}</annotation></semantics></math></p>
+<p>Після нормалізації кожен фактор набуває значень <strong>−1</strong>
+(мінімум) та <strong>+1</strong> (максимум), що в матриці планування
+позначають «−» і «+».</p>
+<h2 id="матриця-планування-пфе-23">2. Матриця планування ПФЕ
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>3</mn></msup><annotation encoding="application/x-tex">2^3</annotation></semantics></math></h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>3</mn></msup><annotation encoding="application/x-tex">2^3</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>0</mn></msub><annotation encoding="application/x-tex">x_0</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>3</mn></msub><annotation encoding="application/x-tex">x_3</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_1x_2</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">x_1x_3</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><msub><mi>x</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">x_2x_3</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub><msub><mi>x</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">x_1x_2x_3</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>+</td>
+<td>+</td>
+<td>+</td>
+<td>+</td>
+<td>+</td>
+<td>+</td>
+<td>+</td>
+<td>+</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mn>1</mn></msub><annotation encoding="application/x-tex">y_1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>2</td>
+<td>+</td>
+<td>−</td>
+<td>+</td>
+<td>+</td>
+<td>−</td>
+<td>−</td>
+<td>+</td>
+<td>−</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mn>2</mn></msub><annotation encoding="application/x-tex">y_2</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>3</td>
+<td>+</td>
+<td>+</td>
+<td>−</td>
+<td>+</td>
+<td>−</td>
+<td>+</td>
+<td>−</td>
+<td>−</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mn>3</mn></msub><annotation encoding="application/x-tex">y_3</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>4</td>
+<td>+</td>
+<td>−</td>
+<td>−</td>
+<td>+</td>
+<td>+</td>
+<td>−</td>
+<td>−</td>
+<td>+</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mn>4</mn></msub><annotation encoding="application/x-tex">y_4</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>5</td>
+<td>+</td>
+<td>+</td>
+<td>+</td>
+<td>−</td>
+<td>+</td>
+<td>−</td>
+<td>−</td>
+<td>−</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mn>5</mn></msub><annotation encoding="application/x-tex">y_5</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>6</td>
+<td>+</td>
+<td>−</td>
+<td>+</td>
+<td>−</td>
+<td>−</td>
+<td>+</td>
+<td>−</td>
+<td>+</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mn>6</mn></msub><annotation encoding="application/x-tex">y_6</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>7</td>
+<td>+</td>
+<td>+</td>
+<td>−</td>
+<td>−</td>
+<td>−</td>
+<td>−</td>
+<td>+</td>
+<td>+</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mn>7</mn></msub><annotation encoding="application/x-tex">y_7</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>8</td>
+<td>+</td>
+<td>−</td>
+<td>−</td>
+<td>−</td>
+<td>+</td>
+<td>+</td>
+<td>+</td>
+<td>−</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mn>8</mn></msub><annotation encoding="application/x-tex">y_8</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Правило побудови стовпців взаємодій:</strong> знак добутку =
+добуток знаків
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mo>⋅</mo><mi>+</mi><mo>=</mo><mi>+</mi></mrow><annotation encoding="application/x-tex">+\cdot+ = +</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mo>⋅</mo><mi>−</mi><mo>=</mo><mi>−</mi></mrow><annotation encoding="application/x-tex">+\cdot- = -</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>⋅</mo><mi>−</mi><mo>=</mo><mi>+</mi></mrow><annotation encoding="application/x-tex">-\cdot- = +</annotation></semantics></math>).</p>
+<h2 id="рівняння-регресії">3. Рівняння регресії</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>b</mi><mn>0</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><msub><mi>b</mi><mn>3</mn></msub><msub><mi>x</mi><mn>3</mn></msub><mo>+</mo><msub><mi>b</mi><mn>4</mn></msub><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><msub><mi>b</mi><mn>5</mn></msub><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>3</mn></msub><mo>+</mo><msub><mi>b</mi><mn>6</mn></msub><msub><mi>x</mi><mn>2</mn></msub><msub><mi>x</mi><mn>3</mn></msub><mo>+</mo><msub><mi>b</mi><mn>7</mn></msub><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub><msub><mi>x</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">y = b_0 + b_1x_1 + b_2x_2 + b_3x_3 + b_4x_1x_2 + b_5x_1x_3 + b_6x_2x_3 + b_7x_1x_2x_3</annotation></semantics></math></p>
+<h2 id="обчислення-коефіцієнтів">4. Обчислення коефіцієнтів</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mspace width="0.222em"></mspace><msub><mi>b</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>y</mi><mi>i</mi></msub><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub></mrow><mi>N</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>N</mi><mo>−</mo><mn>1</mn><mspace width="0.222em"></mspace></mrow></menclose><annotation encoding="application/x-tex">\boxed{\ b_k = \frac{\sum\limits_i y_i x_{ik}}{N}, \qquad k = 0, \dots, N-1\ }</annotation></semantics></math></p>
+<p>де
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+— кількість дослідів
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">N = 2^n</annotation></semantics></math>
+для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+факторів).</p>
+<p><strong>Практично:</strong> взяти стовпець знаків потрібного ефекту,
+застосувати ці знаки до значень
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>,
+скласти й поділити на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>.</p>
+<h2 id="інтерпретація-коефіцієнтів">5. Інтерпретація коефіцієнтів</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Ознака</th>
+<th>Висновок</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>b</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">∥</mo></mrow><annotation encoding="application/x-tex">\|b_k\|</annotation></semantics></math>
+велике</td>
+<td>фактор (чи взаємодія) <strong>сильно впливає</strong> на відгук</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><msub><mi>b</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">∥</mo><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\|b_k\| \approx 0</annotation></semantics></math></td>
+<td>фактор <strong>майже не впливає</strong></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>k</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b_k &gt; 0</annotation></semantics></math></td>
+<td>зростання фактора <strong>збільшує</strong> відгук</td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>k</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b_k &lt; 0</annotation></semantics></math></td>
+<td>зростання фактора <strong>зменшує</strong> відгук</td>
+</tr>
+</tbody>
+</table>
+<h2 id="тактичне-планування">6. Тактичне планування</h2>
+<h3 id="кількість-прогонів">Кількість прогонів</h3>
+<p><strong>За нерівністю Чебишева:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><msup><mi>ε</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">p = \frac{\sigma^2}{\varepsilon^2 (1 - \beta)}</annotation></semantics></math></p>
+<p>де
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>
+— дисперсія відгуку моделі,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
+— довірча ймовірність,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+— точність вимірювання відгуку.</p>
+<p><strong>За центральною граничною теоремою:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>⋅</mo><msubsup><mi>t</mi><mi>φ</mi><mn>2</mn></msubsup></mrow><msup><mi>ε</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">p = \frac{\sigma^2 \cdot t_\varphi^2}{\varepsilon^2}</annotation></semantics></math></p>
+<p>де
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>φ</mi></msub><annotation encoding="application/x-tex">t_\varphi</annotation></semantics></math>
+— аргумент функції Лапласа.</p>
+<h3 id="порівняння-оцінок-beta-095-t_varphi-196">Порівняння оцінок
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>95</mn></mrow><annotation encoding="application/x-tex">\beta = 0{,}95</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>φ</mi></msub><mo>=</mo><mn>1</mn><mo>,</mo><mn>96</mn></mrow><annotation encoding="application/x-tex">t_\varphi = 1{,}96</annotation></semantics></math>)</h3>
+<table>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></th>
+<th>Чебишев</th>
+<th>ЦГТ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></td>
+<td>20</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sigma/2</annotation></semantics></math></td>
+<td>80</td>
+<td><strong>15</strong></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\sigma/4</annotation></semantics></math></td>
+<td>320</td>
+<td><strong>61</strong></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">\sigma/6</annotation></semantics></math></td>
+<td>720</td>
+<td><strong>138</strong></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">\sigma/8</annotation></semantics></math></td>
+<td>1280</td>
+<td><strong>246</strong></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">\sigma/10</annotation></semantics></math></td>
+<td>2000</td>
+<td><strong>384</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Висновок:</strong> оцінка за ЦГТ у ~5 разів
+<strong>менша</strong>. Нерівність Чебишева дає надто песимістичну
+(завищену) оцінку, бо не використовує припущення про нормальність. На
+практиці користуються ЦГТ.</p>
+<p><strong>Ціна точності квадратична:</strong> підвищення точності
+вдесятеро
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>→</mo><mi>σ</mi><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">\sigma \to \sigma/10</annotation></semantics></math>)
+вимагає у ~100 разів більше прогонів (4 → 384).</p>
+</blockquote>
+<h3 id="тривалість-одного-прогону-перехідний-період">Тривалість одного
+прогону — перехідний період</h3>
+<p>Модель на початку прогону перебуває у <strong>перехідному
+періоді</strong>, коли значення відгуку ще не вийшло на сталий рівень.
+Щоб зменшити його вплив:</p>
+<ul>
+<li>вибирають такі <strong>початкові умови</strong> моделі, що зменшують
+її перехідний період;</li>
+<li><strong>вилучають значення перехідного періоду</strong> при
+обчисленні середнього значення відгуку;</li>
+<li>використовують такі <strong>тривалі прогони</strong>, щоб кількість
+даних, що потрапили в перехідний період, була незначною у порівнянні з
+кількістю даних сталого стану.</li>
+</ul>
+<h2 id="порядок-роботи">7. Порядок роботи</h2>
+<ol type="1">
+<li>Обрати фактори
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>i</mi></msub><annotation encoding="application/x-tex">X_i</annotation></semantics></math>
+та їхні рівні
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>i</mi><mi mathvariant="normal">min</mi></mrow></msub><annotation encoding="application/x-tex">X_{i\min}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>i</mi><mi mathvariant="normal">max</mi></mrow></msub><annotation encoding="application/x-tex">X_{i\max}</annotation></semantics></math>.</li>
+<li>Нормалізувати за формулами п.1.</li>
+<li>Скласти матрицю планування
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>n</mi></msup><annotation encoding="application/x-tex">2^n</annotation></semantics></math>.</li>
+<li>Для кожного рядка виконати
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+прогонів імітації, усереднити →
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">y_i</annotation></semantics></math>.</li>
+<li>Обчислити
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>k</mi></msub><annotation encoding="application/x-tex">b_k</annotation></semantics></math>
+за формулою п.4.</li>
+<li>Записати рівняння регресії, зробити висновки за п.5.</li>
+</ol>
+<hr />
+<h1
+id="статистична-обробка-результатів-факторного-експерименту">Статистична
+обробка результатів факторного експерименту</h1>
+<p>Повний worked example: Лекція 16, слайди 12–20. Позначення:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+— кількість прогонів,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+— кількість експериментів (рядків матриці). У прикладі
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">p = 4</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">N = 8</annotation></semantics></math>.</p>
+<h2 id="крок-1.-середні-та-дисперсії-по-рядках">Крок 1. Середні та
+дисперсії по рядках</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>j</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>p</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><msub><mi>y</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mi>j</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>y</mi><mi>j</mi></msub><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y_j = \frac{1}{p}\sum_{i=1}^{p} y_{ji}, \qquad
+D_j = \frac{1}{p-1}\sum_{i=1}^{p}\big(y_{ji} - y_j\big)^2</annotation></semantics></math></p>
+<h2 id="крок-2.-однорідність-дисперсій-критерій-кочрена">Крок 2.
+Однорідність дисперсій — критерій Кочрена</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mfrac><msub><mi>D</mi><mi mathvariant="normal">max</mi></msub><msub><mi>D</mi><mi mathvariant="normal">Σ</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">G = \frac{D_{\max}}{D_{\Sigma}}</annotation></semantics></math></p>
+<p>Порівняти з
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub><annotation encoding="application/x-tex">G_{кр}</annotation></semantics></math>
+з таблиці (рівень значимості
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>05</mn></mrow><annotation encoding="application/x-tex">\alpha = 0{,}05</annotation></semantics></math>;
+рядок
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+= кількість експериментів
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>;
+стовпець
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+= кількість прогонів − 1).</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>&lt;</mo><msub><mi>G</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub></mrow><annotation encoding="application/x-tex">G &lt; G_{кр}</annotation></semantics></math>
+→ <strong>експеримент відтворюваний</strong>, дисперсії однорідні.</li>
+<li>Тоді оцінка дисперсії генеральної сукупності:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><msub><mi>D</mi><mi mathvariant="normal">Σ</mi></msub><mi>N</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">D = \dfrac{D_\Sigma}{N}</annotation></semantics></math></li>
+</ul>
+<h3 id="таблиця-критерію-кочрена-alpha-005">Таблиця критерію Кочрена
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>05</mn></mrow><annotation encoding="application/x-tex">\alpha = 0{,}05</annotation></semantics></math>)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∖</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">k \backslash f</annotation></semantics></math></th>
+<th>1</th>
+<th>3</th>
+<th>6</th>
+<th>10</th>
+<th>16</th>
+<th>36</th>
+<th>144</th>
+<th>∞</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0,9985</td>
+<td>0,9392</td>
+<td>0,8534</td>
+<td>0,7880</td>
+<td>0,7341</td>
+<td>0,6602</td>
+<td>0,5813</td>
+<td>0,5000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0,9669</td>
+<td>0,7977</td>
+<td>0,6771</td>
+<td>0,6025</td>
+<td>0,5466</td>
+<td>0,4748</td>
+<td>0,4031</td>
+<td>0,3333</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0,9065</td>
+<td>0,6841</td>
+<td>0,5598</td>
+<td>0,4884</td>
+<td>0,4366</td>
+<td>0,3720</td>
+<td>0,3093</td>
+<td>0,2500</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0,8412</td>
+<td>0,5981</td>
+<td>0,4783</td>
+<td>0,4118</td>
+<td>0,3645</td>
+<td>0,3066</td>
+<td>0,2513</td>
+<td>0,2000</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0,7808</td>
+<td>0,5321</td>
+<td>0,4184</td>
+<td>0,3568</td>
+<td>0,3135</td>
+<td>0,2612</td>
+<td>0,2129</td>
+<td>0,1667</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0,7271</td>
+<td>0,4800</td>
+<td>0,3726</td>
+<td>0,3154</td>
+<td>0,2756</td>
+<td>0,2278</td>
+<td>0,1833</td>
+<td>0,1429</td>
+</tr>
+<tr>
+<td><strong>8</strong></td>
+<td>0,6798</td>
+<td><strong>0,4377</strong></td>
+<td>0,3362</td>
+<td>0,2829</td>
+<td>0,2462</td>
+<td>0,2022</td>
+<td>0,1616</td>
+<td>0,1250</td>
+</tr>
+<tr>
+<td>9</td>
+<td>0,6385</td>
+<td>0,4027</td>
+<td>0,3067</td>
+<td>0,2568</td>
+<td>0,2226</td>
+<td>0,1820</td>
+<td>0,1446</td>
+<td>0,1111</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0,6020</td>
+<td>0,3733</td>
+<td>0,2823</td>
+<td>0,2353</td>
+<td>0,2032</td>
+<td>0,1655</td>
+<td>0,1308</td>
+<td>0,1000</td>
+</tr>
+<tr>
+<td>15</td>
+<td>0,4709</td>
+<td>0,2758</td>
+<td>0,2034</td>
+<td>0,1671</td>
+<td>0,1429</td>
+<td>0,1144</td>
+<td>0,0889</td>
+<td>0,0667</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0,3894</td>
+<td>0,2205</td>
+<td>0,1602</td>
+<td>0,1303</td>
+<td>0,1108</td>
+<td>0,0879</td>
+<td>0,0675</td>
+<td>0,0500</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0,2929</td>
+<td>0,1593</td>
+<td>0,1137</td>
+<td>0,0921</td>
+<td>0,0771</td>
+<td>0,0604</td>
+<td>0,0457</td>
+<td>0,0333</td>
+</tr>
+<tr>
+<td>40</td>
+<td>0,2370</td>
+<td>0,1259</td>
+<td>0,0887</td>
+<td>0,0713</td>
+<td>0,0595</td>
+<td>0,0462</td>
+<td>0,0347</td>
+<td>0,0250</td>
+</tr>
+<tr>
+<td>60</td>
+<td>0,1737</td>
+<td>0,0895</td>
+<td>0,0623</td>
+<td>0,0497</td>
+<td>0,0411</td>
+<td>0,0316</td>
+<td>0,0234</td>
+<td>0,0167</td>
+</tr>
+<tr>
+<td>120</td>
+<td>0,0998</td>
+<td>0,0495</td>
+<td>0,0337</td>
+<td>0,0260</td>
+<td>0,0218</td>
+<td>0,0165</td>
+<td>0,0120</td>
+<td>0,0083</td>
+</tr>
+</tbody>
+</table>
+<h2 id="крок-3.-коефіцієнти-регресії">Крок 3. Коефіцієнти регресії</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>x</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>y</mi><mi>i</mi></msub></mrow><mi>N</mi></mfrac></mrow><annotation encoding="application/x-tex">b_k = \frac{\sum_i x_{ik} y_i}{N}</annotation></semantics></math></p>
+<h2 id="крок-4.-значущість-коефіцієнтів-критерій-стьюдента">Крок 4.
+Значущість коефіцієнтів — критерій Стьюдента</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>j</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><msqrt><mfrac><mrow><mi>N</mi><mo>⋅</mo><mi>p</mi></mrow><mi>D</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">t_j = |b_j| \sqrt{\frac{N \cdot p}{D}}</annotation></semantics></math></p>
+<p>Порівняти з
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub><annotation encoding="application/x-tex">t_{кр}</annotation></semantics></math>
+при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+та числі ступенів вільності
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(p-1)</annotation></semantics></math>.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>j</mi></msub><mo>&gt;</mo><msub><mi>t</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub></mrow><annotation encoding="application/x-tex">t_j &gt; t_{кр}</annotation></semantics></math>
+→ коефіцієнт <strong>значимий</strong>, залишаємо в рівнянні.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>j</mi></msub><mo>&lt;</mo><msub><mi>t</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub></mrow><annotation encoding="application/x-tex">t_j &lt; t_{кр}</annotation></semantics></math>
+→ коефіцієнт <strong>незначимий</strong>, <strong>викреслюємо</strong>
+доданок.</li>
+</ul>
+<h3 id="таблиця-критерію-стьюдента">Таблиця критерію Стьюдента</h3>
+<table>
+<thead>
+<tr>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\alpha = 0{,}10</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>05</mn></mrow><annotation encoding="application/x-tex">\alpha = 0{,}05</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>01</mn></mrow><annotation encoding="application/x-tex">\alpha = 0{,}01</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6,31</td>
+<td>12,70</td>
+<td>63,70</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2,92</td>
+<td>4,30</td>
+<td>9,92</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2,35</td>
+<td>3,18</td>
+<td>5,84</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2,13</td>
+<td>2,78</td>
+<td>4,60</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2,01</td>
+<td>2,57</td>
+<td>4,03</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1,94</td>
+<td>2,45</td>
+<td>3,71</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1,89</td>
+<td>2,36</td>
+<td>3,50</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1,86</td>
+<td>2,31</td>
+<td>3,36</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1,83</td>
+<td>2,26</td>
+<td>3,25</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1,81</td>
+<td>2,23</td>
+<td>3,17</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1,78</td>
+<td>2,18</td>
+<td>3,05</td>
+</tr>
+<tr>
+<td>15</td>
+<td>1,75</td>
+<td>2,13</td>
+<td>2,95</td>
+</tr>
+<tr>
+<td>20</td>
+<td>1,73</td>
+<td>2,09</td>
+<td>2,85</td>
+</tr>
+<tr>
+<td><strong>24</strong></td>
+<td>1,71</td>
+<td><strong>2,06</strong></td>
+<td>2,80</td>
+</tr>
+<tr>
+<td>30</td>
+<td>1,70</td>
+<td>2,04</td>
+<td>2,75</td>
+</tr>
+<tr>
+<td>40</td>
+<td>1,68</td>
+<td>2,02</td>
+<td>2,70</td>
+</tr>
+<tr>
+<td>60</td>
+<td>1,67</td>
+<td>2,00</td>
+<td>2,66</td>
+</tr>
+<tr>
+<td>120</td>
+<td>1,66</td>
+<td>1,98</td>
+<td>2,62</td>
+</tr>
+<tr>
+<td>∞</td>
+<td>1,64</td>
+<td>1,96</td>
+<td>2,58</td>
+</tr>
+</tbody>
+</table>
+<h2 id="крок-5.-адекватність-моделі-критерій-фішера">Крок 5.
+Адекватність моделі — критерій Фішера</h2>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>а</mi><mi>д</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>N</mi><mo>−</mo><mi>d</mi></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msubsup><mi>y</mi><mi>i</mi><mrow><mi>р</mi><mi>е</mi><mi>г</mi></mrow></msubsup><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mo>=</mo><mfrac><msub><mi>D</mi><mrow><mi>а</mi><mi>д</mi></mrow></msub><mi>D</mi></mfrac></mrow><annotation encoding="application/x-tex">D_{ад} = \frac{1}{N - d}\sum_{i=1}^{N}\big(y_i - y_i^{рег}\big)^2, \qquad
+F = \frac{D_{ад}}{D}</annotation></semantics></math></p>
+<p>де
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+— кількість <strong>значимих</strong> коефіцієнтів.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub><mo>=</mo><mi>q</mi><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.222em"></mspace><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_{кр} = qF(1-\alpha,\ N(p-1),\ p-1)</annotation></semantics></math></p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>&lt;</mo><msub><mi>F</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub></mrow><annotation encoding="application/x-tex">F &lt; F_{кр}</annotation></semantics></math>
+→ рівняння регресії <strong>адекватне</strong> результатам
+експерименту.</li>
+</ul>
+<h2 id="дисперсійний-аналіз-впливу-факторів">Дисперсійний аналіз впливу
+факторів</h2>
+<blockquote>
+<p>Метою дисперсійного аналізу є визначення впливу фактора на рівні
+«<strong>впливає</strong>» або «<strong>не впливає</strong>».</p>
+<p>Основне питання: різниця у значеннях відгуку моделі, отриманих при
+різних значеннях фактора, обумовлена <strong>випадковістю</strong>, чи
+пояснюється виключно <strong>дією фактора</strong>?</p>
+</blockquote>
+<p><strong>Ідея факторного експерименту:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>+</mo><msub><mi>δ</mi><mi>j</mi></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">y_{ij} = \bar{y} + \delta_j + \varepsilon_{ij}</annotation></semantics></math></p>
+<p>— значення = загальне середнє + ефект фактора + випадкова
+похибка.</p>
+<p><strong>Факторна та залишкова дисперсії:</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi>ф</mi><mi>а</mi><mi>к</mi><mi>т</mi></mrow></msub><mo>=</mo><mi>p</mi><mo>⋅</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>2</mn></munderover><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>d</mi><mrow><mi>з</mi><mi>а</mi><mi>л</mi><mi>и</mi><mi>ш</mi></mrow></msub><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mn>1</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mn>2</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">d_{факт} = p \cdot \sum_{j=1}^{2}\big(\bar{y}_j - \bar{y}\big)^2, \qquad
+d_{залиш} = \frac{\sum\limits_{i=1}^{p}(y_{i1} - \bar{y}_1)^2 + \sum\limits_{i=1}^{p}(y_{i2} - \bar{y}_2)^2}{2(p-1)}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><msub><mi>d</mi><mrow><mi>ф</mi><mi>а</mi><mi>к</mi><mi>т</mi></mrow></msub><msub><mi>d</mi><mrow><mi>з</mi><mi>а</mi><mi>л</mi><mi>и</mi><mi>ш</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">F = \frac{d_{факт}}{d_{залиш}}</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub><annotation encoding="application/x-tex">F_{кр}</annotation></semantics></math>
+знаходять при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>05</mn></mrow><annotation encoding="application/x-tex">\alpha = 0{,}05</annotation></semantics></math>,
+ступенях вільності числівника
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mi>q</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k_1 = q - 1 = 1</annotation></semantics></math>
+та знаменника
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k_2 = q(p-1) = 2(p-1)</annotation></semantics></math>.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>&gt;</mo><msub><mi>F</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub></mrow><annotation encoding="application/x-tex">F &gt; F_{кр}</annotation></semantics></math>
+→ середні
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mn>1</mn></msub><annotation encoding="application/x-tex">\bar{y}_1</annotation></semantics></math>
+і
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>y</mi><mo accent="true">‾</mo></mover><mn>2</mn></msub><annotation encoding="application/x-tex">\bar{y}_2</annotation></semantics></math>
+<strong>розрізняються значимо</strong>, вплив фактора
+<strong>значимий</strong>.</li>
+<li>Інакше вплив фактора <strong>не значимий</strong>, різниця
+пояснюється випадковими причинами.</li>
+</ul>
+<h1 id="ref-benchmark">Еталонна мережа СМО з аналітичним розв’язком</h1>
+<p>Джерело: Лекція 6 «Універсальний алгоритм імітації мереж масового
+обслуговування», слайди 5–6
+(<code>docs/06 Тема 1.6 .../Лекція 6. Універсальний алгоритм … .pdf#page=5</code>)</p>
+<p><strong>Призначення: тестування власного алгоритму імітації.</strong>
+Аналітичний розв’язок відомий, тож результати імітації можна з ним
+звірити.</p>
+<h2 id="параметри-мережі">Параметри мережі</h2>
+<table>
+<thead>
+<tr>
+<th>Елемент</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Інтервал надходження
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>0</mn></msub><annotation encoding="application/x-tex">t_0</annotation></semantics></math></td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>СМО1 — канал
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mn>1</mn></msub><annotation encoding="application/x-tex">K_1</annotation></semantics></math>,
+час
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>1</mn></msub><annotation encoding="application/x-tex">t_1</annotation></semantics></math></td>
+<td><strong>0,6</strong></td>
+</tr>
+<tr>
+<td>СМО2 — канал
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mn>2</mn></msub><annotation encoding="application/x-tex">K_2</annotation></semantics></math>,
+час
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>2</mn></msub><annotation encoding="application/x-tex">t_2</annotation></semantics></math></td>
+<td><strong>0,3</strong></td>
+</tr>
+<tr>
+<td>СМО3 — канал
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mn>3</mn></msub><annotation encoding="application/x-tex">K_3</annotation></semantics></math>,
+час
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>3</mn></msub><annotation encoding="application/x-tex">t_3</annotation></semantics></math></td>
+<td><strong>0,4</strong></td>
+</tr>
+<tr>
+<td>СМО4 — <strong>два</strong> канали
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mn>4</mn></msub><annotation encoding="application/x-tex">K_4</annotation></semantics></math>,
+час
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>4</mn></msub><annotation encoding="application/x-tex">t_4</annotation></semantics></math></td>
+<td><strong>0,1</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ймовірності розгалуження маршруту</strong> (після СМО1):</p>
+<table>
+<thead>
+<tr>
+<th>Маршрут</th>
+<th>Ймовірність</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>12</mn></msub><annotation encoding="application/x-tex">P_{12}</annotation></semantics></math>
+(у СМО2)</td>
+<td><strong>0,15</strong></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>13</mn></msub><annotation encoding="application/x-tex">P_{13}</annotation></semantics></math>
+(у СМО3)</td>
+<td><strong>0,13</strong></td>
+</tr>
+<tr>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>14</mn></msub><annotation encoding="application/x-tex">P_{14}</annotation></semantics></math>
+(у СМО4)</td>
+<td><strong>0,30</strong></td>
+</tr>
+<tr>
+<td>решта (на вихід)</td>
+<td>1 − 0,15 − 0,13 − 0,30 = <strong>0,42</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Після СМО2, СМО3, СМО4 запити <strong>повертаються</strong> у чергу
+СМО1.</p>
+<h2 id="результати-аналітичного-моделювання-еталон">Результати
+аналітичного моделювання (еталон)</h2>
+<table>
+<thead>
+<tr>
+<th>Показник</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Середня довжина черги СМО1</td>
+<td><strong>1,786</strong></td>
+</tr>
+<tr>
+<td>Середня довжина черги СМО2</td>
+<td><strong>0,003</strong></td>
+</tr>
+<tr>
+<td>Середня довжина черги СМО3</td>
+<td><strong>0,004</strong></td>
+</tr>
+<tr>
+<td>Середня довжина черги СМО4</td>
+<td><strong>0,00001</strong></td>
+</tr>
+<tr>
+<td>Середня зайнятість пристроїв СМО1</td>
+<td><strong>0,714</strong></td>
+</tr>
+<tr>
+<td>Середня зайнятість пристроїв СМО2</td>
+<td><strong>0,054</strong></td>
+</tr>
+<tr>
+<td>Середня зайнятість пристроїв СМО3</td>
+<td><strong>0,062</strong></td>
+</tr>
+<tr>
+<td>Середня зайнятість пристроїв СМО4</td>
+<td><strong>0,036</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="як-цим-користуватись">Як цим користуватись</h2>
+<ol type="1">
+<li>Реалізувати алгоритм імітації (практикум 2–4 або 7).</li>
+<li>Задати цю мережу з наведеними параметрами.</li>
+<li>Запустити на великому модельному часі.</li>
+<li>Порівняти отримані середні з таблицею. Розбіжність у межах
+статистичної похибки означає, що алгоритм коректний.</li>
+</ol>
+<h2 id="що-показують-числа">Що показують числа</h2>
+<ul>
+<li><strong>СМО1 — вузьке місце.</strong> Її черга (1,786) на три
+порядки довша за решту, завантаження 0,714 проти 0,036…0,062. Причина: у
+неї надходить і зовнішній потік
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t_0 = 2</annotation></semantics></math>),
+і всі повернення з СМО2–СМО4, а час обслуговування найбільший
+(0,6).</li>
+<li><strong>СМО4 практично не завантажена</strong> (0,036) попри
+найбільшу ймовірність маршруту (0,30) — бо має <strong>два</strong>
+канали і найменший час обслуговування (0,1).</li>
+<li>Черга СМО4 = 0,00001 — фактично ніколи не утворюється.</li>
+</ul>
+<blockquote>
+<p><strong>Питання зі слайда 5</strong> (перед показом результатів):
+«Яка з черг буде найбільшої довжини? Який ресурс буде найменш
+завантаженим?» — правильні відповіді <strong>СМО1</strong> та
+<strong>СМО4</strong> відповідно.</p>
+</blockquote>
+<blockquote>
+<p><strong>Друкарська помилка в джерелі:</strong> «Середня
+<strong>досхина</strong> черги СМО4» замість «довжина».</p>
+</blockquote>
+<h1 id="errors">Помилки та неточності у слайдах курсу</h1>
+<p>Знайдено під час транскрипції. <strong>Це не критика, а робочий
+список</strong> — щоб не відтворити помилку у власній роботі й не
+заплутатись, звіряючи конспект зі слайдом.</p>
+<h2
+id="змістовні-помилки-можуть-призвести-до-неправильної-відповіді">Змістовні
+помилки (можуть призвести до неправильної відповіді)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Де</th>
+<th>Помилка</th>
+<th>Правильно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Лекція 10 (1.8), сл.6</td>
+<td>«При виході маркерів з переходу … маркери
+<strong>видаляються</strong>»</td>
+<td>маркери <strong>додаються</strong> — підтверджує сам малюнок (0→10,
+3→4) і сл.9 Лекції 6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Лекція 11 (1.9), сл.17</td>
+<td>умова для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mn>2</mn></msub><annotation encoding="application/x-tex">T_2</annotation></semantics></math>
+записана
+«<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>0</mn></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P_0 &lt; 1</annotation></semantics></math>»,
+але
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><msub><mi>P</mi><mn>0</mn></msub></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M_{P_0}(0{,}7)=1</annotation></semantics></math></td>
+<td>не виконується умова для
+<strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>3</mn></msub><annotation encoding="application/x-tex">P_3</annotation></semantics></math></strong>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><msub><mi>P</mi><mn>3</mn></msub></msub><mo>=</mo><mn>0</mn><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M_{P_3}=0&lt;1</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Лекція 11 (1.9), сл.17</td>
+<td>предикати підписані
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z(T, 0{,}0)</annotation></semantics></math></td>
+<td>момент часу вже
+<strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">0{,}7</annotation></semantics></math></strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Лекція 7 (1.7), сл.20</td>
+<td>«<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mrow><mi>b</mi><mi>i</mi><mi>g</mi></mrow></msub><annotation encoding="application/x-tex">M_{big}</annotation></semantics></math>
+— маркірування позиції <strong>«Три маленьких літака»</strong>»</td>
+<td>«<strong>Два великих літака</strong>» (формула
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>2</mn><mo>−</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">L=2-\dots</annotation></semantics></math>
+правильна)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Лекція 6 (1.7), сл.40</td>
+<td>підпис позиції «завдань <strong>А</strong> та інших»</td>
+<td>за структурою мережі — «завдань <strong>B</strong>» (гілка йде від
+переходу B)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="мовна-неоднорідність-залишки-російськомовних-версій">Мовна
+неоднорідність (залишки російськомовних версій)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Де</th>
+<th>Текст</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>Лекція 6 (1.7), сл.17</td>
+<td>«Маркер <strong>символизирует выполнение условия</strong>»</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Лекція 6 (1.7), сл.41</td>
+<td>«завдань В <strong>и</strong> інших» (російське <em>и</em>)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Лекція 12 (2.1), сл.8</td>
+<td><code>doT()</code> — «Виконати <strong>специфические</strong>
+дії»</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Лекція 13 (2.2), сл.11–14</td>
+<td><code>ПОЛЬЗОВАТЕЛЬ</code>, <code>ЗАДАНИЕ</code>,
+<code>Потребность задания в ОР</code>,
+<code>Нет задания, которое выполняется</code>,
+<code>Информация о доступном количестве…</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Лекція 13 (2.2), сл.14</td>
+<td><code>Информация о количестве виртуального ОР пользователя D</code>
+(для A, B, C — українською)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Лекція 13 (2.2), сл.23</td>
+<td>заголовок «<strong>Сеть Петри</strong>-об’єкта <strong>світлоофорное
+регулирование</strong>»</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Лекція 13 (2.2), сл.24</td>
+<td>«Сеть Петри-об’єкта Регулирование знаками <strong>дорожного</strong>
+руху»; «<strong>главной/неглавной</strong> дороги»</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Лекція 13 (2.2), сл.19</td>
+<td>«<strong>Виходная</strong> точка перехрестя 1 =
+<strong>Входная</strong> точка дороги»</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Лекція 13 (2.2), сл.21</td>
+<td>«<strong>ВИХІДНАЯ</strong> ТОЧКА ПЕРЕХРЕСТЯ»</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Лекція 15 (2.2), сл.32</td>
+<td>«Основной такт 1-<strong>ой</strong> фази»</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Лекція 15 — новіша версія Лекції 13</strong> з виправленим
+перекладом (<code>КОРИСТУВАЧ</code>, <code>ЗАВДАННЯ</code>,
+<code>Інформація про доступну кількість…</code>). При розбіжностях
+орієнтуйтесь на <strong>Лекцію 15</strong>.</p>
+</blockquote>
+<h2 id="друкарські-помилки">Друкарські помилки</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Де</th>
+<th>Помилка</th>
+<th>Правильно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16</td>
+<td>Лекція 6 (1.6), сл.6</td>
+<td>«Середня <strong>досхина</strong> черги СМО4»</td>
+<td>«довжина»</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Лекція 13 (2.2), сл.20</td>
+<td>клас <code>TrafficLigth</code></td>
+<td><code>TrafficLight</code></td>
+</tr>
+<tr>
+<td>18</td>
+<td>Лекція 13/15 (2.2)</td>
+<td><code>планувальникк</code> (подвоєне «к»)</td>
+<td><code>планувальник</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Лекція 14 (2.1), сл.9</td>
+<td>«Петрі-об’<strong>єків</strong>»</td>
+<td>«Петрі-об’єктів»</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Лекція 13 (2.2), сл.23</td>
+<td>«Проміжнийтакт» (без пробілу)</td>
+<td>«Проміжний такт»</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Лекція 13/15 (2.2)</td>
+<td><code>предоставленного ОР</code></td>
+<td><code>наданого ОР</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="розбіжності-між-версіями-бібліотеки-petriobj">Розбіжності між
+версіями бібліотеки PetriObj</h2>
+<p>Імена методів <strong>відрізняються між слайдами</strong>. Перед
+практикумом 7 звірте з тією версією, яку видали на занятті, або з
+Javadoc.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Лекція 12, сл.17</th>
+<th>Лекція 13, сл.17 / Лекція 15, сл.3</th>
+<th>Javadoc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>go(double time)</code></td>
+<td><code>Go(double time)</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>sortObj(...)</code></td>
+<td><code>SortObj(...)</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>input()</code> / <code>output()</code></td>
+<td><code>ActIn(...)</code> / <code>ActOut(...)</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>condition(...)</code></td>
+<td><code>Condition(...)</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>creatInP</code> / <code>creatOutP</code></td>
+<td><code>CreatInP</code> / <code>CreatOutP</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>doStatistica()</code></td>
+<td><code>doStatistica()</code></td>
+<td><strong><code>doStatistics()</code></strong></td>
+</tr>
+<tr>
+<td><code>exp</code> / <code>unif</code> / <code>norm</code></td>
+<td><code>Exp</code> / <code>Unif</code> / <code>Norm</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ArcIn</code> / <code>ArcOut</code></td>
+<td>поля оголошені як <code>TieIn[]</code> / <code>TieOut[]</code></td>
+<td>файли <code>TieIn.java</code>, <code>TieOut.java</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Довіряйте Javadoc</strong> — він згенерований з реального
+коду: <a href="https://github.com/StetsenkoInna/PetriObjModelPaint"
+class="uri">https://github.com/StetsenkoInna/PetriObjModelPaint</a></p>
+</blockquote>
+<h2 id="неоднозначності-які-варто-звірити-з-оригіналом">Неоднозначності,
+які варто звірити з оригіналом</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Де</th>
+<th>Що саме</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22</td>
+<td>Лекція 11 (1.9), сл.16</td>
+<td>символ у
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐑</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>∓</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathbf{R} = \{1{,}0 \mp 0{,}5\}</annotation></semantics></math>
+читається як «∓»; за змістом — рівномірний розподіл на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>;</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0{,}5; 1{,}5]</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>23</td>
+<td>Лекція 6 (1.7), сл.41</td>
+<td>кінцеві точки штрихових (інформаційних) дуг на растрі
+нерозбірливі</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Лекція 11 (1.9), сл.5</td>
+<td>маркування позицій у числовому прикладі читається частково
+(<code>3</code>, <code>20</code>, <code>15</code>)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Лекція 9 (1.9), сл.26</td>
+<td>порядок листків у нижній частині дерева досяжності</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Лекція 12 (2.1), сл.15</td>
+<td>напрямки окремих дуг у центрі схеми «Маршрутки» накладаються</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
