@@ -1,0 +1,99 @@
+# Дві моделі з Лекції 7 "Приклади моделювання мережею Петрі"
+# Обидві — канонічні зразки для практикумів і курсової
+
+conveyor:
+  id: assembly-conveyor
+  title: "Комплектувальний конвеєр"
+  source: "Лекція 7 Приклади моделювання мережею Петрі, слайди 8-11"
+  places:
+    - {id: gen1,  label: "лічильник генератора 1", tokens: 1}
+    - {id: gen2,  label: "лічильник генератора 2", tokens: 1}
+    - {id: gen3,  label: "лічильник генератора секцій", tokens: 1}
+    - {id: q1,    label: "Черга деталей 1-ого типу"}
+    - {id: q2,    label: "Черга деталей 2-ого типу"}
+    - {id: sect,  label: "секція конвеєра"}
+    - {id: full,  label: "Кількість заповнених секцій"}
+    - {id: empty, label: "Кількість порожніх секцій"}
+  transitions:
+    - {id: t_in1,   label: "Надходження деталей 1-ого типу"}
+    - {id: t_in2,   label: "Надходження деталей 2-ого типу"}
+    - {id: t_sect,  label: "Надходження секції конвеєра"}
+    - {id: t_pack,  label: "Комплектація", priority: 1}
+    - {id: t_empty, label: "Порожня секція", priority: 0}
+  arcs:
+    - {from: gen1, to: t_in1, w: 1}
+    - {from: t_in1, to: gen1, w: 1}       # петля генератора
+    - {from: t_in1, to: q1, w: 10}        # партія 10 деталей
+    - {from: gen2, to: t_in2, w: 1}
+    - {from: t_in2, to: gen2, w: 1}
+    - {from: t_in2, to: q2, w: 40}        # партія 40 деталей
+    - {from: gen3, to: t_sect, w: 1}
+    - {from: t_sect, to: gen3, w: 1}
+    - {from: t_sect, to: sect, w: 1}
+    - {from: q1,   to: t_pack, w: 20}     # комплект = 20 деталей 1-ого типу
+    - {from: q2,   to: t_pack, w: 20}     # + 20 деталей 2-ого типу
+    - {from: sect, to: t_pack, w: 1}
+    - {from: t_pack, to: full, w: 1}
+    - {from: sect, to: t_empty, w: 1}
+    - {from: t_empty, to: empty, w: 1}
+  conflict:
+    places: sect
+    transitions: [t_pack, t_empty]
+    resolution: "пріоритет t_pack вищий — секція заповнюється, якщо деталей вистачає"
+  outputs:
+    - name: "Ймовірність пропуску секції"
+      formula: "P = N0 / (N0 + N1)"
+      where: "N0 — кількість порожніх секцій, N1 — кількість заповнених секцій"
+    - name: "Середня довжина черги"
+      formula: "Q = sum(q_k * dt_k) / T_sim"
+      where: "q_k — довжина черги в інтервалі dt_k; T_sim = sum(dt_k)"
+
+airport:
+  id: cargo-airport
+  title: "Вантажний аеропорт"
+  source: "Лекція 7 Приклади моделювання мережею Петрі, слайди 17-20"
+  places:
+    - {id: gen,    label: "лічильник генератора", tokens: 1}
+    - {id: q,      label: "Черга контейнерів"}
+    - {id: small,  label: "Три маленьких літака", tokens: 3}
+    - {id: big,    label: "Два великих літака",   tokens: 2}
+    - {id: fly_s,  label: "маленький літак у польоті"}
+    - {id: fly_b,  label: "великий літак у польоті"}
+  transitions:
+    - {id: t_in,      label: "Надходження контейнерів", priority: 0, delay: 0.5}
+    - {id: t_load_s,  label: "Завантаження маленького літака", priority: 1, delay: 0}
+    - {id: t_load_b,  label: "Завантаження великого літака",   priority: 0, delay: 0}
+    - {id: t_fly_s,   label: "Політ літака (малий)", priority: 0}
+    - {id: t_fly_b,   label: "Політ літака (великий)", priority: 0}
+  arcs:
+    - {from: gen, to: t_in, w: 1}
+    - {from: t_in, to: gen, w: 1}
+    - {from: t_in, to: q, w: 1}
+    - {from: q,     to: t_load_s, w: 80}    # місткість малого літака
+    - {from: small, to: t_load_s, w: 1}
+    - {from: t_load_s, to: fly_s, w: 1}
+    - {from: fly_s, to: t_fly_s, w: 1}
+    - {from: t_fly_s, to: small, w: 1}      # літак повертається
+    - {from: q,   to: t_load_b, w: 140}     # місткість великого літака
+    - {from: big, to: t_load_b, w: 1}
+    - {from: t_load_b, to: fly_b, w: 1}
+    - {from: fly_b, to: t_fly_b, w: 1}
+    - {from: t_fly_b, to: big, w: 1}
+  flight_delay:
+    piecewise: "t = 120 хв якщо r < 120; t = r хв якщо 120 <= r <= 240; t = 240 хв якщо r > 240"
+    r: "r = (sum_{i=1..12} zeta_i - 6) + 180"
+    note: >
+      r — наближення нормального розподілу сумою 12 рівномірних величин zeta_i
+      (центральна гранична теорема): середнє 180 хв, обрізане до [120; 240].
+  conflict:
+    places: q
+    transitions: [t_load_s, t_load_b]
+    resolution: "пріоритет t_load_s = 1 вищий за t_load_b = 0 — малі літаки завантажуються першими"
+  outputs:
+    - name: "Середнє завантаження маленьких літаків"
+      formula: "L = 3 - sum(M_small * dt_k) / T_sim"
+    - name: "Середнє завантаження великих літаків"
+      formula: "L = 2 - sum(M_big * dt_k) / T_sim"
+    note: >
+      Віднімання від початкової кількості (3 або 2) дає СЕРЕДНЮ КІЛЬКІСТЬ ЗАЙНЯТИХ
+      літаків: у позиції лежать ВІЛЬНІ літаки, тому зайняті = всього - вільні.
