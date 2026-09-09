@@ -1,0 +1,71 @@
+# Стохастична мережа Петрі: динамічне управління розподілом ресурсів
+# Джерело: Лекція 6. Формалізм мереж Петрі, слайди 38-41 (будується інкрементно)
+id: dynamic-resource-allocation
+title: "Динамічне управління розподілом ресурсів (об'єкт + підсистема управління)"
+
+subsystems:
+  object:      "Підсистема об'єкта управління"
+  controller:  "Підсистема управління"
+
+places:
+  - {id: q_a,    label: "Черга завдань A", tokens: 1, subsystem: object}
+  - {id: q_b,    label: "Черга завдань B", tokens: 1, subsystem: object}
+  - {id: q_c,    label: "Черга завдань C", tokens: 1, subsystem: object}
+  - {id: p_res,  label: "Спільний ресурс", tokens: 2, subsystem: object}
+  - {id: d_a,    label: "Різниця в кількості виконаних завдань A та інших", subsystem: controller}
+  - {id: d_b,    label: "Різниця в кількості виконаних завдань B та інших", subsystem: controller}
+  - {id: d_c,    label: "Кількість виконаних завдань C", subsystem: controller}
+  - {id: n_abc,  label: "Кількість виконаних завдань A,B,C", subsystem: controller}
+  - {id: p7,     label: "P7 (блокування знято)", tokens: 1, subsystem: controller}
+  - {id: p8,     label: "P8 (блокування діє)", subsystem: controller}
+
+transitions:
+  - {id: t_a,       label: "виконання завдання A", subsystem: object}
+  - {id: t_b,       label: "виконання завдання B", subsystem: object}
+  - {id: t_c,       label: "виконання завдання C", subsystem: object}
+  - {id: t_compare, label: "Порівняння кількості виконаних завдань", subsystem: controller}
+  - {id: t_block,   label: "Прийняття рішення про блокування завдань A і C", subsystem: controller}
+  - {id: t_unblock, label: "Прийняття рішення про зняття блокування завдань A і C", subsystem: controller}
+
+arcs:
+  # Завдання B споживає 2 одиниці спільного ресурсу (кратність 2 в обидва боки)
+  - {from: p_res, to: t_b, w: 2}
+  - {from: t_b, to: p_res, w: 2}
+  - {from: q_b,  to: t_b,  w: 1}
+  - {from: t_b,  to: q_b,  w: 1}
+  - {from: t_b,  to: d_b,  w: 1}
+  # Завдання A і C — кратність 1
+  - {from: p_res, to: t_a, w: 1}
+  - {from: t_a, to: p_res, w: 1}
+  - {from: q_a,  to: t_a,  w: 1}
+  - {from: t_a,  to: q_a,  w: 1}
+  - {from: t_a,  to: d_a,  w: 1}
+  - {from: p_res, to: t_c, w: 1}
+  - {from: t_c, to: p_res, w: 1}
+  - {from: q_c,  to: t_c,  w: 1}
+  - {from: t_c,  to: q_c,  w: 1}
+  - {from: t_c,  to: d_c,  w: 1}
+  # Підсистема управління
+  - {from: d_b,  to: t_compare, w: 1}
+  - {from: d_c,  to: t_compare, w: 1}
+  - {from: d_a,  to: t_compare, w: 1}
+  - {from: t_compare, to: n_abc, w: 1}
+  - {from: p7, to: t_block,   w: 1}
+  - {from: t_block, to: p8,   w: 1}
+  - {from: p8, to: t_unblock, w: 1}
+  - {from: t_unblock, to: p7, w: 1}
+
+# Слайд 41 додає інформаційні (штрихові) дуги зворотного зв'язку
+# від позицій-різниць до переходів рішення і від P7/P8 назад до переходів A і C.
+information_arcs:
+  confidence: low
+  note: >
+    На слайді 41 штриховими лініями показано зворотні зв'язки підсистеми управління
+    з об'єктом. Точні кінцеві точки частково нерозбірливі на растрі —
+    перевірити за оригіналом PDF перед використанням у розрахунках.
+
+known_source_issues:
+  - >
+    Підпис лівої позиції-різниці змінюється між слайдами: на слайді 39 — "завдань B",
+    на слайді 40 — "завдань A", на слайді 41 — "завдань B и інших" (російське "и").
+    Це помилка автора презентації. За змістом (гілка йде від переходу B) правильно "B".
