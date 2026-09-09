@@ -133,3 +133,78 @@
 4. Успадкувати від `PetriSim`, перевизначити `doT()` за потреби.
 5. Додати об'єкти у `PetriObjModel.listObj`.
 6. Викликати `PetriObjModel.go(timeModeling)`.
+
+---
+
+## Джерело бібліотеки
+
+**GitHub: <https://github.com/StetsenkoInna/PetriObjModelPaint>**
+
+(вказано на слайді 3 Лекції 15 «ПЗ Петрі-об'єктного моделювання»)
+
+Проєкт містить Javadoc: `dist/javadoc/PetriObj/PetriSim.html`.
+
+## `PetriSim` за Javadoc (фактичні сигнатури)
+
+| Тип | Метод і опис |
+|---|---|
+| `PetriSim` | `clone()` |
+| `PetriT` | `doConflikt(java.util.ArrayList<PetriT> transitions)` — *solves conflict between transitions given in parametr transitions* |
+| `void` | `doStatistics()` — *calculates mean value of quantity of markers in places and quantity of active channels of transitions* |
+| `void` | `doStatistics(double dt)` |
+| `void` | `doT()` — *used for describing other actions associated with transition markers output. Such as the output markers into the other Petri-object. The method is overridden in subclass.* |
+| `void` | `eventMin()` — *determines the next event and its moment* |
+| `java.util.ArrayList<PetriT>` | `findActiveT()` — *finds the set of transitions for which the firing condition is true and sorts it on priority value* |
+| `static java.util.Comparator<PetriSim>` | `getComparatorByNum()` |
+| `static java.util.Comparator<PetriSim>` | `getComparatorByPriority()` |
+| `double` | `getCurrentTime()` |
+| `PetriT` | `getEventMin()` |
+| `java.lang.String` | `getId()` |
+| `java.util.ArrayList<PetriP>` | `getListPositionsForStatistica()` |
+| `java.lang.String` | `getName()` |
+| `PetriNet` | `getNet()` |
+
+### Важливі уточнення з Javadoc
+
+- Метод статистики називається **`doStatistics()`** (не `doStatistica()`, як на діаграмі класів).
+- **`findActiveT()` вже сортує** знайдені переходи за пріоритетом — окремо сортувати не треба.
+- **`doT()` призначений саме для передачі маркерів в інший Петрі-об'єкт** — це офіційна
+  точка розширення для зв'язків між об'єктами.
+- Є два компаратори — `getComparatorByNum()` та `getComparatorByPriority()` —
+  для впорядкування списку об'єктів (крок 3.2 алгоритму імітації).
+
+## Графічний редактор — Discrete Event Simulation System
+
+Застосунок із трьома вкладками:
+
+| Вкладка | Призначення |
+|---|---|
+| **Net designer** | побудова мережі Петрі мишею (позиція / перехід / дуга) |
+| **Model designer** | збирання моделі з Петрі-об'єктів |
+| **Experiment designer** | планування серії експериментів |
+
+Меню: `File`, `Edit`, `Save`, `Animate`, `Run`.
+
+Нижня панель: `Net name`, `Time start`, **`Time modeling`**, `Animation speed`.
+
+### Діалог «Transition parameters»
+
+| Група | Поле |
+|---|---|
+| Basic parameters | `Name` |
+| **Time delay** | `Delay mean value`; `Standard deviation`; `Time delay distribution` (випадний список); `Distribution (parameter name)` |
+| **Transition priority** | `Priority value`; `Priority (parameter name)` |
+| **Activation probability** | `Probability value` (за замовчуванням `1.0`) |
+
+Ці поля — прямі відповідники полів `PetriT`: `timeServ`, `distribution`,
+`parametr`, `priority`, `probability`.
+
+### Готові мережі у списку редактора
+
+`CreateNetAdmin()`, `CreateNetConsistency(double...)`, `CreateNetFriend()`,
+`CreateNetFriendUsingCores...`, `CreateNetGenerator2(double...)`, `CreateNetMalware()`,
+`CreateNetNewPool()`, `CreateNetTask(double a)`, `CreateNetTest3()`,
+`CreateNetTestInfArc()`, `CreateNetTestStatistics()`, `CreateNetThread3()`,
+`CreateNetThreadStartAndEnd...`
+
+`CreateNetTestInfArc()` — тестова мережа для **інформаційних дуг**.
