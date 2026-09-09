@@ -1,0 +1,9 @@
+# Obsidian: локальний стан UI, не для репозиторію
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# macOS
+.DS_Store
+
+# Obsidian: локальний стан UI
+.obsidian/graph.json
