@@ -11,6 +11,17 @@
 | **[glossary.md](glossary.md)** | терміни та означення |
 | **[algorithms.md](algorithms.md)** | алгоритми у вигляді псевдокоду |
 | **[source-errors.md](source-errors.md)** | помилки у слайдах — щоб не відтворити їх у роботі |
+| **[coursework/README.md](coursework/README.md)** | **курсова робота**: 64 завдання, рівні складності, вибір формалізму, дедлайн |
+
+## Курсова робота
+
+| Файл                                                 | Зміст                                                       |
+| ---------------------------------------------------- | ----------------------------------------------------------- |
+| **[coursework/README.md](coursework/README.md)**     | вибір завдання і формалізму, межі оцінки, структура записки |
+| [coursework/variants-d.md](coursework/variants-d.md) | повні тексти D1–D8 (оцінка ≤ 74)                            |
+| [coursework/variants-b.md](coursework/variants-b.md) | повні тексти B1–B25 (оцінка ≤ 94)                           |
+| [coursework/variants-a.md](coursework/variants-a.md) | повні тексти A1–A31 (оцінка ≤ 100)                          |
+| [coursework/variants.json](coursework/variants.json) | ті самі 64 завдання машиночитно                             |
 
 ## Довідники
 

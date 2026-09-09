@@ -9,24 +9,24 @@ ORDER = [
     ("ref-infarc", "kb/reference/information-arc.md"),
     ("ref-factorial","kb/reference/factorial-experiment.md"),
     ("ref-benchmark","kb/reference/qn-benchmark.md"),
+    ("coursework", "kb/coursework/README.md"),
     ("errors",     "kb/source-errors.md"),
 ]
-ANCHOR = {os.path.basename(p): a for a, p in ORDER}
-ANCHOR["formulas.md"]="formulas"; ANCHOR["glossary.md"]="glossary"; ANCHOR["algorithms.md"]="algorithms"
+ASSEMBLED = {p: a for a, p in ORDER}
 
-def fix_links(s):
+def fix_links(s, srcdir):
+    """srcdir — тека вихідного .md відносно кореня репо, напр. 'kb' або 'kb/coursework'.
+    Посилання зводимо до шляху від кореня, далі — або якір у зібраному HTML,
+    або шлях відносно kb/build/, де лежить kb.html."""
     def repl(m):
         text, url = m.group(1), m.group(2)
-        base = url.split('#')[0]
-        if base.startswith(('http','#')): return m.group(0)
-        name = os.path.basename(base)
-        if name in ANCHOR:                       # крос-посилання між зібраними файлами
-            return f"[{text}](#{ANCHOR[name]})"
-        if base.startswith(('pages/','nets/','../')):   # файли на диску
-            rel = base if base.startswith('../') else '../'+base
-            return f"[{text}]({rel})"
-        if base.startswith('reference/'):
-            return f"[{text}](../{base})"
+        base, _, frag = url.partition('#')
+        if url.startswith(('http','#')): return m.group(0)
+        root = os.path.normpath(os.path.join(srcdir, base))   # напр. kb/formulas.md
+        if root in ASSEMBLED:                    # крос-посилання між зібраними файлами
+            return f"[{text}](#{ASSEMBLED[root]})"
+        if root.startswith('kb/'):               # файл на диску: kb.html лежить у kb/build/
+            return f"[{text}](../{root[3:]}{'#'+frag if frag else ''})"
         return m.group(0)
     return re.sub(r'\[([^\]]*)\]\(([^)]+)\)', repl, s)
 
@@ -41,9 +41,11 @@ out = ["""# База знань курсу
 """]
 for anchor, path in ORDER:
     body = open(path, encoding='utf-8').read()
+    body = re.sub(r'\A---\n.*?\n---\n', '', body, flags=re.S)   # прибрати YAML-фронтматер
     # прибрати перший заголовок H1 — замінимо власним із якорем
-    m = re.match(r'#\s+(.+?)\n', body)
+    m = re.match(r'#\s+(.+?)\n', body.lstrip('\n'))
+    body = body.lstrip('\n')
     title = m.group(1) if m else os.path.basename(path)
     if m: body = body[m.end():]
-    out.append(f'\n\n# {title} {{#{anchor}}}\n\n' + fix_links(body))
+    out.append(f'\n\n# {title} {{#{anchor}}}\n\n' + fix_links(body, os.path.dirname(path)))
 print("\n".join(out))
