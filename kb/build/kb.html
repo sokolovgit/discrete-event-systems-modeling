@@ -460,6 +460,9 @@ id="toc-розбіжності-між-версіями-бібліотеки-petr
 <li><a href="#неоднозначності-які-варто-звірити-з-оригіналом"
 id="toc-неоднозначності-які-варто-звірити-з-оригіналом">Неоднозначності,
 які варто звірити з оригіналом</a></li>
+<li><a href="#практикум-1-генератори-випадкових-чисел"
+id="toc-практикум-1-генератори-випадкових-чисел">Практикум 1 «Генератори
+випадкових чисел»</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -4143,5 +4146,74 @@ class="uri">https://github.com/StetsenkoInna/PetriObjModelPaint</a></p>
 </tr>
 </tbody>
 </table>
+<h2 id="практикум-1-генератори-випадкових-чисел">Практикум 1 «Генератори
+випадкових чисел»</h2>
+<p>Файл <code>docs/02 Тема 1.2 …/1_КомпПрактикум_2026.pdf</code>. Ці
+помилки — <strong>змістовні</strong>, не друкарські: за ними програма
+запуститься без жодної помилки й дасть сміття.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Де</th>
+<th>Помилка</th>
+<th>Правильно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>27</td>
+<td>с.1, формула 2-го генератора</td>
+<td>у текстовому шарі PDF <strong>надрядкові індекси губляться</strong>:
+параметри витягуються як <code>a=513, c=231</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msup><mn>5</mn><mn>13</mn></msup><mo>=</mo><mn>1</mn><mspace width="0.167em"></mspace><mn>220</mn><mspace width="0.167em"></mspace><mn>703</mn><mspace width="0.167em"></mspace><mn>125</mn></mrow><annotation encoding="application/x-tex">a=5^{13}=1\,220\,703\,125</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><msup><mn>2</mn><mn>31</mn></msup><mo>=</mo><mn>2</mn><mspace width="0.167em"></mspace><mn>147</mn><mspace width="0.167em"></mspace><mn>483</mn><mspace width="0.167em"></mspace><mn>648</mn></mrow><annotation encoding="application/x-tex">c=2^{31}=2\,147\,483\,648</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>28</td>
+<td>с.14, табл. 1.1, рядок «Ерланга»</td>
+<td>у стовпці щільності стоїть
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\lambda e^{-\lambda x}</annotation></semantics></math>
+— щільність <strong>експоненційного</strong> закону, продубльована з
+рядка вище. Суперечить наведеним поруч
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mi>k</mi><mi>/</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">\mu=k/\lambda</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><msqrt><mi>k</mi></msqrt><mi>/</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">\sigma=\sqrt{k}/\lambda</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mi>λ</mi><mi>k</mi></msup><msup><mi>x</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>x</mi></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">f(x)=\dfrac{\lambda^{k}x^{k-1}e^{-\lambda x}}{(k-1)!}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>29</td>
+<td>с.14, табл. 1.1, рядок «Вейбулла»</td>
+<td>показник експоненти надрукований як
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>/</mi><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msup><annotation encoding="application/x-tex">e^{-(x/b)^{2}}</annotation></semantics></math>;
+не сходиться з формулою
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mfrac><mi>b</mi><mi>a</mi></mfrac><mi mathvariant="normal">Γ</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mi>a</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu=\frac{b}{a}\Gamma\!\left(\frac1a\right)</annotation></semantics></math>
+у тій самій клітинці й з графіком для
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">a=3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">a=0{,}5</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>/</mi><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>a</mi></msup></mrow></msup><annotation encoding="application/x-tex">e^{-(x/b)^{a}}</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>30</td>
+<td>с.14, табл. 1.1, рядок «Трикутний»</td>
+<td>умова другої гілки надрукована як <code>m ≤ x ≥ b</code></td>
+<td><code>m ≤ x ≤ b</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Загальне правило для практикумів.</strong> Текстовий шар у
+них чистий — на відміну від лекційних презентацій. Але <strong>формули в
+них є вставленими об’єктами</strong> і з тексту не витягуються взагалі
+або витягуються спотвореними. Формули завжди звіряй із зображенням
+сторінки.</p>
+</blockquote>
+<p>Розбір і правильні формули — <a
+href="../labs/01-random-number-generators/docs/resources/distributions.md"><code>labs/01-random-number-generators/docs/resources/distributions.md</code></a>.</p>
 </body>
 </html>
