@@ -1,0 +1,62 @@
+# Комп'ютерний практикум 1 — генератори випадкових чисел
+
+_default:
+    @just --list
+
+# Обидві частини
+all: part1 part2
+
+# Частина 1: експоненційний генератор і МКГ (~4 с)
+part1:
+    uv run python src/part1.py
+
+# Частина 2: аналіз збережених замірів сортування (~2 с)
+part2:
+    uv run python src/part2.py
+
+# Частина 2 з перезаміром часу сортування (~110 с)
+measure:
+    uv run python src/part2.py --measure
+
+# Повний перерахунок з нуля: нові заміри + обидві частини
+fresh: part1 measure
+
+# Скопіювати графіки у звіт
+sync-report:
+    cp out/*.png ../docs/report/assets/
+    @echo "графіки перенесено у docs/report/assets/"
+
+# Перерахувати все і оновити звіт
+rebuild: all sync-report
+
+# Прибрати згенероване (заміри часу лишаються)
+clean:
+    rm -f out/*.png out/part1.json out/part2.json
+
+# Прибрати все, включно із замірами часу
+clean-all: clean
+    rm -f out/sort_times.json
+
+# Форматування і лінт (конфіг — ruff.toml у корені репозиторію)
+fmt:
+    ruff format src
+    ruff check --fix src
+
+lint:
+    ruff format --check --diff src
+    ruff check src
+
+SKILL := env_var('HOME') / '.claude/skills/kpi-lab-report'
+REPORT := '../docs/report/report.md'
+
+# Шаблон стилів для звіту (потрібен один раз)
+reference:
+    python3 {{SKILL}}/scripts/make_reference_docx.py ../docs/report/reference.docx
+
+# Відрендерити блок-схему з блоку mermaid у звіті
+diagram:
+    python3 {{SKILL}}/scripts/render_diagram.py {{REPORT}}
+
+# Зібрати звіт: just report [Прізвище_Ім'я_група_1.docx]
+report *NAME:
+    python3 {{SKILL}}/scripts/build_report.py {{REPORT}} {{NAME}}
