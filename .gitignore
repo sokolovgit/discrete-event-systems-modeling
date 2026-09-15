@@ -7,3 +7,11 @@
 
 # Obsidian: локальний стан UI
 .obsidian/graph.json
+
+# ruff
+.ruff_cache/
+
+# Python: спільне оточення workspace (відтворюється через `just sync`)
+.venv/
+__pycache__/
+*.pyc

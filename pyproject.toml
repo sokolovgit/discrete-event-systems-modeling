@@ -1,0 +1,22 @@
+# Корінь workspace. Сам по собі нічого не встановлює — лише збирає учасників,
+# щоб усі практикуми й курсова ділили один .venv замість копії numpy/scipy
+# у кожній теці.
+
+[project]
+name = "kpi-discrete-event-systems-modeling"
+version = "0"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+# Глоби, а не явні шляхи: course-work/ з'являється лише на своїй гілці,
+# і відсутність теки не має ламати синхронізацію.
+members = ["labs/*/project", "course-work/*/"]
+
+[tool.ty.environment]
+# Спільний venv workspace. Без цього тайпчекер, запущений із теки практикуму,
+# не знаходить numpy/scipy і сипле хибними unresolved-import.
+python = ".venv"

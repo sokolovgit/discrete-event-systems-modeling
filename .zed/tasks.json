@@ -1,0 +1,64 @@
+[
+  {
+    "label": "Формат + лінт (увесь репозиторій)",
+    "command": "just",
+    "args": [
+      "fmt"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  },
+  {
+    "label": "Лінт без виправлень",
+    "command": "just",
+    "args": [
+      "lint"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  },
+  {
+    "label": "Лінт поточного файлу",
+    "command": "ruff",
+    "args": [
+      "check",
+      "$ZED_FILE"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  },
+  {
+    "label": "Практикум 1: обидві частини",
+    "command": "just",
+    "args": [
+      "all"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT/labs/01-random-number-generators/project",
+    "reveal": "always"
+  },
+  {
+    "label": "Практикум 1: перезаміряти час сортування (~110 с)",
+    "command": "just",
+    "args": [
+      "measure"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT/labs/01-random-number-generators/project",
+    "reveal": "always"
+  },
+  {
+    "label": "Практикум 1: перерахувати і оновити звіт",
+    "command": "just",
+    "args": [
+      "rebuild"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT/labs/01-random-number-generators/project",
+    "reveal": "always"
+  },
+  {
+    "label": "Перезібрати базу знань (kb.html)",
+    "command": "./kb/build.sh",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  }
+]

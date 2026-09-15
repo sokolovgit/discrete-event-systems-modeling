@@ -1,0 +1,54 @@
+{
+  "languages": {
+    "Python": {
+      "language_servers": [
+        "ruff",
+        "ty"
+      ],
+      "format_on_save": "on",
+      "formatter": "auto",
+      "code_actions_on_format": {
+        "source.organizeImports.ruff": true
+      },
+      "tab_size": 4,
+      "preferred_line_length": 100,
+      "show_whitespaces": "selection"
+    },
+    "Markdown": {
+      "format_on_save": "off",
+      "soft_wrap": "editor_width",
+      "preferred_line_length": 90
+    },
+    "JSON": {
+      "tab_size": 2
+    },
+    "YAML": {
+      "tab_size": 2
+    },
+    "Just": {
+      "tab_size": 4,
+      "hard_tabs": false
+    }
+  },
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.venv",
+    "**/__pycache__",
+    "**/.ruff_cache",
+    "**/.pytest_cache",
+    "**/.DS_Store",
+    "**/.obsidian"
+  ],
+  "file_types": {
+    "Just": [
+      "justfile",
+      "*.just"
+    ],
+    "TOML": [
+      "ruff.toml"
+    ]
+  },
+  "terminal": {
+    "working_directory": "current_project_directory"
+  }
+}
