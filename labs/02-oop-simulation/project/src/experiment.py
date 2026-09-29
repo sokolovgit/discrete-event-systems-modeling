@@ -3,6 +3,7 @@
 import json
 from collections.abc import Callable
 from pathlib import Path
+from typing import TypedDict
 
 import funrand
 import matplotlib.pyplot as plt
@@ -13,6 +14,12 @@ from scipy import stats
 
 OUT = Path(__file__).resolve().parent.parent / "out"
 OUT.mkdir(exist_ok=True)
+
+
+class Estimate(TypedDict):
+    mean: float
+    half: float
+
 
 plt.rcParams.update(
     {
@@ -36,14 +43,14 @@ def replicate(
     return [run(build, time, base_seed + i) for i in range(n)]
 
 
-def summary(values: list[float], confidence: float = 0.95) -> dict:
+def summary(values: list[float], confidence: float = 0.95) -> Estimate:
     """Середнє і півширина довірчого інтервалу за t-розподілом Стьюдента."""
     x = np.asarray(values, dtype=float)
     half = stats.t.ppf((1 + confidence) / 2, len(x) - 1) * x.std(ddof=1) / np.sqrt(len(x))
     return {"mean": float(x.mean()), "half": float(half)}
 
 
-def metric(runs: list[dict], element: str, key: str) -> dict:
+def metric(runs: list[dict], element: str, key: str) -> Estimate:
     return summary([r["elements"][element][key] for r in runs])
 
 

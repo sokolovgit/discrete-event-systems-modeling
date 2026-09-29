@@ -4,10 +4,12 @@
 Звірка з аналітичною M/M/c/K при c = 1…4 і однаковому навантаженні.
 """
 
+from typing import TypedDict
+
 import matplotlib.pyplot as plt
 import theory
 from elements import Create, Dispose, Process
-from experiment import metric, replicate, save_fig, save_json
+from experiment import Estimate, metric, replicate, save_fig, save_json
 
 CREATE_MEAN, PROCESS_MEAN, MAX_QUEUE = 0.5, 1.0, 5
 CHANNELS = [1, 2, 3, 4]
@@ -17,6 +19,13 @@ KEYS = {
     "mean_queue": "середня довжина черги",
     "mean_load": "середня кількість зайнятих каналів",
 }
+
+
+class Row(TypedDict):
+    channels: int
+    sim: dict[str, Estimate]
+    theory: dict[str, float]
+    within: dict[str, bool]
 
 
 def build(channels: int):
@@ -29,7 +38,7 @@ def build(channels: int):
 
 
 def main():
-    rows = []
+    rows: list[Row] = []
     for ch in CHANNELS:
         runs = replicate(lambda ch=ch: build(ch), TIME, n=RUNS)
         th = theory.mmck(1 / CREATE_MEAN, PROCESS_MEAN, ch, MAX_QUEUE)

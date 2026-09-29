@@ -1,16 +1,17 @@
 """Завдання 3–4: модель за схемою 2.1 і її верифікація.
 
 Схема: CREATE → PROCESS 1 → PROCESS 2 → PROCESS 3 → DISPOSE.
-Верифікація за Лекцією 4 — перевірка напрямку реакції: змінюємо одну вхідну
+Верифікація — перевірка напрямку реакції: змінюємо одну вхідну
 змінну чи параметр і дивимось, чи змінюються вихідні показники так, як
 цього вимагає логіка моделі.
 """
 
 from itertools import pairwise
+from typing import TypedDict
 
 import matplotlib.pyplot as plt
 from elements import Create, Dispose, Process
-from experiment import metric, replicate, run, save_fig, save_json
+from experiment import Estimate, metric, replicate, run, save_fig, save_json
 
 TIME = 10_000.0
 RUNS = 20
@@ -49,8 +50,17 @@ def measure(**overrides) -> dict:
     return out
 
 
+class Experiment(TypedDict):
+    id: str
+    param: str
+    label: str
+    values: list[float]
+    expect: str
+    check: list[tuple[str, str, str]]
+
+
 # Кожен рядок: що змінюємо, значення, і яку реакцію вимагає логіка моделі.
-EXPERIMENTS = [
+EXPERIMENTS: list[Experiment] = [
     {
         "id": "λ",
         "param": "create",
@@ -96,7 +106,7 @@ EXPERIMENTS = [
 ]
 
 
-def trend(series: list[dict], direction: str) -> bool:
+def trend(series: list[Estimate], direction: str) -> bool:
     means = [s["mean"] for s in series]
     halves = [s["half"] for s in series]
     if direction == "up":
