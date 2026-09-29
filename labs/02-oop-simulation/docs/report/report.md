@@ -366,10 +366,10 @@ PROCESS і DISPOSE, структура яких відповідає метод�
 
 ## А.1. Модуль funrand.py
 
-Генератори часових затримок – аналог FunRand з методички (с. 8).
+Генератори часових затримок.
 
 ```python
-"""Генератори часових затримок — аналог FunRand з методички (с. 8)."""
+"""Генератори часових затримок."""
 
 import math
 
@@ -406,17 +406,15 @@ def norm(mean: float, dev: float) -> float:
 
 ## А.2. Модуль elements.py
 
-Елементи моделі: Element, Create, Process, Dispose – аналог класів методички (§2.3).
+Елементи моделі: Element, Create, Process, Dispose.
 
 ```python
-"""Елементи моделі: Element, Create, Process, Dispose — аналог класів методички (§2.3).
+"""Елементи моделі: Element, Create, Process, Dispose.
 
-Розширення порівняно з Java-лістингом, кожне зворотно сумісне:
-  - Process.channels — кілька ідентичних пристроїв (завдання 5);
-  - Element.set_routes — вихід у кілька блоків за ймовірностями, з поверненням
-    у попередні (завдання 6);
-  - Process рахує завантаження (завдання 2) і ймовірність відмови від усіх
-    вимог, що надійшли, а не від обслугованих, як у методичці.
+- Process.channels — кілька ідентичних пристроїв (завдання 5);
+- Element.set_routes — вихід у кілька блоків за ймовірностями, з поверненням
+  у попередні (завдання 6);
+- Process рахує завантаження (завдання 2) і ймовірність відмови.
 """
 
 import math
@@ -515,7 +513,7 @@ class Element:
 
 
 class Create(Element):
-    """Джерело вимог. Перша вимога — у момент 0, як у методичці."""
+    """Джерело вимог. Перша вимога — у момент 0."""
 
     def __init__(self, name: str, delay_mean: float = 1.0, **kwargs):
         super().__init__(name, delay_mean, **kwargs)
@@ -556,7 +554,6 @@ class Process(Element):
 
     @property
     def state(self) -> int:
-        """Кількість зайнятих пристроїв; для одного каналу — 0 або 1, як у методичці."""
         return sum(t < INF for t in self.busy_until)
 
     def _refresh(self) -> None:
@@ -600,7 +597,6 @@ class Process(Element):
             "served": self.quantity,
             "failure": self.failure,
             "p_failure": self.failure / self.arrivals if self.arrivals else 0.0,
-            # Помилка методички: failure / quantity — від обслугованих, а не від усіх, що надійшли.
             "p_failure_manual": self.failure / self.quantity if self.quantity else 0.0,
             "mean_queue": self.mean_queue / time,
             "mean_load": load,
@@ -620,10 +616,10 @@ class Dispose(Element):
 
 ## А.3. Модуль model.py
 
-Цикл імітації за принципом найближчої події – аналог класу Model методички.
+Цикл імітації за принципом найближчої події.
 
 ```python
-"""Цикл імітації за принципом найближчої події — аналог класу Model методички."""
+"""Цикл імітації за принципом найближчої події."""
 
 from elements import INF, Create, Dispose, Element, Process
 
