@@ -80,7 +80,7 @@ class Element:
             case "exp":
                 return funrand.exp(self.delay_mean)
             case "unif":
-                # Межі інтервалу, а не середнє й відхилення — див. kb/source-errors.md.
+                # delay_dev тут — півширина інтервалу, а не стандартне відхилення.
                 return funrand.unif(
                     self.delay_mean - self.delay_dev, self.delay_mean + self.delay_dev
                 )

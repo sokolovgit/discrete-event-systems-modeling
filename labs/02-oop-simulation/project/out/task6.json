@@ -10,8 +10,6 @@
         "mean": 0.7169673259475844,
         "half": 0.004765653853123174
       },
-      "lecture_queue": 1.786,
-      "lecture_load": 0.714,
       "theory": {
         "lambda": 1.1904761904761905,
         "p_failure": 0.0,
@@ -30,8 +28,6 @@
         "mean": 0.0533892450156789,
         "half": 0.000621885493417004
       },
-      "lecture_queue": 0.003,
-      "lecture_load": 0.054,
       "theory": {
         "lambda": 0.17857142857142858,
         "p_failure": 0.0,
@@ -50,8 +46,6 @@
         "mean": 0.06214984408303905,
         "half": 0.000922623416745609
       },
-      "lecture_queue": 0.004,
-      "lecture_load": 0.062,
       "theory": {
         "lambda": 0.15476190476190477,
         "p_failure": 0.0,
@@ -70,8 +64,6 @@
         "mean": 0.03583076412590107,
         "half": 0.0004194210139184248
       },
-      "lecture_queue": 1e-05,
-      "lecture_load": 0.036,
       "theory": {
         "lambda": 0.3571428571428571,
         "p_failure": 0.0,

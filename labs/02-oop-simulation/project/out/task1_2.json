@@ -51,13 +51,7 @@
     "mean_queue": 0.4033429732670915,
     "mean_load": 0.44106810204582136,
     "p_failure": 0.0019569471624266144,
-    "p_failure_manual": 0.0019646365422396855,
-    "lecture": {
-      "created": 508,
-      "served": 501,
-      "failure": 6,
-      "mean_queue": 0.61165
-    }
+    "p_failure_manual": 0.0019646365422396855
   },
   "theory": {
     "theory": {

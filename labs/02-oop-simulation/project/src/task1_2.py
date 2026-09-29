@@ -1,7 +1,7 @@
 """Завдання 1–2: модель обслуговування одним пристроєм і середнє завантаження.
 
-1. Покрокова траса з детермінованими часами — звірка з таблицею сл.13 Лекції 3.1.
-2. Прогін з параметрами Лекції 4 (сл.13–14) — порівняння з протоколом NetBeans.
+1. Покрокова траса з детермінованими часами — звірка з ручним розрахунком.
+2. Контрольний прогін на T = 1000.
 3. 30 незалежних прогонів — порівняння з аналітичною M/M/1/5.
 4. Збіжність показників зі зростанням часу моделювання.
 """
@@ -14,7 +14,7 @@ from model import Model
 
 CREATE_MEAN, PROCESS_MEAN, MAX_QUEUE = 2.0, 1.0, 5
 
-# Сл.13 Лекції 3.1: V1, W1, V2, V3 (у черзі), W2, W3, V4.
+# Ручний розрахунок: V — надходження, W — звільнення пристрою; V3 чекає в черзі.
 TRACE_EXPECTED = [
     ("V1", 0, 1),
     ("W1", 0, 0),
@@ -70,7 +70,7 @@ def plot_trace(rows):
     ax.set_ylim(-0.1, 1.9)
     ax.set_yticks([0, 1])
     ax.set_xlabel("модельний час")
-    ax.set_title("Покрокова траса одноканальної моделі (сл.13 Лекції 3.1)")
+    ax.set_title("Покрокова траса одноканальної моделі")
     ax.legend(loc="upper right", ncol=2)
     save_fig(fig, "01_trace.png")
 
@@ -86,7 +86,6 @@ def reference_run() -> dict:
         "mean_load": e["mean_load"],
         "p_failure": e["p_failure"],
         "p_failure_manual": e["p_failure_manual"],
-        "lecture": {"created": 508, "served": 501, "failure": 6, "mean_queue": 0.61165},
     }
 
 
@@ -168,11 +167,11 @@ def main():
         {"trace": rows, "trace_ok": trace_ok, "reference": ref, "theory": res, "convergence": conv},
     )
 
-    print(f"траса з Лекції 3.1: {'збігається' if trace_ok else 'НЕ збігається'}")
+    print(f"покрокова траса: {'збігається' if trace_ok else 'НЕ збігається'}")
     print(
         f"прогін T=1000: створено {ref['created']}, обслуговано {ref['served']}, "
         f"відмов {ref['failure']}, черга {ref['mean_queue']:.4f}, "
-        f"завантаження {ref['mean_load']:.4f} (лекція: 508 / 501 / 6 / 0.6117)"
+        f"завантаження {ref['mean_load']:.4f}"
     )
     for k in ["mean_load", "mean_queue", "p_failure"]:
         s = res["sim"][k]

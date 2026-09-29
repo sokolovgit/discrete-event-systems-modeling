@@ -1,15 +1,17 @@
 """Завдання 6: вихід PROCESS у кілька блоків, з поверненням у попередні.
 
-Модель — еталонна мережа з Лекції 6 (kb/reference/qn-benchmark.md): після СМО1
-вимога йде в СМО2, СМО3, СМО4 або виходить; з СМО2–СМО4 повертається в СМО1.
+Модель — відкрита мережа з відомим аналітичним розв'язком: після СМО1 вимога
+йде в СМО2, СМО3, СМО4 або виходить; з СМО2–СМО4 повертається в СМО1.
 СМО4 двоканальна, тож тест перевіряє одразу завдання 5 і 6.
 """
+
+from typing import TypedDict
 
 import matplotlib.pyplot as plt
 import numpy as np
 import theory
 from elements import Create, Dispose, Process
-from experiment import metric, replicate, save_fig, save_json, summary
+from experiment import Estimate, metric, replicate, save_fig, save_json, summary
 
 TIME, RUNS = 20_000.0, 20
 NODES = ["СМО1", "СМО2", "СМО3", "СМО4"]
@@ -17,11 +19,12 @@ MEANS = [0.6, 0.3, 0.4, 0.1]
 CHANNELS = [1, 1, 1, 2]
 ROUTES = {"СМО2": 0.15, "СМО3": 0.13, "СМО4": 0.30}
 
-# Аналітичний розв'язок, наведений у Лекції 6, сл.6.
-LECTURE = {
-    "mean_queue": [1.786, 0.003, 0.004, 0.00001],
-    "mean_load": [0.714, 0.054, 0.062, 0.036],
-}
+
+class NodeRow(TypedDict):
+    node: str
+    sim_queue: Estimate
+    sim_load: Estimate
+    theory: dict
 
 
 def build():
@@ -35,14 +38,18 @@ def build():
     return [c, *s.values(), d]
 
 
-def main():
-    runs = replicate(build, TIME, n=RUNS)
-    net = theory.open_network(
+def analytic() -> list[dict]:
+    return theory.open_network(
         [1 / 2.0, 0, 0, 0],
         [[0, *ROUTES.values()], [1, 0, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0]],
         MEANS,
         CHANNELS,
     )
+
+
+def main():
+    runs = replicate(build, TIME, n=RUNS)
+    net = analytic()
     sim = {
         n: {k: metric(runs, n, k) for k in ["mean_queue", "mean_load", "arrivals"]} for n in NODES
     }
@@ -58,15 +65,13 @@ def main():
         )
     visits = summary([r["elements"]["СМО1"]["arrivals"] / r["created"] for r in runs])
 
-    table = []
+    table: list[NodeRow] = []
     for i, n in enumerate(NODES):
         table.append(
             {
                 "node": n,
                 "sim_queue": sim[n]["mean_queue"],
                 "sim_load": sim[n]["mean_load"],
-                "lecture_queue": LECTURE["mean_queue"][i],
-                "lecture_load": LECTURE["mean_load"][i],
                 "theory": net[i],
             }
         )
@@ -80,7 +85,8 @@ def main():
         m = [sim[n][key]["mean"] for n in NODES]
         h = [sim[n][key]["half"] for n in NODES]
         ax.bar(x - 0.2, m, 0.4, yerr=h, capsize=4, label="імітація, 20 прогонів", color="#4c78a8")
-        ax.bar(x + 0.2, LECTURE[key], 0.4, label="аналітика, Лекція 6", color="#f58518")
+        th = [row["theory"][key] for row in table]
+        ax.bar(x + 0.2, th, 0.4, label="аналітичний розв'язок", color="#f58518")
         ax.set_xticks(x, NODES)
         ax.set_title(title)
         if log:
@@ -100,7 +106,7 @@ def main():
     axes[2].set_title("куди йдуть вимоги після СМО1")
     axes[2].legend(fontsize=8)
     fig.suptitle(
-        "Мережа з поверненням у СМО1 (Лекція 6): імітація проти аналітичного розв'язку",
+        "Мережа з поверненням у СМО1: імітація проти аналітичного розв'язку",
         fontsize=11,
         y=1.02,
     )
@@ -121,8 +127,8 @@ def main():
         q, load = row["sim_queue"], row["sim_load"]
         print(
             f"{row['node']}: зайнято {load['mean']:.4f} ± {load['half']:.4f} "
-            f"(лекція {row['lecture_load']}), "
-            f"черга {q['mean']:.5f} ± {q['half']:.5f} (лекція {row['lecture_queue']})"
+            f"(теорія {row['theory']['mean_load']:.4f}), "
+            f"черга {q['mean']:.5f} ± {q['half']:.5f} (теорія {row['theory']['mean_queue']:.5f})"
         )
     v = f"{visits['mean']:.3f} ± {visits['half']:.3f}"
     print(f"проходжень через СМО1 на вимогу: {v} (теорія {1 / 0.42:.3f})")

@@ -1,4 +1,4 @@
-"""Швидка звірка моделі з еталонами — одна команда для захисту (`just verify`)."""
+"""Швидка звірка моделі з еталонами для демонстрації на захисті."""
 
 import sys
 
@@ -55,17 +55,17 @@ def check_mm1k() -> bool:
 def check_network() -> bool:
     runs = replicate(task6.build, 10_000.0, n=10)
     return all(
-        abs(metric(runs, n, "mean_load")["mean"] - task6.LECTURE["mean_load"][i]) < 0.02
-        for i, n in enumerate(task6.NODES)
+        abs(metric(runs, n, "mean_load")["mean"] - th["mean_load"]) < 0.02
+        for n, th in zip(task6.NODES, task6.analytic(), strict=True)
     )
 
 
 CHECKS = [
-    ("траса одноканальної моделі = таблиця сл.13 Лекції 3.1", check_trace),
+    ("траса одноканальної моделі = ручний розрахунок", check_trace),
     ("траса двоканальної моделі на детермінованих часах", check_two_channels),
     ("баланс потоків у схемі 2.1 і в мережі з поверненням", check_balance),
     ("одноканальна модель ≈ аналітична M/M/1/5", check_mm1k),
-    ("мережа з поверненням ≈ аналітичний розв'язок Лекції 6", check_network),
+    ("мережа з поверненням ≈ аналітичний розв'язок мережі Джексона", check_network),
 ]
 
 
