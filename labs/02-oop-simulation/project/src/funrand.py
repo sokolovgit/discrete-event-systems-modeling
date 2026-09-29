@@ -14,7 +14,7 @@ def seed(value: int) -> None:
 
 
 def _uniform01() -> float:
-    # Нуль відкидаємо, бо ln 0 = -inf — той самий прийом, що й у методичці.
+    # Нуль відкидаємо, бо ln 0 = -inf.
     a = 0.0
     while a == 0.0:
         a = _rng.random()

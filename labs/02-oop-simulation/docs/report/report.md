@@ -385,7 +385,7 @@ def seed(value: int) -> None:
 
 
 def _uniform01() -> float:
-    # Нуль відкидаємо, бо ln 0 = -inf — той самий прийом, що й у методичці.
+    # Нуль відкидаємо, бо ln 0 = -inf.
     a = 0.0
     while a == 0.0:
         a = _rng.random()
@@ -1001,7 +1001,7 @@ def main():
         s = res["sim"][k]
         print(f"{k:12s} імітація {s['mean']:.4f} ± {s['half']:.4f}   теорія {res['theory'][k]:.4f}")
     manual = res["sim"]["p_failure_manual"]["mean"]
-    print(f"відмова за формулою методички (failure/served): {manual:.4f}")
+    print(f"відмова від обслугованих (failure/served): {manual:.4f}")
 
 
 if __name__ == "__main__":

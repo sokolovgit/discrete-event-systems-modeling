@@ -177,7 +177,7 @@ def main():
         s = res["sim"][k]
         print(f"{k:12s} імітація {s['mean']:.4f} ± {s['half']:.4f}   теорія {res['theory'][k]:.4f}")
     manual = res["sim"]["p_failure_manual"]["mean"]
-    print(f"відмова за формулою методички (failure/served): {manual:.4f}")
+    print(f"відмова від обслугованих (failure/served): {manual:.4f}")
 
 
 if __name__ == "__main__":
