@@ -1,0 +1,63 @@
+# Комп'ютерний практикум 2 — ООП-підхід до побудови імітаційних моделей ДПС
+
+_default:
+    @just --list
+
+# Усі завдання і перевірки
+all: task1 task3 task5 task6 verify
+
+# Завдання 1–2: один пристрій, траса подій, завантаження
+task1:
+    uv run python src/task1_2.py
+
+# Завдання 3–4: схема 2.1 і таблиця верифікації
+task3:
+    uv run python src/task3_4.py
+
+# Завдання 5: багатоканальний PROCESS
+task5:
+    uv run python src/task5.py
+
+# Завдання 6: розгалуження маршруту з поверненням
+task6:
+    uv run python src/task6.py
+
+# Звірка з еталонами: траса, баланс потоків, теорія
+verify:
+    uv run python src/verify.py
+
+# Скопіювати графіки у звіт
+sync-report:
+    cp out/*.png ../docs/report/assets/
+    @echo "графіки перенесено у docs/report/assets/"
+
+# Перерахувати все і оновити звіт
+rebuild: all sync-report
+
+# Прибрати згенероване
+clean:
+    rm -f out/*.png out/*.json
+
+# Форматування і лінт (конфіг — ruff.toml у корені репозиторію)
+fmt:
+    ruff format src
+    ruff check --fix src
+
+lint:
+    ruff format --check --diff src
+    ruff check src
+
+SKILL := env_var('HOME') / '.claude/skills/kpi-lab-report'
+REPORT := '../docs/report/report.md'
+
+# Шаблон стилів для звіту (потрібен один раз)
+reference:
+    python3 {{SKILL}}/scripts/make_reference_docx.py ../docs/report/reference.docx
+
+# Відрендерити блок-схему з блоку mermaid у звіті
+diagram:
+    python3 {{SKILL}}/scripts/render_diagram.py {{REPORT}}
+
+# Зібрати звіт: just report [Прізвище_Ім'я_група_2.docx]
+report *NAME:
+    python3 {{SKILL}}/scripts/build_report.py {{REPORT}} {{NAME}}
