@@ -7,6 +7,7 @@ ORDER = [
     ("formulas", "kb/formulas.md"),
     ("algorithms", "kb/algorithms.md"),
     ("glossary", "kb/glossary.md"),
+    ("ref-oop-design", "kb/reference/simulation-oop-design.md"),
     ("ref-petriobj", "kb/reference/petriobj-library.md"),
     ("ref-petrisim", "kb/reference/petrisim-api.md"),
     ("ref-infarc", "kb/reference/information-arc.md"),
