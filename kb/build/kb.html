@@ -168,6 +168,71 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
   </style>
   <style>
   :root{--bg:#fbfbf9;--fg:#1a1a1a;--mut:#5a5a5a;--line:#d8d8d2;--acc:#7a1f1f;--code:#f2f2ee;--box:#f6f6f2}
@@ -239,26 +304,30 @@ id="toc-факторний-експеримент-4.1">9. Факторний е�
 </ul></li>
 <li><a href="#algorithms" id="toc-algorithms">Алгоритми курсу</a>
 <ul>
+<li><a
+href="#алгоритм-імітації-дпс-за-принципом-найближчої-події-1.3-1.4"
+id="toc-алгоритм-імітації-дпс-за-принципом-найближчої-події-1.3-1.4">1.
+Алгоритм імітації ДПС за принципом найближчої події — 1.3, 1.4</a></li>
 <li><a href="#алгоритм-імітації-стохастичної-мережі-петрі"
-id="toc-алгоритм-імітації-стохастичної-мережі-петрі">1. Алгоритм
+id="toc-алгоритм-імітації-стохастичної-мережі-петрі">2. Алгоритм
 імітації стохастичної мережі Петрі</a></li>
 <li><a href="#алгоритм-імітації-петрі-обєктної-моделі"
-id="toc-алгоритм-імітації-петрі-обєктної-моделі">2. Алгоритм імітації
+id="toc-алгоритм-імітації-петрі-обєктної-моделі">3. Алгоритм імітації
 Петрі-об’єктної моделі</a></li>
 <li><a href="#побудова-дерева-досяжності"
-id="toc-побудова-дерева-досяжності">3. Побудова дерева
+id="toc-побудова-дерева-досяжності">4. Побудова дерева
 досяжності</a></li>
 <li><a href="#аналіз-властивостей-мережі"
-id="toc-аналіз-властивостей-мережі">4. Аналіз властивостей
+id="toc-аналіз-властивостей-мережі">5. Аналіз властивостей
 мережі</a></li>
 <li><a href="#статистична-обробка-факторного-експерименту"
-id="toc-статистична-обробка-факторного-експерименту">5. Статистична
+id="toc-статистична-обробка-факторного-експерименту">6. Статистична
 обробка факторного експерименту</a></li>
 <li><a href="#метод-найшвидшого-підйому-оптимізація"
-id="toc-метод-найшвидшого-підйому-оптимізація">6. Метод найшвидшого
+id="toc-метод-найшвидшого-підйому-оптимізація">7. Метод найшвидшого
 підйому (оптимізація)</a></li>
 <li><a href="#генетичний-алгоритм-еволюційна-стратегія"
-id="toc-генетичний-алгоритм-еволюційна-стратегія">7. Генетичний алгоритм
+id="toc-генетичний-алгоритм-еволюційна-стратегія">8. Генетичний алгоритм
 (еволюційна стратегія)</a></li>
 </ul></li>
 <li><a href="#glossary" id="toc-glossary">Глосарій курсу</a>
@@ -284,6 +353,28 @@ id="toc-планування-експерименту-4.1">Планування 
 4.1</a></li>
 <li><a href="#оптимізація-4.2" id="toc-оптимізація-4.2">Оптимізація —
 4.2</a></li>
+</ul></li>
+<li><a href="#ref-oop-design"
+id="toc-ref-oop-design">Об’єктно-орієнтований алгоритм імітації ДПС —
+еталонна архітектура</a>
+<ul>
+<li><a href="#діаграма-класів" id="toc-діаграма-класів">Діаграма
+класів</a></li>
+<li><a href="#контракт-класу-element"
+id="toc-контракт-класу-element">Контракт класу Element</a></li>
+<li><a href="#цикл-імітації" id="toc-цикл-імітації">Цикл
+імітації</a></li>
+<li><a href="#логіка-process" id="toc-логіка-process">Логіка
+Process</a></li>
+<li><a href="#вихідні-характеристики"
+id="toc-вихідні-характеристики">Вихідні характеристики</a></li>
+<li><a href="#funrand" id="toc-funrand">FunRand</a></li>
+<li><a href="#еталонний-прогін-для-верифікації"
+id="toc-еталонний-прогін-для-верифікації">Еталонний прогін для
+верифікації</a></li>
+<li><a href="#що-доведеться-змінити-в-практикумі-2"
+id="toc-що-доведеться-змінити-в-практикумі-2">Що доведеться змінити в
+практикумі 2</a></li>
 </ul></li>
 <li><a href="#ref-petriobj" id="toc-ref-petriobj">Бібліотека класів
 Петрі-об’єктного моделювання (<code>PetriObj</code> package)</a>
@@ -463,6 +554,9 @@ id="toc-неоднозначності-які-варто-звірити-з-ор�
 <li><a href="#практикум-1-генератори-випадкових-чисел"
 id="toc-практикум-1-генератори-випадкових-чисел">Практикум 1 «Генератори
 випадкових чисел»</a></li>
+<li><a href="#про-обєктно-орієнтований-еталон-практикуми-24"
+id="toc-про-обєктно-орієнтований-еталон-практикуми-24">Про
+об’єктно-орієнтований еталон (практикуми 2–4)</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -817,7 +911,59 @@ d_{залиш} = \frac{\sum(y_{i1}-\bar{y}_1)^2+\sum(y_{i2}-\bar{y}_2)^2}{2(p-1)
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>&lt;</mo><msub><mi>F</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub></mrow><annotation encoding="application/x-tex">F &lt; F_{кр}</annotation></semantics></math>.)</p>
 </blockquote>
 <h1 id="algorithms">Алгоритми курсу</h1>
-<h2 id="алгоритм-імітації-стохастичної-мережі-петрі">1. Алгоритм
+<h2 id="алгоритм-імітації-дпс-за-принципом-найближчої-події-1.3-1.4">1.
+Алгоритм імітації ДПС за принципом найближчої події — <a
+href="../pages/t13-l3/p008.md">1.3</a>, <a
+href="../pages/t14-l4/p011.md">1.4</a></h2>
+<p>Базовий алгоритм курсу. Об’єктно-орієнтована форма, еталон — <a
+href="#ref-oop-design"><code>reference/simulation-oop-design.md</code></a>.</p>
+<pre><code>вхід: список елементів list, час моделювання T
+tcurr ← 0
+
+доки tcurr &lt; T:
+    tnext ← min(e.tnext по всіх e ∈ list)        # момент найближчої події
+    event ← елемент, якому належить tnext
+
+    для кожного e ∈ list:                        # ДО просування часу!
+        e.doStatistics(tnext − tcurr)            # накопичити Σ xᵢ·Δtᵢ
+
+    tcurr ← tnext
+    для кожного e ∈ list: e.tcurr ← tcurr
+
+    event.outAct()                               # основна подія
+    для кожного e ∈ list:                        # одночасні події
+        якщо e.tnext == tcurr: e.outAct()
+
+вивести результати: накопичені суми поділити на фактичний tcurr</code></pre>
+<p><strong>Події елемента <code>Process</code>:</strong></p>
+<pre><code>inAct():                       # надходження вимоги
+    якщо state == 0:           # пристрій вільний
+        state ← 1
+        tnext ← tcurr + getDelay()
+    інакше якщо queue &lt; maxqueue:
+        queue ← queue + 1
+    інакше:
+        failure ← failure + 1
+
+outAct():                      # завершення обслуговування
+    quantity ← quantity + 1
+    tnext ← +∞                 # «подія не запланована»
+    state ← 0
+    якщо queue &gt; 0:
+        queue ← queue − 1
+        state ← 1
+        tnext ← tcurr + getDelay()</code></pre>
+<blockquote>
+<p><strong>Три місця, де найчастіше помиляються:</strong> 1. статистика
+збирається <strong>перед</strong> <code>tcurr ← tnext</code>, інакше
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta t = 0</annotation></semantics></math>;
+2. <code>tnext ← +∞</code> на початку <code>outAct()</code> — інакше
+подія спрацює повторно; 3. підсумкове ділення — на
+<strong>фактичний</strong> <code>tcurr</code>, а не на задане
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+(цикл завжди переступає межу).</p>
+</blockquote>
+<h2 id="алгоритм-імітації-стохастичної-мережі-петрі">2. Алгоритм
 імітації стохастичної мережі Петрі</h2>
 <p>Джерело: <a href="../pages/t19-l11/p010.md">Лекція 11, сл.11</a></p>
 <pre><code>S ← S(t0)                       # початковий стан
@@ -848,7 +994,7 @@ while t_n &lt; timeModeling:
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mo>+</mo></msup><annotation encoding="application/x-tex">D^{+}</annotation></semantics></math></strong>
 — на старті запланованих подій ще немає.</li>
 </ol>
-<h2 id="алгоритм-імітації-петрі-обєктної-моделі">2. Алгоритм імітації
+<h2 id="алгоритм-імітації-петрі-обєктної-моделі">3. Алгоритм імітації
 Петрі-об’єктної моделі</h2>
 <p>Джерело: <a href="../pages/t21-l14/p005.md">Лекція 14, сл.6</a></p>
 <pre><code>1. Формувати список Петрі-об&#39;єктів
@@ -864,7 +1010,7 @@ while t_n &lt; timeModeling:
 події, він мусить спробувати <code>input()</code> — маркери могли
 з’явитись у його <strong>спільних позиціях</strong> через дії вибраного
 об’єкта.</p>
-<h2 id="побудова-дерева-досяжності">3. Побудова дерева досяжності</h2>
+<h2 id="побудова-дерева-досяжності">4. Побудова дерева досяжності</h2>
 <p>Джерело: <a href="../pages/t19-l9/p020.md">Лекція 9, сл.21</a></p>
 <pre><code>корінь ← M0
 черга ← [M0]
@@ -882,7 +1028,7 @@ while черга не порожня:
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>,
 одного разу з’явившись, <strong>не зникає</strong>: додавання чи
 віднімання від нескінченності є нескінченність.</p>
-<h2 id="аналіз-властивостей-мережі">4. Аналіз властивостей мережі</h2>
+<h2 id="аналіз-властивостей-мережі">5. Аналіз властивостей мережі</h2>
 <p>Джерело: <a href="../pages/t19-l9/p026.md">Лекція 9, сл.27</a></p>
 <table>
 <colgroup>
@@ -928,7 +1074,7 @@ while черга не порожня:
 3. Знайти T-інваріант (a v = 0, v &gt; 0):
    є → модель повертається у вихідний стан
 4. За потреби — дерево досяжності для обмеженості</code></pre>
-<h2 id="статистична-обробка-факторного-експерименту">5. Статистична
+<h2 id="статистична-обробка-факторного-експерименту">6. Статистична
 обробка факторного експерименту</h2>
 <p>Джерело: <a href="../pages/t41-l16/p012.md">Лекція 16, сл.13–18</a>,
 довідник: <a href="#ref-factorial">factorial-experiment.md</a></p>
@@ -941,7 +1087,7 @@ while черга не порожня:
 6. Стьюдент: t_j = |b_j|·sqrt(N·p / D) ;  t_j &lt; t_кр → ВИКРЕСЛИТИ доданок
 7. Фішер:    D_ад = Σ(y_i − y_i^рег)² / (N − d) ;  F = D_ад / D
              F &lt; F_кр → рівняння адекватне</code></pre>
-<h2 id="метод-найшвидшого-підйому-оптимізація">6. Метод найшвидшого
+<h2 id="метод-найшвидшого-підйому-оптимізація">7. Метод найшвидшого
 підйому (оптимізація)</h2>
 <p>Джерело: <a href="../pages/t42-l17/p001.md">Лекція 17, сл.2</a></p>
 <pre><code>X ← початкова точка
@@ -952,7 +1098,7 @@ repeat:
     рухатись уздовж напрямку, доки відгук зростає
     X ← нова точка
 until крок не дає приросту</code></pre>
-<h2 id="генетичний-алгоритм-еволюційна-стратегія">7. Генетичний алгоритм
+<h2 id="генетичний-алгоритм-еволюційна-стратегія">8. Генетичний алгоритм
 (еволюційна стратегія)</h2>
 <p>Джерело: <a href="../pages/t42-l17/p007.md">Лекція 17, сл.8</a></p>
 <pre><code>популяція ← {A_1, ..., A_20}          # A = (r_1, g_1, ..., r_n, g_n)
@@ -1420,6 +1566,320 @@ href="../pages/t42-l17/p001.md">4.2</a></h2>
 </tr>
 </tbody>
 </table>
+<h1 id="ref-oop-design">Об’єктно-орієнтований алгоритм імітації ДПС —
+еталонна архітектура</h1>
+<p>Зведення еталонної реалізації з <strong>Лекції 4</strong> (тема 1.4,
+слайди 3–13) та <strong>методички практикуму 2</strong>
+(<code>docs/03 …/КомпПрактикум_2.pdf</code>, стор. 9–17).</p>
+<p><strong>Це основне джерело для практикумів 2–4.</strong> Там, де
+лекція і методичка розходяться, нижче стоїть ⚠️ і вказано, яка версія
+правильна. Повний перелік розбіжностей — у <a
+href="#errors"><code>source-errors.md</code></a>.</p>
+<h2 id="діаграма-класів">Діаграма класів</h2>
+<pre><code>        ┌──────────┐            ┌────────────┐
+        │  Model   │◀ - - - - - │  SimModel  │   точка входу
+        └────┬─────┘            └────────────┘
+             ◇  List&lt;Element&gt;
+             │
+        ┌────┴─────┐            ┌────────────┐
+        │ Element  │ - - - - - ▶│  FunRand   │   Exp / Unif / Norm
+        └────┬─────┘            └────────────┘
+             △
+        ┌────┴──────┐
+   ┌────┴────┐  ┌───┴───────┐
+   │ Create  │  │  Process  │
+   └─────────┘  └───────────┘</code></pre>
+<blockquote>
+<p>На слайді штрихова стрілка намальована від <code>Model</code> до
+<code>SimModel</code>; за змістом залежність протилежна —
+<code>SimModel</code> створює <code>Model</code>. Вище напрям
+виправлено.</p>
+</blockquote>
+<p><code>DESPOSE</code> окремим класом <strong>не реалізується</strong>:
+вихід із моделі — це <code>nextElement == null</code>.</p>
+<h2 id="контракт-класу-element">Контракт класу Element</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Зміст</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tcurr</code></td>
+<td>поточний модельний час (роздається моделлю всім елементам)</td>
+</tr>
+<tr>
+<td><code>tnext</code></td>
+<td>момент наступної події <strong>цього</strong> елемента;
+<code>Double.MAX_VALUE</code> = не запланована</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>0 — вільний, 1 — зайнятий</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>лічильник <strong>виходів</strong> з елемента</td>
+</tr>
+<tr>
+<td><code>delayMean</code>, <code>delayDev</code>,
+<code>distribution</code></td>
+<td>параметри часової затримки</td>
+</tr>
+<tr>
+<td><code>nextElement</code></td>
+<td>наступний елемент у маршруті</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>порядковий номер; видається статичним лічильником
+<code>nextId</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Хто перевизначає</th>
+<th>Контракт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getDelay()</code></td>
+<td>—</td>
+<td>згенерувати затримку за <code>distribution</code></td>
+</tr>
+<tr>
+<td><code>inAct()</code></td>
+<td><code>Process</code></td>
+<td>вимога <strong>входить</strong> в елемент</td>
+</tr>
+<tr>
+<td><code>outAct()</code></td>
+<td><code>Create</code>, <code>Process</code></td>
+<td>вимога <strong>виходить</strong>; у предку —
+<code>quantity++</code></td>
+</tr>
+<tr>
+<td><code>doStatistics(delta)</code></td>
+<td><code>Process</code></td>
+<td>накопичити статистику за інтервал <code>delta</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="цикл-імітації">Цикл імітації</h2>
+<p>Порядок кроків — це те, що ламається найчастіше:</p>
+<pre><code>while tcurr &lt; time:
+    1. tnext ← min(e.tnext for e in list);  event ← відповідний елемент
+    2. for e in list: e.doStatistics(tnext − tcurr)      ← ДО просування часу
+    3. tcurr ← tnext;  for e in list: e.tcurr ← tcurr
+    4. event.outAct()
+    5. for e in list: if e.tnext == tcurr: e.outAct()    ← одночасні події</code></pre>
+<p><strong>Крок 2 обов’язково перед кроком 3.</strong> Якщо просунути
+час раніше, інтервал
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math>
+стане нульовим і вся зважена за часом статистика обнулиться.</p>
+<p><strong>Крок 5</strong> — обробка конфлікту подій: після основної
+події можуть виявитись інші елементи, чия подія припадає на той самий
+момент.</p>
+<h2 id="логіка-process">Логіка Process</h2>
+<pre><code>inAct():                          # надходження вимоги
+    if state == 0:
+        state ← 1
+        tnext ← tcurr + getDelay()
+    elif queue &lt; maxqueue:
+        queue ← queue + 1
+    else:
+        failure ← failure + 1
+
+outAct():                         # завершення обслуговування
+    quantity ← quantity + 1
+    tnext ← +∞
+    state ← 0
+    if queue &gt; 0:
+        queue ← queue − 1
+        state ← 1
+        tnext ← tcurr + getDelay()
+
+doStatistics(delta):
+    meanQueue ← meanQueue + queue · delta</code></pre>
+<p>⚠️ <strong><code>Process.outAct()</code> не передає вимогу
+далі.</strong> Для схеми <code>CREATE → PROCESS → DESPOSE</code> цього
+досить, але для ланцюга <code>PROCESS 1 → PROCESS 2 → PROCESS 3</code>
+(пункт 3 практикуму 2) потрібен виклик <code>nextElement.inAct()</code>
+— інакше вимоги застрягають у першому пристрої.</p>
+<h2 id="вихідні-характеристики">Вихідні характеристики</h2>
+<p>Накопичувати треба <strong>зважені за часом суми</strong>, а середнє
+рахувати наприкінці:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Показник</th>
+<th>Накопичення</th>
+<th>Підсумок</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>середня довжина черги</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>q</mi><mi>k</mi></msub><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\sum q_k \Delta t_k</annotation></semantics></math></td>
+<td>поділити на <strong>фактичний</strong> <code>tcurr</code></td>
+</tr>
+<tr>
+<td>середнє завантаження</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mi>s</mi><mi>t</mi><mi>a</mi><mi>t</mi><msub><mi>e</mi><mi>k</mi></msub><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\sum state_k \Delta t_k</annotation></semantics></math></td>
+<td>поділити на <code>tcurr</code></td>
+</tr>
+<tr>
+<td>ймовірність відмови</td>
+<td>лічильник <code>failure</code></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msub><mi>N</mi><mrow><mi>u</mi><mi>n</mi><mi>s</mi><mi>e</mi><mi>r</mi><mi>v</mi></mrow></msub><mi>/</mi><msub><mi>N</mi><mrow><mi>a</mi><mi>l</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">P = N_{unserv}/N_{all}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ <strong>Ймовірність відмови в еталонному коді порахована
+неправильно:</strong> <code>failure / quantity</code> ділить на
+кількість <strong>обслугованих</strong>. За <a
+href="../pages/t13-l3/p020.md">сл.21 Лекції 3.1</a> знаменник —
+<strong>усі</strong> вимоги, що надійшли, тобто
+<code>failure + quantity</code>.</p>
+<p>⚠️ <strong>Середнє завантаження пристрою в еталонному коді не
+збирається взагалі</strong> — є лише <code>meanQueue</code>. Додати його
+— це пункт 2 практикуму 2.</p>
+<h2 id="funrand">FunRand</h2>
+<p>Реалізація є лише в методичці практикуму 2 (стор. 8), на слайдах її
+немає:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">static</span> <span class="dt">double</span> <span class="fu">Exp</span><span class="op">(</span><span class="dt">double</span> timeMean<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> a <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>a <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> a <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">random</span><span class="op">();</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">-</span>timeMean <span class="op">*</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">log</span><span class="op">(</span>a<span class="op">);</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">static</span> <span class="dt">double</span> <span class="fu">Unif</span><span class="op">(</span><span class="dt">double</span> timeMin<span class="op">,</span> <span class="dt">double</span> timeMax<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> a <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>a <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> a <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">random</span><span class="op">();</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> timeMin <span class="op">+</span> a <span class="op">*</span> <span class="op">(</span>timeMax <span class="op">-</span> timeMin<span class="op">);</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">static</span> <span class="dt">double</span> <span class="fu">Norm</span><span class="op">(</span><span class="dt">double</span> timeMean<span class="op">,</span> <span class="dt">double</span> timeDeviation<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> timeMean <span class="op">+</span> timeDeviation <span class="op">*</span> <span class="kw">new</span> <span class="bu">Random</span><span class="op">().</span><span class="fu">nextGaussian</span><span class="op">();</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Цикл <code>while (a == 0)</code> відкидає нуль, бо
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>0</mn><mo>=</mo><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">\ln 0 = -\infty</annotation></semantics></math>
+— той самий прийом, що і в практикумі 1.</p>
+<p>⚠️ <strong><code>Element.getDelay()</code> викликає
+<code>Unif(delayMean, delayDev)</code></strong>, тоді як сигнатура
+методу — <code>Unif(timeMin, timeMax)</code>. Для рівномірного закону
+передавайте <strong>межі інтервалу</strong>, а не середнє й
+відхилення.</p>
+<h2 id="еталонний-прогін-для-верифікації">Еталонний прогін для
+верифікації</h2>
+<p>Параметри (<a href="../pages/t14-l4/p012.md">Лекція 4, сл.13</a>):
+<code>Create(2.0, exp)</code>, <code>Process(1.0, exp)</code>,
+<code>maxqueue = 5</code>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">T = 1000</annotation></semantics></math>.</p>
+<p>Результат (<a href="../pages/t14-l4/p013.md">сл.14</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Показник</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Згенеровано</td>
+<td>508</td>
+</tr>
+<tr>
+<td>Обслуговано</td>
+<td>501</td>
+</tr>
+<tr>
+<td>Відмов</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Середня довжина черги</td>
+<td>0,61165</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Це <strong>один прогін з одним зерном</strong>, а не сподівання.
+Теоретично при
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\lambda = 0{,}5</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu = 1{,}0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\rho = 0{,}5</annotation></semantics></math>:
+надходжень за час 1000 — близько 500
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>≈</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">\sigma \approx 22</annotation></semantics></math>),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>q</mi></msub><mo>=</mo><msup><mi>ρ</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">L_q = \rho^2/(1-\rho) = 0{,}5</annotation></semantics></math>
+для M/M/1 без обмеження черги. Отримані числа узгоджені.</p>
+</blockquote>
+<p>Друга, незалежна точка звірки — покрокова траса стану на <a
+href="../pages/t13-l3/p012.md">сл.13 Лекції 3.1</a> (сім подій, таблиця
+«черга / канал»), а для мереж із розгалуженням — <a
+href="#ref-benchmark"><code>qn-benchmark.md</code></a>.</p>
+<h2 id="що-доведеться-змінити-в-практикумі-2">Що доведеться змінити в
+практикумі 2</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Пункт завдання</th>
+<th>Що зачіпає</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. середнє завантаження</td>
+<td>новий накопичувач у <code>Process.doStatistics()</code></td>
+</tr>
+<tr>
+<td>3. схема з трьох <code>PROCESS</code></td>
+<td><code>Process.outAct()</code> має викликати
+<code>nextElement.inAct()</code></td>
+</tr>
+<tr>
+<td>5. кілька ідентичних пристроїв</td>
+<td><code>state</code> 0/1 → лічильник зайнятих каналів;
+<code>tnext</code> один → черга моментів звільнення по каналах</td>
+</tr>
+<tr>
+<td>6. розгалуження маршруту</td>
+<td><code>nextElement</code> → список наступних з імовірностями; можливі
+повернення назад</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Пункт 5 ламає припущення «один елемент — одна запланована подія», на
+якому тримається крок 1 циклу. Варіанти: тримати в <code>Process</code>
+масив моментів звільнення і віддавати <code>tnext = min(...)</code>, або
+моделювати кожен канал окремим елементом.</p>
+</blockquote>
 <h1 id="ref-petriobj">Бібліотека класів Петрі-об’єктного моделювання
 (<code>PetriObj</code> package)</h1>
 <p>Джерело: Лекція 12 «Формалізм Петрі-об’єктної моделі», слайд 17
@@ -3893,6 +4353,54 @@ id="змістовні-помилки-можуть-призвести-до-не�
 <td>за структурою мережі — «завдань <strong>B</strong>» (гілка йде від
 переходу B)</td>
 </tr>
+<tr>
+<td>6</td>
+<td>Лекція 4 (1.4), сл.13</td>
+<td>у <code>SimModel</code> <strong>бракує</strong>
+<code>c.setNextElement(p)</code></td>
+<td>без нього <code>Create.outAct()</code> викликає <code>inAct()</code>
+на <code>null</code> → <strong>NullPointerException</strong> на першій
+події. У методичці практикуму 2 (стор.17) рядок є</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Лекція 4 (1.4), сл.11</td>
+<td><code>failure probability = p.getFailure() / p.getQuantity()</code>
+— ділення на кількість <strong>обслугованих</strong></td>
+<td>за сл.21 Лекції 3.1
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msub><mi>N</mi><mrow><mi>u</mi><mi>n</mi><mi>s</mi><mi>e</mi><mi>r</mi><mi>v</mi></mrow></msub><mi>/</mi><msub><mi>N</mi><mrow><mi>a</mi><mi>l</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">P = N_{unserv}/N_{all}</annotation></semantics></math>,
+знаменник — <strong>усі</strong> вимоги, що надійшли
+(<code>failure + quantity</code>)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Лекція 3.1 (1.3), сл.16 vs практикум 2, стор.6</td>
+<td>умова вибору події: <code>if (t1 &lt;= tnext)</code> проти
+<code>if (t1 &lt; tnext)</code></td>
+<td>різний пріоритет при <strong>збігу</strong> моментів часу — це
+«конфлікт подій» зі сл.23. Обрати свідомо і зафіксувати у звіті</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Лекція 4 (1.4), сл.5</td>
+<td><code>getDelay()</code> викликає
+<code>Unif(delayMean, delayDev)</code>, а сигнатура —
+<code>Unif(timeMin, timeMax)</code></td>
+<td>для рівномірного закону передавати <strong>межі інтервалу</strong>;
+інакше <code>unif(5, 2)</code> дасть порожній інтервал
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>5</mn><mo>;</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[5;2]</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Практикум 2, рис.2.3</td>
+<td>7 позначок подій, але лише <strong>6</strong> міток часу
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>M</mi><mn>1</mn></mrow></msub><mi>…</mi><msub><mi>t</mi><mrow><mi>M</mi><mn>6</mn></mrow></msub></mrow><annotation encoding="application/x-tex">t_{M1}…t_{M6}</annotation></semantics></math>;
+послідовність
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><msub><mi>W</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub><msub><mi>W</mi><mn>2</mn></msub><msub><mi>V</mi><mn>3</mn></msub><msub><mi>W</mi><mn>3</mn></msub><msub><mi>V</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">V_1 W_1 V_2 W_2 V_3 W_3 V_4</annotation></semantics></math></td>
+<td>у Лекції 3.1, сл.12 — 7 міток і послідовність
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><msub><mi>W</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub><msub><mi>V</mi><mn>3</mn></msub><msub><mi>W</mi><mn>2</mn></msub><msub><mi>W</mi><mn>3</mn></msub><msub><mi>V</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">V_1 W_1 V_2 V_3 W_2 W_3 V_4</annotation></semantics></math>,
+узгоджена з таблицею стану на сл.13. Брати версію лекції</td>
+</tr>
 </tbody>
 </table>
 <h2 id="мовна-неоднорідність-залишки-російськомовних-версій">Мовна
@@ -3912,23 +4420,23 @@ id="змістовні-помилки-можуть-призвести-до-не�
 </thead>
 <tbody>
 <tr>
-<td>6</td>
+<td>11</td>
 <td>Лекція 6 (1.7), сл.17</td>
 <td>«Маркер <strong>символизирует выполнение условия</strong>»</td>
 </tr>
 <tr>
-<td>7</td>
+<td>12</td>
 <td>Лекція 6 (1.7), сл.41</td>
 <td>«завдань В <strong>и</strong> інших» (російське <em>и</em>)</td>
 </tr>
 <tr>
-<td>8</td>
+<td>13</td>
 <td>Лекція 12 (2.1), сл.8</td>
 <td><code>doT()</code> — «Виконати <strong>специфические</strong>
 дії»</td>
 </tr>
 <tr>
-<td>9</td>
+<td>14</td>
 <td>Лекція 13 (2.2), сл.11–14</td>
 <td><code>ПОЛЬЗОВАТЕЛЬ</code>, <code>ЗАДАНИЕ</code>,
 <code>Потребность задания в ОР</code>,
@@ -3936,36 +4444,36 @@ id="змістовні-помилки-можуть-призвести-до-не�
 <code>Информация о доступном количестве…</code></td>
 </tr>
 <tr>
-<td>10</td>
+<td>15</td>
 <td>Лекція 13 (2.2), сл.14</td>
 <td><code>Информация о количестве виртуального ОР пользователя D</code>
 (для A, B, C — українською)</td>
 </tr>
 <tr>
-<td>11</td>
+<td>16</td>
 <td>Лекція 13 (2.2), сл.23</td>
 <td>заголовок «<strong>Сеть Петри</strong>-об’єкта <strong>світлоофорное
 регулирование</strong>»</td>
 </tr>
 <tr>
-<td>12</td>
+<td>17</td>
 <td>Лекція 13 (2.2), сл.24</td>
 <td>«Сеть Петри-об’єкта Регулирование знаками <strong>дорожного</strong>
 руху»; «<strong>главной/неглавной</strong> дороги»</td>
 </tr>
 <tr>
-<td>13</td>
+<td>18</td>
 <td>Лекція 13 (2.2), сл.19</td>
 <td>«<strong>Виходная</strong> точка перехрестя 1 =
 <strong>Входная</strong> точка дороги»</td>
 </tr>
 <tr>
-<td>14</td>
+<td>19</td>
 <td>Лекція 13 (2.2), сл.21</td>
 <td>«<strong>ВИХІДНАЯ</strong> ТОЧКА ПЕРЕХРЕСТЯ»</td>
 </tr>
 <tr>
-<td>15</td>
+<td>20</td>
 <td>Лекція 15 (2.2), сл.32</td>
 <td>«Основной такт 1-<strong>ой</strong> фази»</td>
 </tr>
@@ -3995,40 +4503,62 @@ id="змістовні-помилки-можуть-призвести-до-не�
 </thead>
 <tbody>
 <tr>
-<td>16</td>
+<td>21</td>
 <td>Лекція 6 (1.6), сл.6</td>
 <td>«Середня <strong>досхина</strong> черги СМО4»</td>
 <td>«довжина»</td>
 </tr>
 <tr>
-<td>17</td>
+<td>22</td>
 <td>Лекція 13 (2.2), сл.20</td>
 <td>клас <code>TrafficLigth</code></td>
 <td><code>TrafficLight</code></td>
 </tr>
 <tr>
-<td>18</td>
+<td>23</td>
 <td>Лекція 13/15 (2.2)</td>
 <td><code>планувальникк</code> (подвоєне «к»)</td>
 <td><code>планувальник</code></td>
 </tr>
 <tr>
-<td>19</td>
+<td>24</td>
 <td>Лекція 14 (2.1), сл.9</td>
 <td>«Петрі-об’<strong>єків</strong>»</td>
 <td>«Петрі-об’єктів»</td>
 </tr>
 <tr>
-<td>20</td>
+<td>25</td>
 <td>Лекція 13 (2.2), сл.23</td>
 <td>«Проміжнийтакт» (без пробілу)</td>
 <td>«Проміжний такт»</td>
 </tr>
 <tr>
-<td>21</td>
+<td>26</td>
 <td>Лекція 13/15 (2.2)</td>
 <td><code>предоставленного ОР</code></td>
 <td><code>наданого ОР</code></td>
+</tr>
+<tr>
+<td>27</td>
+<td>Лекція 4 (1.4), сл.6</td>
+<td><code>public String getDistribution() { eturn distribution; }</code></td>
+<td><code>return</code> — загублена літера <code>r</code>; у методичці
+практикуму 2 (стор.13) набрано правильно</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Лекція 3.1 (1.3), сл.18</td>
+<td>в одному лістингу <code>FunRand.exp(...)</code> і
+<code>FunRand.Exp(...)</code></td>
+<td>у Java це різні методи — код не компілюється; у методичці обидва
+<code>Exp</code></td>
+</tr>
+<tr>
+<td>29</td>
+<td>Лекція 4 (1.4), сл.4</td>
+<td><code>name = "anonymus"</code></td>
+<td><code>anonymous</code>; до того ж присвоєння одразу перезаписується
+на <code>"element" + id</code> — мертвий код</td>
 </tr>
 </tbody>
 </table>
@@ -4115,7 +4645,7 @@ class="uri">https://github.com/StetsenkoInna/PetriObjModelPaint</a></p>
 </thead>
 <tbody>
 <tr>
-<td>22</td>
+<td>30</td>
 <td>Лекція 11 (1.9), сл.16</td>
 <td>символ у
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐑</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>∓</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\mathbf{R} = \{1{,}0 \mp 0{,}5\}</annotation></semantics></math>
@@ -4123,26 +4653,46 @@ class="uri">https://github.com/StetsenkoInna/PetriObjModelPaint</a></p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>;</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0{,}5; 1{,}5]</annotation></semantics></math></td>
 </tr>
 <tr>
-<td>23</td>
+<td>31</td>
 <td>Лекція 6 (1.7), сл.41</td>
 <td>кінцеві точки штрихових (інформаційних) дуг на растрі
 нерозбірливі</td>
 </tr>
 <tr>
-<td>24</td>
+<td>32</td>
 <td>Лекція 11 (1.9), сл.5</td>
 <td>маркування позицій у числовому прикладі читається частково
 (<code>3</code>, <code>20</code>, <code>15</code>)</td>
 </tr>
 <tr>
-<td>25</td>
+<td>33</td>
 <td>Лекція 9 (1.9), сл.26</td>
 <td>порядок листків у нижній частині дерева досяжності</td>
 </tr>
 <tr>
-<td>26</td>
+<td>34</td>
 <td>Лекція 12 (2.1), сл.15</td>
 <td>напрямки окремих дуг у центрі схеми «Маршрутки» накладаються</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Лекція 4 (1.4), сл.3</td>
+<td>штрихова стрілка UML намальована від <code>Model</code> до
+<code>SimModel</code>; за змістом залежність протилежна —
+<code>SimModel</code> створює <code>Model</code></td>
+</tr>
+<tr>
+<td>36</td>
+<td>Лекція 3.1 (1.3), сл.21 vs тема 1.7</td>
+<td><strong>протилежні позначення</strong>: тут
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+— довжина черги,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+— час очікування; у Лекції 7 навпаки
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+— довжина,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+— час). Не помилка, але у звіті позначення треба визначати явно</td>
 </tr>
 </tbody>
 </table>
@@ -4168,7 +4718,7 @@ class="uri">https://github.com/StetsenkoInna/PetriObjModelPaint</a></p>
 </thead>
 <tbody>
 <tr>
-<td>27</td>
+<td>37</td>
 <td>с.1, формула 2-го генератора</td>
 <td>у текстовому шарі PDF <strong>надрядкові індекси губляться</strong>:
 параметри витягуються як <code>a=513, c=231</code></td>
@@ -4176,7 +4726,7 @@ class="uri">https://github.com/StetsenkoInna/PetriObjModelPaint</a></p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><msup><mn>2</mn><mn>31</mn></msup><mo>=</mo><mn>2</mn><mspace width="0.167em"></mspace><mn>147</mn><mspace width="0.167em"></mspace><mn>483</mn><mspace width="0.167em"></mspace><mn>648</mn></mrow><annotation encoding="application/x-tex">c=2^{31}=2\,147\,483\,648</annotation></semantics></math></td>
 </tr>
 <tr>
-<td>28</td>
+<td>38</td>
 <td>с.14, табл. 1.1, рядок «Ерланга»</td>
 <td>у стовпці щільності стоїть
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>x</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\lambda e^{-\lambda x}</annotation></semantics></math>
@@ -4187,7 +4737,7 @@ class="uri">https://github.com/StetsenkoInna/PetriObjModelPaint</a></p>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msup><mi>λ</mi><mi>k</mi></msup><msup><mi>x</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>x</mi></mrow></msup></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">f(x)=\dfrac{\lambda^{k}x^{k-1}e^{-\lambda x}}{(k-1)!}</annotation></semantics></math></td>
 </tr>
 <tr>
-<td>29</td>
+<td>39</td>
 <td>с.14, табл. 1.1, рядок «Вейбулла»</td>
 <td>показник експоненти надрукований як
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>/</mi><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></msup><annotation encoding="application/x-tex">e^{-(x/b)^{2}}</annotation></semantics></math>;
@@ -4199,7 +4749,7 @@ class="uri">https://github.com/StetsenkoInna/PetriObjModelPaint</a></p>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>/</mi><mi>b</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>a</mi></msup></mrow></msup><annotation encoding="application/x-tex">e^{-(x/b)^{a}}</annotation></semantics></math></td>
 </tr>
 <tr>
-<td>30</td>
+<td>40</td>
 <td>с.14, табл. 1.1, рядок «Трикутний»</td>
 <td>умова другої гілки надрукована як <code>m ≤ x ≥ b</code></td>
 <td><code>m ≤ x ≤ b</code></td>
@@ -4215,5 +4765,12 @@ class="uri">https://github.com/StetsenkoInna/PetriObjModelPaint</a></p>
 </blockquote>
 <p>Розбір і правильні формули — <a
 href="../labs/01-random-number-generators/docs/resources/distributions.md"><code>labs/01-random-number-generators/docs/resources/distributions.md</code></a>.</p>
+<h2 id="про-обєктно-орієнтований-еталон-практикуми-24">Про
+об’єктно-орієнтований еталон (практикуми 2–4)</h2>
+<p>Помилки 6–10, 27–29 і 35–36 стосуються одного лістингу, який
+доведеться набирати самостійно. Зведена — і виправлена — версія
+архітектури лежить у <a
+href="#ref-oop-design"><code>reference/simulation-oop-design.md</code></a>;
+беріть її, а не слайд.</p>
 </body>
 </html>
