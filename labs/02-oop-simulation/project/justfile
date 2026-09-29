@@ -58,6 +58,24 @@ reference:
 diagram:
     python3 {{SKILL}}/scripts/render_diagram.py {{REPORT}}
 
+# Перегенерувати додаток з кодом src/ у кінці звіту
+appendix:
+    #!/usr/bin/env python3
+    import ast, pathlib
+    report = pathlib.Path("{{REPORT}}")
+    order = ["funrand", "elements", "model", "theory", "experiment",
+             "task1_2", "task3_4", "task5", "task6", "verify"]
+    marker = "# Додаток А. Програмний код"
+    page_break = '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```'
+    body = report.read_text(encoding="utf-8").split(page_break + "\n\n" + marker)[0].rstrip()
+    parts = [body, "", page_break, "", marker, ""]
+    for i, name in enumerate(order, start=1):
+        code = pathlib.Path(f"src/{name}.py").read_text(encoding="utf-8").rstrip()
+        doc = (ast.get_docstring(ast.parse(code)) or "").splitlines()[0].rstrip(".").replace("—", "–")
+        parts += [f"## А.{i}. Модуль {name}.py", "", doc + ".", "", "```python", code, "```", ""]
+    report.write_text("\n".join(parts), encoding="utf-8")
+    print(f"додаток: {len(order)} модулів")
+
 # Зібрати звіт: just report [Прізвище_Ім'я_група_2.docx]
-report *NAME:
+report *NAME: appendix
     python3 {{SKILL}}/scripts/build_report.py {{REPORT}} {{NAME}}
