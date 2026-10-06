@@ -1,0 +1,10 @@
+%%{init: {'theme':'neutral', 'flowchart': {'rankSpacing': 40, 'nodeSpacing': 30, 'wrappingWidth': 400}}}%%
+flowchart LR
+    C(["Надходження<br/>exp(2)"]) --> Q1["СМО1<br/>1 канал, exp(0,6)"]
+    Q1 -- "0,15" --> Q2["СМО2<br/>1 канал, exp(0,3)"]
+    Q1 -- "0,13" --> Q3["СМО3<br/>1 канал, exp(0,4)"]
+    Q1 -- "0,30" --> Q4["СМО4<br/>2 канали, exp(0,1)"]
+    Q1 -- "0,42" --> D(["Вихід"])
+    Q2 --> Q1
+    Q3 --> Q1
+    Q4 --> Q1
