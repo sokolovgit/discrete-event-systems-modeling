@@ -301,6 +301,9 @@ id="toc-вихідні-характеристики-моделей">8. Вихі�
 <li><a href="#факторний-експеримент-4.1"
 id="toc-факторний-експеримент-4.1">9. Факторний експеримент —
 4.1</a></li>
+<li><a href="#генерування-випадкових-величин-підручник-розд.-5.1"
+id="toc-генерування-випадкових-величин-підручник-розд.-5.1">10.
+Генерування випадкових величин – підручник, розд. 5.1</a></li>
 </ul></li>
 <li><a href="#algorithms" id="toc-algorithms">Алгоритми курсу</a>
 <ul>
@@ -557,6 +560,9 @@ id="toc-практикум-1-генератори-випадкових-чисе�
 <li><a href="#про-обєктно-орієнтований-еталон-практикуми-24"
 id="toc-про-обєктно-орієнтований-еталон-практикуми-24">Про
 об’єктно-орієнтований еталон (практикуми 2–4)</a></li>
+<li><a href="#підручник-стеценко-docs21-навчальний-посібник"
+id="toc-підручник-стеценко-docs21-навчальний-посібник">Підручник
+Стеценко (<code>docs/21 Навчальний посібник/</code>)</a></li>
 </ul></li>
 </ul>
 </nav>
@@ -821,6 +827,18 @@ href="../pages/t21-l14/p004.md">2.1 сл.5</a></p>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>p</mi><mi>r</mi><mi>o</mi><mi>f</mi><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>M</mi><mrow><mi>l</mi><mi>o</mi><mi>s</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">M_{profit} - M_{loss}</annotation></semantics></math></td>
 <td><a href="../pages/t17-l7/p027.md">1.7 сл.28</a></td>
 </tr>
+<tr>
+<td>середній час перебування в мережі МО</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi></mrow></msub><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mrow><mi>e</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>r</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><msub><mi>N</mi><mrow><mi>s</mi><mi>e</mi><mi>r</mi><mi>v</mi></mrow></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">T_{net} = \dfrac{\sum (t - t_{enter})}{N_{serv}}</annotation></semantics></math></td>
+<td>підручник ф. 5.24, с. 176; <a
+href="../reference/qs-universal-algorithm.md#статистика">qs-universal-algorithm</a></td>
+</tr>
+<tr>
+<td>середнє завантаження пристрою</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><mo>∑</mo><msub><mi>R</mi><mi>i</mi></msub><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>i</mi></msub></mrow><msub><mi>T</mi><mrow><mi>m</mi><mi>o</mi><mi>d</mi></mrow></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">R = \dfrac{\sum R_i \Delta t_i}{T_{mod}}</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">R_i\in\{0,1\}</annotation></semantics></math></td>
+<td>підручник ф. 5.25, с. 177</td>
+</tr>
 </tbody>
 </table>
 <blockquote>
@@ -909,6 +927,77 @@ d_{залиш} = \frac{\sum(y_{i1}-\bar{y}_1)^2+\sum(y_{i2}-\bar{y}_2)^2}{2(p-1)
 → вплив фактора <strong>значимий</strong>. (Увага: у перевірці
 <strong>адекватності</strong> висновок протилежний — там хочемо
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>&lt;</mo><msub><mi>F</mi><mrow><mi>к</mi><mi>р</mi></mrow></msub></mrow><annotation encoding="application/x-tex">F &lt; F_{кр}</annotation></semantics></math>.)</p>
+</blockquote>
+<h2 id="генерування-випадкових-величин-підручник-розд.-5.1">10.
+Генерування випадкових величин – підручник, розд. 5.1</h2>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mo>∼</mo><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\zeta \sim U(0;1)</annotation></semantics></math>,
+нуль відкидається
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>0</mn><mo>=</mo><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">\ln 0 = -\infty</annotation></semantics></math>).</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Закон</th>
+<th>Формула</th>
+<th>Джерело</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>експоненційний, середнє
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn><mi>/</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">m = 1/\lambda</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>−</mi><mi>m</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>ζ</mi></mrow><annotation encoding="application/x-tex">r = -m\ln\zeta</annotation></semantics></math></td>
+<td>ф. 5.11, с. 159</td>
+</tr>
+<tr>
+<td>дискретний
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mi>.</mi><mi>.</mi><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_1..a_n</annotation></semantics></math>
+з
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mi>.</mi><mi>.</mi><msub><mi>p</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">p_1..p_n</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msub><mi>a</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">r=a_j</annotation></semantics></math>,
+якщо
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></msub><msub><mi>p</mi><mi>i</mi></msub><mo>&lt;</mo><mi>ζ</mi><mo>≤</mo><msub><mo>∑</mo><mrow><mi>i</mi><mo>≤</mo><mi>j</mi></mrow></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum_{i&lt;j}p_i &lt; \zeta \le \sum_{i\le j}p_i</annotation></semantics></math></td>
+<td>ф. 5.12, с. 160</td>
+</tr>
+<tr>
+<td>емпіричний (табличний метод)</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msub><mi>x</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mstyle displaystyle="true"><mfrac><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mi>ζ</mi><mo>−</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r = x_{i-1} + \dfrac{x_i - x_{i-1}}{a_i - a_{i-1}}(\zeta - a_{i-1})</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>&lt;</mo><mi>ζ</mi><mo>≤</mo><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">a_{i-1} &lt; \zeta \le a_i</annotation></semantics></math></td>
+<td>ф. 5.14, с. 160</td>
+</tr>
+<tr>
+<td>нормальний
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>;</mo><mi>σ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(a;\sigma)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub><mo>=</mo><mn>2</mn><msub><mi>ζ</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha_i = 2\zeta_i - 1</annotation></semantics></math>;
+якщо
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msubsup><mi>α</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>α</mi><mn>2</mn><mn>2</mn></msubsup><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=\alpha_1^2+\alpha_2^2 \le 1</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>i</mi></msub><mo>=</mo><msub><mi>α</mi><mi>i</mi></msub><msqrt><mrow><mi>−</mi><mn>2</mn><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>s</mi><mi>/</mi><mi>s</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\gamma_i = \alpha_i\sqrt{-2\ln s / s}</annotation></semantics></math>;
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>σ</mi><mi>γ</mi></mrow><annotation encoding="application/x-tex">r = a + \sigma\gamma</annotation></semantics></math></td>
+<td>ф. 5.15–5.18, с. 161–162</td>
+</tr>
+<tr>
+<td><strong>Ерланга</strong> порядку
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>−</mi><mstyle displaystyle="true"><mfrac><mn>1</mn><mrow><mi>k</mi><mi>μ</mi></mrow></mfrac></mstyle><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></msubsup><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><msub><mi>ζ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">r = -\dfrac{1}{k\mu}\sum_{i=1}^{k}\ln\zeta_i</annotation></semantics></math>
+– середнє
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>μ</mi></mrow><annotation encoding="application/x-tex">1/\mu</annotation></semantics></math>;
+через середнє
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>−</mi><mstyle displaystyle="true"><mfrac><mi>m</mi><mi>k</mi></mfrac></mstyle><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></msubsup><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><msub><mi>ζ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">r = -\dfrac{m}{k}\sum_{i=1}^{k}\ln\zeta_i</annotation></semantics></math></td>
+<td>ф. 5.19, с. 162</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Ерланг – сума
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+експоненційних величин з однаковим параметром. Щільність – у <a
+href="#errors">source-errors</a> (№ 38: у таблиці практикуму 1 вона
+надрукована хибно).</p>
 </blockquote>
 <h1 id="algorithms">Алгоритми курсу</h1>
 <h2 id="алгоритм-імітації-дпс-за-принципом-найближчої-події-1.3-1.4">1.
@@ -4401,6 +4490,55 @@ id="змістовні-помилки-можуть-призвести-до-не�
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>1</mn></msub><msub><mi>W</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub><msub><mi>V</mi><mn>3</mn></msub><msub><mi>W</mi><mn>2</mn></msub><msub><mi>W</mi><mn>3</mn></msub><msub><mi>V</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">V_1 W_1 V_2 V_3 W_2 W_3 V_4</annotation></semantics></math>,
 узгоджена з таблицею стану на сл.13. Брати версію лекції</td>
 </tr>
+<tr>
+<td>41</td>
+<td>Лекція 4 (1.6), сл.20 vs сл.19 (банк)</td>
+<td>у моделі перший автомобільний касир має
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>о</mi><mi>б</mi><mi>р</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">t_{обр}=0{,}5</annotation></semantics></math>
+(детерміновано)</td>
+<td>за текстом сл.19 – <strong>нормальний</strong> закон,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">m=0{,}5</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">\sigma=0{,}25</annotation></semantics></math></td>
+</tr>
+<tr>
+<td>42</td>
+<td>Лекція 4 (1.6), сл.20 vs сл.19 (банк)</td>
+<td>у другого автомобільного касира
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>о</mi><mi>б</mi><mi>р</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t_{обр}=\mathrm{unif}(0{,}5;\,0{,}3)</annotation></semantics></math>,
+тобто
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>2</mn><mi>…</mi><mn>0</mn><mo>,</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">0{,}2…0{,}8</annotation></semantics></math></td>
+<td>за текстом – рівномірний на
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>2</mn><mi>…</mi><mn>1</mn><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0{,}2…1{,}0</annotation></semantics></math>,
+тобто
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>6</mn><mo>;</mo><mspace width="0.167em"></mspace><mn>0</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{unif}(0{,}6;\,0{,}4)</annotation></semantics></math>
+у позначенні «середнє, розкид»</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Лекція 4 (1.6), сл.20 (банк)</td>
+<td>ймовірність піти необслуженим
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msub><mi>F</mi><mn>3</mn></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mn>1</mn></msub><mo>+</mo><msub><mi>N</mi><mn>2</mn></msub><mo>+</mo><msub><mi>N</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">=F_3/(N_1+N_2+N_3)</annotation></semantics></math>
+– знаменник лише <strong>обслужені</strong></td>
+<td>знаменник – усі клієнти:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mn>3</mn></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mn>3</mn></msub><mo>+</mo><msub><mi>N</mi><mn>1</mn></msub><mo>+</mo><msub><mi>N</mi><mn>2</mn></msub><mo>+</mo><msub><mi>N</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_3/(F_3+N_1+N_2+N_3)</annotation></semantics></math>;
+та сама помилка, що № 7</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Лекція 4 (1.6), сл.16 vs сл.15 (передача даних)</td>
+<td>для обох ліній
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>C</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">BC_1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>C</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">BC_2</annotation></semantics></math>
+у моделі
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi>о</mi><mi>б</mi><mi>р</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi></mrow><mo stretchy="false" form="prefix">(</mo><mn>25</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t_{обр}=\mathrm{unif}(25,3)</annotation></semantics></math></td>
+<td>за текстом лише
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>C</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">BC_1</annotation></semantics></math>
+–
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mo>±</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">25\pm3</annotation></semantics></math>
+мс, а
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>C</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">BC_2</annotation></semantics></math>
+– рівно <strong>25 мс</strong></td>
+</tr>
 </tbody>
 </table>
 <h2 id="мовна-неоднорідність-залишки-російськомовних-версій">Мовна
@@ -4772,5 +4910,46 @@ href="../labs/01-random-number-generators/docs/resources/distributions.md"><code
 архітектури лежить у <a
 href="#ref-oop-design"><code>reference/simulation-oop-design.md</code></a>;
 беріть її, а не слайд.</p>
+<h2 id="підручник-стеценко-docs21-навчальний-посібник">Підручник
+Стеценко (<code>docs/21 Навчальний посібник/</code>)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Де</th>
+<th>Помилка</th>
+<th>Правильно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>45</td>
+<td>с.174 і с.176</td>
+<td><strong>дві різні формули мають номер (5.24)</strong>: середнє
+очікування в черзі через формулу Літтла і середній час перебування в
+мережі</td>
+<td>посилатися з указанням сторінки</td>
+</tr>
+<tr>
+<td>46</td>
+<td>с.176, рис. 5.9</td>
+<td>час перебування в мережі рахується за масивом-стеком моментів входу:
+при виході береться <strong>останній</strong> записаний момент, тобто
+вимоги зіставляються за LIFO</td>
+<td>сума
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mrow><mi>e</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>r</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum(t-t_{enter})</annotation></semantics></math>
+майже не змінюється, але час окремої вимоги хибний. Зберігати
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mrow><mi>e</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>r</mi></mrow></msub><annotation encoding="application/x-tex">t_{enter}</annotation></semantics></math>
+у самій вимозі – обов’язково, якщо треба час за типами (практикум 3,
+лікарня)</td>
+</tr>
+</tbody>
+</table>
 </body>
 </html>
