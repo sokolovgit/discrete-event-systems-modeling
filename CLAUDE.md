@@ -57,12 +57,13 @@ pyproject.toml, uv.lock, ruff.toml, justfile, .zed/ — інструментар
 | `kb/formulas.md` | формульник з посиланнями на сторінки-джерела |
 | `kb/glossary.md` | терміни та означення |
 | `kb/algorithms.md` | алгоритми імітації та аналізу як псевдокод |
-| `kb/source-errors.md` | **40 помилок у слайдах** — див. нижче |
+| `kb/source-errors.md` | **46 помилок у слайдах і підручнику** — див. нижче |
 | `kb/reference/simulation-oop-design.md` | **еталонний ООП-алгоритм імітації — практикуми 2–4** |
 | `kb/reference/petriobj-library.md` | API `PetriObj` — для практикуму 7 |
 | `kb/reference/information-arc.md` | інформаційна дуга: правила й де застосовується |
 | `kb/reference/factorial-experiment.md` | факторний експеримент + таблиці Кочрена/Стьюдента |
 | `kb/reference/qn-benchmark.md` | еталонна мережа СМО з аналітичним розв'язком |
+| `kb/reference/qs-universal-algorithm.md` | **універсальний алгоритм мережі МО — практикум 3** |
 | `kb/nets/*.yaml` | 6 мереж Петрі як структуровані дані |
 | `kb/coursework/` | **курсова робота**: 64 завдання (D/B/A), матриця формалізмів, вимоги |
 
@@ -97,7 +98,7 @@ pyproject.toml, uv.lock, ruff.toml, justfile, .zed/ — інструментар
 ## Достовірність бази знань
 
 `verified: false` на **всіх** 356 сторінках — людина ще нічого не звіряла.
-222 сторінки мають `confidence: high`, 134 — `medium` (там частина слайда
+243 сторінки мають `confidence: high`, 113 — `medium` (там частина слайда
 читалась неповністю, у тексті є явна примітка «звірити з оригіналом»).
 
 Для екзаменаційних відповідей і курсової **звіряй критичні формули з PDF**.
