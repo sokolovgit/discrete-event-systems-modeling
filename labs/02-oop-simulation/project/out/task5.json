@@ -1,0 +1,134 @@
+{
+  "rows": [
+    {
+      "channels": 1,
+      "sim": {
+        "p_failure": {
+          "mean": 0.5049895248304179,
+          "half": 0.0021690031473947744
+        },
+        "mean_queue": {
+          "mean": 4.074590970038267,
+          "half": 0.011847284055261488
+        },
+        "mean_load": {
+          "mean": 0.9923335580333074,
+          "half": 0.0005200543260797763
+        },
+        "utilization": {
+          "mean": 0.9923335580333074,
+          "half": 0.0005200543260797763
+        }
+      },
+      "theory": {
+        "p_failure": 0.5039370078740156,
+        "mean_queue": 4.062992125984252,
+        "mean_load": 0.9921259842519687,
+        "utilization": 0.9921259842519687
+      },
+      "within": {
+        "p_failure": true,
+        "mean_queue": true,
+        "mean_load": true
+      }
+    },
+    {
+      "channels": 2,
+      "sim": {
+        "p_failure": {
+          "mean": 0.13394285877179274,
+          "half": 0.0028322323198116416
+        },
+        "mean_queue": {
+          "mean": 2.0032738983512743,
+          "half": 0.026523709876877362
+        },
+        "mean_load": {
+          "mean": 1.7327028638081745,
+          "half": 0.006161243350486714
+        },
+        "utilization": {
+          "mean": 0.8663514319040873,
+          "half": 0.003080621675243357
+        }
+      },
+      "theory": {
+        "p_failure": 0.13333333333333333,
+        "mean_queue": 2.0,
+        "mean_load": 1.7333333333333334,
+        "utilization": 0.8666666666666667
+      },
+      "within": {
+        "p_failure": true,
+        "mean_queue": true,
+        "mean_load": true
+      }
+    },
+    {
+      "channels": 3,
+      "sim": {
+        "p_failure": {
+          "mean": 0.020399232317801698,
+          "half": 0.0010436738547335903
+        },
+        "mean_queue": {
+          "mean": 0.5979161041131422,
+          "half": 0.014409665076819603
+        },
+        "mean_load": {
+          "mean": 1.9570740086254113,
+          "half": 0.009358758107615283
+        },
+        "utilization": {
+          "mean": 0.6523580028751371,
+          "half": 0.0031195860358717575
+        }
+      },
+      "theory": {
+        "p_failure": 0.020301348136399684,
+        "mean_queue": 0.6001586042823155,
+        "mean_load": 1.9593973037272006,
+        "utilization": 0.6531324345757336
+      },
+      "within": {
+        "p_failure": true,
+        "mean_queue": true,
+        "mean_load": true
+      }
+    },
+    {
+      "channels": 4,
+      "sim": {
+        "p_failure": {
+          "mean": 0.0026341722658924168,
+          "half": 0.0004090127001520293
+        },
+        "mean_queue": {
+          "mean": 0.1513790615382127,
+          "half": 0.004995667822074736
+        },
+        "mean_load": {
+          "mean": 1.9914165191051656,
+          "half": 0.009662312414227336
+        },
+        "utilization": {
+          "mean": 0.4978541297762914,
+          "half": 0.002415578103556834
+        }
+      },
+      "theory": {
+        "p_failure": 0.002724795640326978,
+        "mean_queue": 0.15531335149863773,
+        "mean_load": 1.994550408719346,
+        "utilization": 0.4986376021798365
+      },
+      "within": {
+        "p_failure": true,
+        "mean_queue": true,
+        "mean_load": true
+      }
+    }
+  ],
+  "time": 10000.0,
+  "runs": 20
+}

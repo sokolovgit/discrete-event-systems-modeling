@@ -1,0 +1,862 @@
+{
+  "base": {
+    "PROCESS 1": {
+      "mean_load": {
+        "mean": 0.49456386575031575,
+        "half": 0.0037604583153252173
+      },
+      "mean_queue": {
+        "mean": 0.4416504757964275,
+        "half": 0.01588167281548458
+      },
+      "p_failure": {
+        "mean": 0.007253034839042227,
+        "half": 0.0007294750723515815
+      }
+    },
+    "PROCESS 2": {
+      "mean_load": {
+        "mean": 0.7114227202484863,
+        "half": 0.004421348127965206
+      },
+      "mean_queue": {
+        "mean": 1.1874906262456837,
+        "half": 0.028695245500531173
+      },
+      "p_failure": {
+        "mean": 0.04573938411670957,
+        "half": 0.002927350898147143
+      }
+    },
+    "PROCESS 3": {
+      "mean_load": {
+        "mean": 0.37599930216994193,
+        "half": 0.003689381453666949
+      },
+      "mean_queue": {
+        "mean": 0.20945990479771054,
+        "half": 0.007266462294464981
+      },
+      "p_failure": {
+        "mean": 0.0009635423766073036,
+        "half": 0.0002839604149915347
+      }
+    },
+    "balance_ok": true
+  },
+  "deterministic": {
+    "loads": {
+      "PROCESS 1": 0.5,
+      "PROCESS 2": 0.7495,
+      "PROCESS 3": 0.39919999999999095
+    },
+    "expected": {
+      "PROCESS 1": 0.5,
+      "PROCESS 2": 0.75,
+      "PROCESS 3": 0.4
+    },
+    "queues": {
+      "PROCESS 1": 0.0,
+      "PROCESS 2": 0.0,
+      "PROCESS 3": 0.0
+    },
+    "failures": {
+      "PROCESS 1": 0,
+      "PROCESS 2": 0,
+      "PROCESS 3": 0
+    },
+    "ok": true
+  },
+  "verification": [
+    {
+      "id": "λ",
+      "param": "create",
+      "label": "середній інтервал надходжень",
+      "values": [
+        1.5,
+        2.0,
+        3.0
+      ],
+      "expect": "інтервал ↑ ⇒ завантаження, черги і відмови в усіх пристроях ↓",
+      "check": [
+        [
+          "PROCESS 1",
+          "mean_load",
+          "down"
+        ],
+        [
+          "PROCESS 1",
+          "mean_queue",
+          "down"
+        ],
+        [
+          "PROCESS 2",
+          "mean_load",
+          "down"
+        ],
+        [
+          "PROCESS 2",
+          "mean_queue",
+          "down"
+        ],
+        [
+          "PROCESS 3",
+          "mean_load",
+          "down"
+        ],
+        [
+          "PROCESS 3",
+          "mean_queue",
+          "down"
+        ]
+      ],
+      "results": [
+        {
+          "PROCESS 1": {
+            "mean_load": {
+              "mean": 0.6467028571144546,
+              "half": 0.003854807864412219
+            },
+            "mean_queue": {
+              "mean": 0.9192190044958803,
+              "half": 0.01442580257712595
+            },
+            "p_failure": {
+              "mean": 0.031580579520798804,
+              "half": 0.001521141762888161
+            }
+          },
+          "PROCESS 2": {
+            "mean_load": {
+              "mean": 0.8509331415076401,
+              "half": 0.0037944960449698803
+            },
+            "mean_queue": {
+              "mean": 2.0589093983010986,
+              "half": 0.027595491085579044
+            },
+            "p_failure": {
+              "mean": 0.12497687879312838,
+              "half": 0.0033311643520179215
+            }
+          },
+          "PROCESS 3": {
+            "mean_load": {
+              "mean": 0.4494030071060823,
+              "half": 0.003707954470396908
+            },
+            "mean_queue": {
+              "mean": 0.32280738375388696,
+              "half": 0.007185315575043091
+            },
+            "p_failure": {
+              "mean": 0.00217482329620712,
+              "half": 0.00041594645119590783
+            }
+          },
+          "balance_ok": true
+        },
+        {
+          "PROCESS 1": {
+            "mean_load": {
+              "mean": 0.49456386575031575,
+              "half": 0.0037604583153252173
+            },
+            "mean_queue": {
+              "mean": 0.4416504757964275,
+              "half": 0.01588167281548458
+            },
+            "p_failure": {
+              "mean": 0.007253034839042227,
+              "half": 0.0007294750723515815
+            }
+          },
+          "PROCESS 2": {
+            "mean_load": {
+              "mean": 0.7114227202484863,
+              "half": 0.004421348127965206
+            },
+            "mean_queue": {
+              "mean": 1.1874906262456837,
+              "half": 0.028695245500531173
+            },
+            "p_failure": {
+              "mean": 0.04573938411670957,
+              "half": 0.002927350898147143
+            }
+          },
+          "PROCESS 3": {
+            "mean_load": {
+              "mean": 0.37599930216994193,
+              "half": 0.003689381453666949
+            },
+            "mean_queue": {
+              "mean": 0.20945990479771054,
+              "half": 0.007266462294464981
+            },
+            "p_failure": {
+              "mean": 0.0009635423766073036,
+              "half": 0.0002839604149915347
+            }
+          },
+          "balance_ok": true
+        },
+        {
+          "PROCESS 1": {
+            "mean_load": {
+              "mean": 0.3328703646601374,
+              "half": 0.0023581523398471973
+            },
+            "mean_queue": {
+              "mean": 0.16605333677294815,
+              "half": 0.006835795273666637
+            },
+            "p_failure": {
+              "mean": 0.0009584448080786784,
+              "half": 0.0005853797626976984
+            }
+          },
+          "PROCESS 2": {
+            "mean_load": {
+              "mean": 0.49542909421831566,
+              "half": 0.0061568949656952586
+            },
+            "mean_queue": {
+              "mean": 0.44870503079433516,
+              "half": 0.01529789040315481
+            },
+            "p_failure": {
+              "mean": 0.007573333655034256,
+              "half": 0.0010080961989683492
+            }
+          },
+          "PROCESS 3": {
+            "mean_load": {
+              "mean": 0.262465754941346,
+              "half": 0.0024591957041500503
+            },
+            "mean_queue": {
+              "mean": 0.08892417748443485,
+              "half": 0.0033994582491369365
+            },
+            "p_failure": {
+              "mean": 0.00018077388425401705,
+              "half": 0.0001247210578092315
+            }
+          },
+          "balance_ok": true
+        }
+      ],
+      "checks": [
+        {
+          "element": "PROCESS 1",
+          "metric": "mean_load",
+          "direction": "down",
+          "ok": true
+        },
+        {
+          "element": "PROCESS 1",
+          "metric": "mean_queue",
+          "direction": "down",
+          "ok": true
+        },
+        {
+          "element": "PROCESS 2",
+          "metric": "mean_load",
+          "direction": "down",
+          "ok": true
+        },
+        {
+          "element": "PROCESS 2",
+          "metric": "mean_queue",
+          "direction": "down",
+          "ok": true
+        },
+        {
+          "element": "PROCESS 3",
+          "metric": "mean_load",
+          "direction": "down",
+          "ok": true
+        },
+        {
+          "element": "PROCESS 3",
+          "metric": "mean_queue",
+          "direction": "down",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "t2",
+      "param": "p2",
+      "label": "середній час обслуговування PROCESS 2",
+      "values": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "expect": "час P2 ↑ ⇒ завантаження, черга і відмови P2 ↑; потік у P3 ↓; P1 не змінюється",
+      "check": [
+        [
+          "PROCESS 2",
+          "mean_load",
+          "up"
+        ],
+        [
+          "PROCESS 2",
+          "mean_queue",
+          "up"
+        ],
+        [
+          "PROCESS 2",
+          "p_failure",
+          "up"
+        ],
+        [
+          "PROCESS 3",
+          "mean_load",
+          "down"
+        ],
+        [
+          "PROCESS 1",
+          "mean_load",
+          "flat"
+        ]
+      ],
+      "results": [
+        {
+          "PROCESS 1": {
+            "mean_load": {
+              "mean": 0.4954397389412179,
+              "half": 0.0055169379733097405
+            },
+            "mean_queue": {
+              "mean": 0.44803218791450855,
+              "half": 0.016082721356633165
+            },
+            "p_failure": {
+              "mean": 0.007741203890881847,
+              "half": 0.0011222271218393192
+            }
+          },
+          "PROCESS 2": {
+            "mean_load": {
+              "mean": 0.4896818992648808,
+              "half": 0.005356996632498356
+            },
+            "mean_queue": {
+              "mean": 0.4266365886764952,
+              "half": 0.013822481013973216
+            },
+            "p_failure": {
+              "mean": 0.006344829542628418,
+              "half": 0.000991336994269282
+            }
+          },
+          "PROCESS 3": {
+            "mean_load": {
+              "mean": 0.3906393220884735,
+              "half": 0.0038160974619287904
+            },
+            "mean_queue": {
+              "mean": 0.23924330225915372,
+              "half": 0.009103735901300874
+            },
+            "p_failure": {
+              "mean": 0.0019050955060309644,
+              "half": 0.00032858244161087483
+            }
+          },
+          "balance_ok": true
+        },
+        {
+          "PROCESS 1": {
+            "mean_load": {
+              "mean": 0.49456386575031575,
+              "half": 0.0037604583153252173
+            },
+            "mean_queue": {
+              "mean": 0.4416504757964275,
+              "half": 0.01588167281548458
+            },
+            "p_failure": {
+              "mean": 0.007253034839042227,
+              "half": 0.0007294750723515815
+            }
+          },
+          "PROCESS 2": {
+            "mean_load": {
+              "mean": 0.7114227202484863,
+              "half": 0.004421348127965206
+            },
+            "mean_queue": {
+              "mean": 1.1874906262456837,
+              "half": 0.028695245500531173
+            },
+            "p_failure": {
+              "mean": 0.04573938411670957,
+              "half": 0.002927350898147143
+            }
+          },
+          "PROCESS 3": {
+            "mean_load": {
+              "mean": 0.37599930216994193,
+              "half": 0.003689381453666949
+            },
+            "mean_queue": {
+              "mean": 0.20945990479771054,
+              "half": 0.007266462294464981
+            },
+            "p_failure": {
+              "mean": 0.0009635423766073036,
+              "half": 0.0002839604149915347
+            }
+          },
+          "balance_ok": true
+        },
+        {
+          "PROCESS 1": {
+            "mean_load": {
+              "mean": 0.49610878091898847,
+              "half": 0.0038402868727273843
+            },
+            "mean_queue": {
+              "mean": 0.4558482427516279,
+              "half": 0.016846811093216618
+            },
+            "p_failure": {
+              "mean": 0.00852269514021374,
+              "half": 0.0009197292500281002
+            }
+          },
+          "PROCESS 2": {
+            "mean_load": {
+              "mean": 0.8568590045621075,
+              "half": 0.004378738085079448
+            },
+            "mean_queue": {
+              "mean": 2.117325134170823,
+              "half": 0.03603660170886063
+            },
+            "p_failure": {
+              "mean": 0.13593353765472133,
+              "half": 0.004946990577481239
+            }
+          },
+          "PROCESS 3": {
+            "mean_load": {
+              "mean": 0.3431534043408209,
+              "half": 0.0034755972629752956
+            },
+            "mean_queue": {
+              "mean": 0.16482907571881175,
+              "half": 0.00558024916675216
+            },
+            "p_failure": {
+              "mean": 0.000396562286251579,
+              "half": 0.00018054488687317167
+            }
+          },
+          "balance_ok": true
+        }
+      ],
+      "checks": [
+        {
+          "element": "PROCESS 2",
+          "metric": "mean_load",
+          "direction": "up",
+          "ok": true
+        },
+        {
+          "element": "PROCESS 2",
+          "metric": "mean_queue",
+          "direction": "up",
+          "ok": true
+        },
+        {
+          "element": "PROCESS 2",
+          "metric": "p_failure",
+          "direction": "up",
+          "ok": true
+        },
+        {
+          "element": "PROCESS 3",
+          "metric": "mean_load",
+          "direction": "down",
+          "ok": true
+        },
+        {
+          "element": "PROCESS 1",
+          "metric": "mean_load",
+          "direction": "flat",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "q2",
+      "param": "q2",
+      "label": "місць у черзі PROCESS 2",
+      "values": [
+        1,
+        5,
+        10
+      ],
+      "expect": "черга P2 довша ⇒ відмови P2 ↓, середня черга P2 ↑, у P3 проходить більше",
+      "check": [
+        [
+          "PROCESS 2",
+          "p_failure",
+          "down"
+        ],
+        [
+          "PROCESS 2",
+          "mean_queue",
+          "up"
+        ],
+        [
+          "PROCESS 3",
+          "mean_load",
+          "up"
+        ]
+      ],
+      "results": [
+        {
+          "PROCESS 1": {
+            "mean_load": {
+              "mean": 0.4953184143248654,
+              "half": 0.0033825309605237685
+            },
+            "mean_queue": {
+              "mean": 0.4362565295165831,
+              "half": 0.01069235948280652
+            },
+            "p_failure": {
+              "mean": 0.007458217180529046,
+              "half": 0.0007887270962359489
+            }
+          },
+          "PROCESS 2": {
+            "mean_load": {
+              "mean": 0.5662715304508438,
+              "half": 0.0037167882080693165
+            },
+            "mean_queue": {
+              "mean": 0.2426797909318001,
+              "half": 0.0037127368307654364
+            },
+            "p_failure": {
+              "mean": 0.23901276324071263,
+              "half": 0.003540652418995316
+            }
+          },
+          "PROCESS 3": {
+            "mean_load": {
+              "mean": 0.30221892502990577,
+              "half": 0.00254916145353567
+            },
+            "mean_queue": {
+              "mean": 0.09422105483339013,
+              "half": 0.0027660434649561558
+            },
+            "p_failure": {
+              "mean": 0.0,
+              "half": 0.0
+            }
+          },
+          "balance_ok": true
+        },
+        {
+          "PROCESS 1": {
+            "mean_load": {
+              "mean": 0.49456386575031575,
+              "half": 0.0037604583153252173
+            },
+            "mean_queue": {
+              "mean": 0.4416504757964275,
+              "half": 0.01588167281548458
+            },
+            "p_failure": {
+              "mean": 0.007253034839042227,
+              "half": 0.0007294750723515815
+            }
+          },
+          "PROCESS 2": {
+            "mean_load": {
+              "mean": 0.7114227202484863,
+              "half": 0.004421348127965206
+            },
+            "mean_queue": {
+              "mean": 1.1874906262456837,
+              "half": 0.028695245500531173
+            },
+            "p_failure": {
+              "mean": 0.04573938411670957,
+              "half": 0.002927350898147143
+            }
+          },
+          "PROCESS 3": {
+            "mean_load": {
+              "mean": 0.37599930216994193,
+              "half": 0.003689381453666949
+            },
+            "mean_queue": {
+              "mean": 0.20945990479771054,
+              "half": 0.007266462294464981
+            },
+            "p_failure": {
+              "mean": 0.0009635423766073036,
+              "half": 0.0002839604149915347
+            }
+          },
+          "balance_ok": true
+        },
+        {
+          "PROCESS 1": {
+            "mean_load": {
+              "mean": 0.4943964233516979,
+              "half": 0.004220864123714942
+            },
+            "mean_queue": {
+              "mean": 0.4403930084594031,
+              "half": 0.010652103872216434
+            },
+            "p_failure": {
+              "mean": 0.007360968744405493,
+              "half": 0.0008207740278415884
+            }
+          },
+          "PROCESS 2": {
+            "mean_load": {
+              "mean": 0.7366599142611833,
+              "half": 0.007187433212639381
+            },
+            "mean_queue": {
+              "mean": 1.7901069452903076,
+              "half": 0.08547173099206727
+            },
+            "p_failure": {
+              "mean": 0.00851917906796811,
+              "half": 0.0016344822430796797
+            }
+          },
+          "PROCESS 3": {
+            "mean_load": {
+              "mean": 0.38993997409053205,
+              "half": 0.0037160135901412403
+            },
+            "mean_queue": {
+              "mean": 0.23725062074244732,
+              "half": 0.009025542444705872
+            },
+            "p_failure": {
+              "mean": 0.001771033856339302,
+              "half": 0.00048448240949758645
+            }
+          },
+          "balance_ok": true
+        }
+      ],
+      "checks": [
+        {
+          "element": "PROCESS 2",
+          "metric": "p_failure",
+          "direction": "down",
+          "ok": true
+        },
+        {
+          "element": "PROCESS 2",
+          "metric": "mean_queue",
+          "direction": "up",
+          "ok": true
+        },
+        {
+          "element": "PROCESS 3",
+          "metric": "mean_load",
+          "direction": "up",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "t1",
+      "param": "p1",
+      "label": "середній час обслуговування PROCESS 1",
+      "values": [
+        0.5,
+        1.0,
+        1.5
+      ],
+      "expect": "час P1 ↑ ⇒ завантаження і черга P1 ↑",
+      "check": [
+        [
+          "PROCESS 1",
+          "mean_load",
+          "up"
+        ],
+        [
+          "PROCESS 1",
+          "mean_queue",
+          "up"
+        ]
+      ],
+      "results": [
+        {
+          "PROCESS 1": {
+            "mean_load": {
+              "mean": 0.24799524057254568,
+              "half": 0.0017586270779871111
+            },
+            "mean_queue": {
+              "mean": 0.08180329793098226,
+              "half": 0.002739998633488866
+            },
+            "p_failure": {
+              "mean": 0.00024116112686012073,
+              "half": 0.00013519811552370703
+            }
+          },
+          "PROCESS 2": {
+            "mean_load": {
+              "mean": 0.7112081387943803,
+              "half": 0.0042381882109312425
+            },
+            "mean_queue": {
+              "mean": 1.189216819036425,
+              "half": 0.022743940074914006
+            },
+            "p_failure": {
+              "mean": 0.049245285854982036,
+              "half": 0.0032812438607357167
+            }
+          },
+          "PROCESS 3": {
+            "mean_load": {
+              "mean": 0.3793303000918865,
+              "half": 0.003325816030958905
+            },
+            "mean_queue": {
+              "mean": 0.20991690013105962,
+              "half": 0.006332711911014138
+            },
+            "p_failure": {
+              "mean": 0.0006540848894048266,
+              "half": 0.00017170629040679197
+            }
+          },
+          "balance_ok": true
+        },
+        {
+          "PROCESS 1": {
+            "mean_load": {
+              "mean": 0.49456386575031575,
+              "half": 0.0037604583153252173
+            },
+            "mean_queue": {
+              "mean": 0.4416504757964275,
+              "half": 0.01588167281548458
+            },
+            "p_failure": {
+              "mean": 0.007253034839042227,
+              "half": 0.0007294750723515815
+            }
+          },
+          "PROCESS 2": {
+            "mean_load": {
+              "mean": 0.7114227202484863,
+              "half": 0.004421348127965206
+            },
+            "mean_queue": {
+              "mean": 1.1874906262456837,
+              "half": 0.028695245500531173
+            },
+            "p_failure": {
+              "mean": 0.04573938411670957,
+              "half": 0.002927350898147143
+            }
+          },
+          "PROCESS 3": {
+            "mean_load": {
+              "mean": 0.37599930216994193,
+              "half": 0.003689381453666949
+            },
+            "mean_queue": {
+              "mean": 0.20945990479771054,
+              "half": 0.007266462294464981
+            },
+            "p_failure": {
+              "mean": 0.0009635423766073036,
+              "half": 0.0002839604149915347
+            }
+          },
+          "balance_ok": true
+        },
+        {
+          "PROCESS 1": {
+            "mean_load": {
+              "mean": 0.7146511034229003,
+              "half": 0.00491140435614773
+            },
+            "mean_queue": {
+              "mean": 1.2181701963665186,
+              "half": 0.023605398520299126
+            },
+            "p_failure": {
+              "mean": 0.052227360240291544,
+              "half": 0.0030190552892117297
+            }
+          },
+          "PROCESS 2": {
+            "mean_load": {
+              "mean": 0.68611633209739,
+              "half": 0.004090197625008141
+            },
+            "mean_queue": {
+              "mean": 1.0401240513970802,
+              "half": 0.02236595543400058
+            },
+            "p_failure": {
+              "mean": 0.03291951662593391,
+              "half": 0.0014363843744148964
+            }
+          },
+          "PROCESS 3": {
+            "mean_load": {
+              "mean": 0.36505471495517017,
+              "half": 0.0031248883626640925
+            },
+            "mean_queue": {
+              "mean": 0.1922931529903148,
+              "half": 0.005511364135109168
+            },
+            "p_failure": {
+              "mean": 0.0006888199219114227,
+              "half": 0.00022582961701691346
+            }
+          },
+          "balance_ok": true
+        }
+      ],
+      "checks": [
+        {
+          "element": "PROCESS 1",
+          "metric": "mean_load",
+          "direction": "up",
+          "ok": true
+        },
+        {
+          "element": "PROCESS 1",
+          "metric": "mean_queue",
+          "direction": "up",
+          "ok": true
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "runs": 20,
+  "time": 10000.0
+}

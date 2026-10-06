@@ -10,6 +10,7 @@ resolution-markers = [
 members = [
     "kpi-discrete-event-systems-modeling",
     "lab01-rng",
+    "lab02-oop-simulation",
 ]
 
 [[package]]
@@ -393,6 +394,25 @@ source = { virtual = "." }
 name = "lab01-rng"
 version = "1.0.0"
 source = { virtual = "labs/01-random-number-generators/project" }
+dependencies = [
+    { name = "matplotlib" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "matplotlib", specifier = ">=3.8" },
+    { name = "numpy", specifier = ">=1.26" },
+    { name = "scipy", specifier = ">=1.11" },
+]
+
+[[package]]
+name = "lab02-oop-simulation"
+version = "1.0.0"
+source = { virtual = "labs/02-oop-simulation/project" }
 dependencies = [
     { name = "matplotlib" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
