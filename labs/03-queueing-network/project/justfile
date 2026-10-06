@@ -1,0 +1,83 @@
+# Комп'ютерний практикум 3 — мережа масового обслуговування
+
+_default:
+    @just --list
+
+# Усі завдання
+all: task1 task2 task3
+
+# Завдання 1: універсальний алгоритм на еталонній мережі + маршрут за пріоритетом
+task1:
+    uv run python src/task1.py
+
+# Завдання 2: банк для автомобілістів
+task2:
+    uv run python src/task2_bank.py
+
+# Завдання 3: приймальне відділення лікарні
+task3:
+    uv run python src/task3_hospital.py
+
+# Скопіювати графіки у звіт
+sync-report:
+    cp out/*.png ../docs/report/assets/
+    @echo "графіки перенесено у docs/report/assets/"
+
+# Перерахувати все і оновити звіт
+rebuild: all sync-report
+
+# Прибрати згенероване
+clean:
+    rm -f out/*.png out/*.json
+
+# Форматування і лінт (конфіг — ruff.toml у корені репозиторію)
+fmt:
+    ruff format src
+    ruff check --fix src
+
+lint:
+    ruff format --check --diff src
+    ruff check src
+
+SKILL := env_var('HOME') / '.claude/skills/kpi-lab-report'
+REPORT := '../docs/report/report.md'
+
+# Шаблон стилів для звіту (потрібен один раз)
+reference:
+    python3 {{SKILL}}/scripts/make_reference_docx.py ../docs/report/reference.docx
+
+# Блок-схема алгоритму (блок mermaid у звіті) і схеми мереж з docs/report/diagrams/
+diagram:
+    python3 {{SKILL}}/scripts/render_diagram.py {{REPORT}}
+    for f in ../docs/report/diagrams/*.mmd; do npx -y @mermaid-js/mermaid-cli@11 -i "$f" -o "../docs/report/assets/$(basename "${f%.mmd}").png" -b white -s 2 >/dev/null; done
+    @echo "схеми мереж: docs/report/assets/"
+
+# Перегенерувати додаток з кодом src/ у кінці звіту
+appendix:
+    #!/usr/bin/env python3
+    import ast, pathlib
+    report = pathlib.Path("{{REPORT}}")
+    order = ["funrand", "elements", "model", "experiment", "task1", "task2_bank", "task3_hospital"]
+    marker = "# Додаток А. Програмний код"
+    page_break = '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```'
+    body = report.read_text(encoding="utf-8").split(page_break + "\n\n" + marker)[0].rstrip()
+    parts = [body, "", page_break, "", marker, ""]
+    for i, name in enumerate(order, start=1):
+        code = pathlib.Path(f"src/{name}.py").read_text(encoding="utf-8").rstrip()
+        doc = (ast.get_docstring(ast.parse(code)) or "").splitlines()[0].rstrip(".")
+        parts += [f"## А.{i}. Модуль {name}.py", "", doc + ".", "", "```python", code, "```", ""]
+    report.write_text("\n".join(parts), encoding="utf-8")
+    print(f"додаток: {len(order)} модулів")
+
+# Зібрати звіт: just report [Прізвище_Ім'я_група_3.docx]
+report *NAME: appendix
+    python3 {{SKILL}}/scripts/build_report.py {{REPORT}} {{NAME}}
+
+# Звіт + «Продовження таблиці N» за версткою Word (macOS + Word)
+final *NAME: appendix
+    python3 {{SKILL}}/scripts/build_report.py {{REPORT}} {{NAME}}
+    python3 {{SKILL}}/scripts/continue_tables.py "../docs/report/{{ if NAME == "" { "report.docx" } else { NAME } }}"
+
+# PDF через Word, без діалогів (macOS + Word)
+pdf NAME:
+    python3 {{SKILL}}/scripts/export_pdf.py "../docs/report/{{NAME}}"
