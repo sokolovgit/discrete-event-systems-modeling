@@ -1,0 +1,81 @@
+# Комп'ютерний практикум 4 — оцінка точності та складності алгоритму імітації
+
+_default:
+    @just --list
+
+# Усі завдання (задача 3 використовує вимірювання задач 2 і 4)
+all: task1 task2 task4 task3
+
+# Завдання 1: модель з N СМО і перевірка точності
+task1:
+    uv run python src/task1.py
+
+# Завдання 2: час імітації ланцюжка з N СМО, ~1 хв
+task2:
+    uv run python src/task2.py
+
+# Завдання 3: теоретична оцінка і порівняння з вимірюванням
+task3:
+    uv run python src/task3.py
+
+# Завдання 4: той самий експеримент для паралельних гілок
+task4:
+    uv run python src/task4.py
+
+# Скопіювати графіки у звіт
+sync-report:
+    cp out/*.png ../docs/report/assets/
+    @echo "графіки перенесено у docs/report/assets/"
+
+# Перерахувати все і оновити звіт
+rebuild: all sync-report
+
+# Прибрати згенероване
+clean:
+    rm -f out/*.png out/*.json
+
+# Форматування і лінт (конфіг — ruff.toml у корені репозиторію)
+fmt:
+    ruff format src
+    ruff check --fix src
+
+lint:
+    ruff format --check --diff src
+    ruff check src
+
+SKILL := env_var('HOME') / '.claude/skills/kpi-lab-report'
+REPORT := '../docs/report/report.md'
+
+# Шаблон стилів для звіту (потрібен один раз)
+reference:
+    python3 {{SKILL}}/scripts/make_reference_docx.py ../docs/report/reference.docx
+
+# Блок-схема з блоку mermaid у звіті
+diagram:
+    python3 {{SKILL}}/scripts/render_diagram.py {{REPORT}}
+
+# Перегенерувати додаток з кодом src/ у кінці звіту
+appendix:
+    #!/usr/bin/env python3
+    import ast, pathlib
+    report = pathlib.Path("{{REPORT}}")
+    order = ["funrand", "elements", "model", "experiment", "networks", "complexity", "task1", "task2", "task3", "task4"]
+    marker = "# Додаток А. Програмний код"
+    page_break = '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```'
+    body = report.read_text(encoding="utf-8").split(page_break + "\n\n" + marker)[0].rstrip()
+    parts = [body, "", page_break, "", marker, ""]
+    for i, name in enumerate(order, start=1):
+        code = pathlib.Path(f"src/{name}.py").read_text(encoding="utf-8").rstrip()
+        doc = (ast.get_docstring(ast.parse(code)) or "").splitlines()[0].rstrip(".")
+        parts += [f"## А.{i}. Модуль {name}.py", "", doc + ".", "", "```python", code, "```", ""]
+    report.write_text("\n".join(parts), encoding="utf-8")
+    print(f"додаток: {len(order)} модулів")
+
+# Звіт + «Продовження таблиці N» за версткою Word (macOS + Word)
+final *NAME: appendix
+    python3 {{SKILL}}/scripts/build_report.py {{REPORT}} {{NAME}}
+    python3 {{SKILL}}/scripts/continue_tables.py "../docs/report/{{ if NAME == "" { "report.docx" } else { NAME } }}"
+
+# PDF через Word, без діалогів (macOS + Word)
+pdf NAME:
+    python3 {{SKILL}}/scripts/export_pdf.py "../docs/report/{{NAME}}"
