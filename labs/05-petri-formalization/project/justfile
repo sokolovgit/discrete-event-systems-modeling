@@ -1,0 +1,77 @@
+# Комп'ютерний практикум 5 — формалізація ДПС стохастичною мережею Петрі
+# Мережі генеруються у PNML і проганяються рушієм PetriObjModelPaint (Java 23+).
+# Шлях до jar можна перевизначити змінною PETRIOBJ_JAR.
+
+JAR := env_var_or_default('PETRIOBJ_JAR', env_var('HOME') / 'sdk/petriobjmodelpaint/petri-swing-ui-2.3.0-macos/petri-swing-ui-macos.jar')
+
+_default:
+    @just --list
+
+# Усі задачі, ~25 с
+all: task1 task2 task3 task4
+
+# Задача 1: конвеєр
+task1:
+    uv run python src/task1.py
+
+# Задача 2: роботи, два варіанти закріплення
+task2:
+    uv run python src/task2.py
+
+# Задача 3: маршрутки, перебір n = 1…25
+task3:
+    uv run python src/task3.py
+
+# Задача 4: запас холодильників
+task4:
+    uv run python src/task4.py
+
+# Запустити редактор PetriObjModelPaint
+editor:
+    java -jar "{{JAR}}" &
+
+# Відкрити мережу в редакторі: just open task3_minibuses, або шлях до .pnml
+open NET:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    f="{{NET}}"
+    [ -f "$f" ] || f="out/{{NET}}.pnml"
+    [ -f "$f" ] || { echo "немає $f"; exit 1; }
+    nohup java -cp "{{JAR}}" src/OpenNet.java "$f" >/dev/null 2>&1 &
+
+# Скопіювати графіки у звіт
+sync-report:
+    cp out/*.png ../docs/report/assets/
+    @echo "графіки перенесено у docs/report/assets/"
+
+# Перерахувати все і оновити звіт
+rebuild: all sync-report
+
+# Прибрати згенероване
+clean:
+    rm -rf out/*.png out/*.json out/*.pnml out/minibuses
+
+# Форматування і лінт (конфіг — ruff.toml у корені репозиторію)
+fmt:
+    ruff format src
+    ruff check --fix src
+
+lint:
+    ruff format --check --diff src
+    ruff check src
+
+SKILL := env_var('HOME') / '.claude/skills/kpi-lab-report'
+REPORT := '../docs/report/report.md'
+
+# Шаблон стилів для звіту (потрібен один раз)
+reference:
+    python3 {{SKILL}}/scripts/make_reference_docx.py ../docs/report/reference.docx
+
+# Звіт + «Продовження таблиці N» за версткою Word (macOS + Word)
+final *NAME:
+    python3 {{SKILL}}/scripts/build_report.py {{REPORT}} {{NAME}}
+    python3 {{SKILL}}/scripts/continue_tables.py "../docs/report/{{ if NAME == "" { "report.docx" } else { NAME } }}"
+
+# PDF через Word, без діалогів (macOS + Word)
+pdf NAME:
+    python3 {{SKILL}}/scripts/export_pdf.py "../docs/report/{{NAME}}"

@@ -1,0 +1,40 @@
+{
+ "weeks": 1000.0,
+ "reps": 20,
+ "stock": {
+  "mean": 29.4573,
+  "ci": 0.1096
+ },
+ "between_lost": {
+  "mean": 2.0474,
+  "ci": 0.0863
+ },
+ "lost_per_week": {
+  "mean": 0.4924,
+  "ci": 0.0195
+ },
+ "lost_share": {
+  "mean": 0.0985,
+  "ci": 0.0038
+ },
+ "backlog_share": {
+  "mean": 0.007,
+  "ci": 0.0007
+ },
+ "backlog": {
+  "mean": 0.0454,
+  "ci": 0.0062
+ },
+ "in_transit": {
+  "mean": 13.38,
+  "ci": 0.0975
+ },
+ "orders": {
+  "mean": 0.2821,
+  "ci": 0.0031
+ },
+ "sold_per_week": {
+  "mean": 4.5056,
+  "ci": 0.0329
+ }
+}
