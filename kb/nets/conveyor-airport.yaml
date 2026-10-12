@@ -4,22 +4,22 @@
 conveyor:
   id: assembly-conveyor
   title: "Комплектувальний конвеєр"
-  source: "Лекція 7 Приклади моделювання мережею Петрі, слайди 8-11"
+  source: "Лекція 7 Приклади моделювання мережею Петрі, слайди 6-13 (мережа — сл. 11, параметри — сл. 12)"
   places:
     - {id: gen1,  label: "лічильник генератора 1", tokens: 1}
     - {id: gen2,  label: "лічильник генератора 2", tokens: 1}
     - {id: gen3,  label: "лічильник генератора секцій", tokens: 1}
     - {id: q1,    label: "Черга деталей 1-ого типу"}
     - {id: q2,    label: "Черга деталей 2-ого типу"}
-    - {id: sect,  label: "секція конвеєра"}
+    - {id: sect,  label: "секція, що надійшла (на слайді без підпису)"}
     - {id: full,  label: "Кількість заповнених секцій"}
     - {id: empty, label: "Кількість порожніх секцій"}
   transitions:
-    - {id: t_in1,   label: "Надходження деталей 1-ого типу"}
-    - {id: t_in2,   label: "Надходження деталей 2-ого типу"}
-    - {id: t_sect,  label: "Надходження секції конвеєра"}
-    - {id: t_pack,  label: "Комплектація", priority: 1}
-    - {id: t_empty, label: "Порожня секція", priority: 0}
+    - {id: t_in1,   label: "Надходження деталей 1-ого типу", priority: 0, delay: "exp: -10*ln(zeta)"}
+    - {id: t_in2,   label: "Надходження деталей 2-ого типу", priority: 0, delay: "exp: -40*ln(zeta)"}
+    - {id: t_sect,  label: "Надходження секції конвеєра", priority: 0, delay: 20}
+    - {id: t_pack,  label: "Комплектація", priority: 1, delay: 20}
+    - {id: t_empty, label: "Порожня секція (у таблиці сл. 12 — Пропуск секції)", priority: 0, delay: 0}
   arcs:
     - {from: gen1, to: t_in1, w: 1}
     - {from: t_in1, to: gen1, w: 1}       # петля генератора
@@ -51,7 +51,7 @@ conveyor:
 airport:
   id: cargo-airport
   title: "Вантажний аеропорт"
-  source: "Лекція 7 Приклади моделювання мережею Петрі, слайди 17-20"
+  source: "Лекція 7 Приклади моделювання мережею Петрі, слайди 14-20 (мережа — сл. 18, параметри — сл. 19)"
   places:
     - {id: gen,    label: "лічильник генератора", tokens: 1}
     - {id: q,      label: "Черга контейнерів"}
@@ -63,8 +63,8 @@ airport:
     - {id: t_in,      label: "Надходження контейнерів", priority: 0, delay: 0.5}
     - {id: t_load_s,  label: "Завантаження маленького літака", priority: 1, delay: 0}
     - {id: t_load_b,  label: "Завантаження великого літака",   priority: 0, delay: 0}
-    - {id: t_fly_s,   label: "Політ літака (малий)", priority: 0}
-    - {id: t_fly_b,   label: "Політ літака (великий)", priority: 0}
+    - {id: t_fly_s,   label: "Політ літака (малий)", priority: 0, delay: flight_delay}
+    - {id: t_fly_b,   label: "Політ літака (великий)", priority: 0, delay: flight_delay}
   arcs:
     - {from: gen, to: t_in, w: 1}
     - {from: t_in, to: gen, w: 1}
@@ -82,9 +82,12 @@ airport:
   flight_delay:
     piecewise: "t = 120 хв якщо r < 120; t = r хв якщо 120 <= r <= 240; t = 240 хв якщо r > 240"
     r: "r = (sum_{i=1..12} zeta_i - 6) + 180"
+    r_corrected: "r = 60 * (sum_{i=1..12} zeta_i - 6) + 180"
     note: >
       r — наближення нормального розподілу сумою 12 рівномірних величин zeta_i
       (центральна гранична теорема): середнє 180 хв, обрізане до [120; 240].
+      ПОМИЛКА НА СЛАЙДІ 19: формула r без множника дає sigma = 1 хв, тоді як
+      у постановці (сл. 14) sigma = 1 год = 60 хв. Узгоджено з постановкою — r_corrected.
   conflict:
     places: q
     transitions: [t_load_s, t_load_b]
@@ -94,6 +97,9 @@ airport:
       formula: "L = 3 - sum(M_small * dt_k) / T_sim"
     - name: "Середнє завантаження великих літаків"
       formula: "L = 2 - sum(M_big * dt_k) / T_sim"
+  missing_output: >
+    Мета 1 постановки (середній час очікування контейнерів) на слайдах формулою
+    не визначена — наведено лише середнє завантаження літаків (сл. 20).
   outputs_note: >
     Віднімання від початкової кількості (3 або 2) дає СЕРЕДНЮ КІЛЬКІСТЬ ЗАЙНЯТИХ
     літаків: у позиції лежать ВІЛЬНІ літаки, тому зайняті = всього - вільні.

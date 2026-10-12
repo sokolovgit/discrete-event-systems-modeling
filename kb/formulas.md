@@ -4,7 +4,7 @@
 
 ## 1. Класична мережа Петрі
 
-**Вхідні / вихідні позиції переходу** — [1.7 сл.9](pages/t17-l6/p008.md)
+**Вхідні / вихідні позиції переходу** — [1.7 сл.10](pages/t17-l6/p009.md); словесне правило – [сл.9](pages/t17-l6/p008.md)
 
 $$^{\bullet}T = \{P \in \mathbf{P} \mid (P,T) \in \mathbf{A}\}, \qquad
 T^{\bullet} = \{P \in \mathbf{P} \mid (T,P) \in \mathbf{A}\}$$
@@ -18,7 +18,11 @@ $$\forall P \in {}^{\bullet}T:\ \mathbf{M}_P \ge W_{P,T} \Rightarrow I(T)=1 \qqu
 
 $$\forall P \in {}^{\bullet}T:\ \mathbf{M}'_P = \mathbf{M}_P - W_{P,T}
 \qquad
-\forall P \in T^{\bullet}:\ \mathbf{M}''_P = \mathbf{M}'_P + W_{P,T}$$
+\forall P \in T^{\bullet}:\ \mathbf{M}''_P = \mathbf{M}'_P + W_{T,P}$$
+
+> На слайді (сл.10) у другому рядку теж стоїть $W_{P,T}$, але вихідна дуга – це $(T,P)$,
+> тож її кратність $W_{T,P}$. Для позиції, що є одночасно вхідною і вихідною (петля),
+> ці дві кратності різні.
 
 ## 2. Матричний опис — [1.9 сл.3–5](pages/t19-l9/p002.md)
 
@@ -46,6 +50,13 @@ $$\boxed{\mathbf{M}_n = \mathbf{M}_0 + \mathbf{A}^{T}\cdot\mathbf{x}}$$
 **Кортеж мережі**
 
 $$N = (\mathbf{P}_N, \mathbf{T}_N, \mathbf{A}_N, \mathbf{W}_N, \mathbf{K}_N, \mathbf{I}_N, \mathbf{R}_N)$$
+
+> Так на сл.2 Лекції 11 (тема 1.9). У Лекції 6 (тема 1.7) порядок інший і без індексів:
+> $N=(\mathbf{P},\mathbf{T},\mathbf{A},\mathbf{W},\mathbf{K},\mathbf{R})$ без інформаційних дуг
+> ([сл.36](pages/t17-l6/p035.md)) і $N=(\mathbf{P},\mathbf{T},\mathbf{A},\mathbf{W},\mathbf{I},\mathbf{K},\mathbf{R})$
+> з ними ([сл.43](pages/t17-l6/p042.md)). Зміст однаковий: $\mathbf{I}\subseteq\mathbf{P}\times\mathbf{T}$,
+> $\mathbf{W}:\mathbf{A}\cup\mathbf{I}\to\mathbb{N}$, $\mathbf{K}=\{(c_T,b_T)\}$ – пріоритет і ймовірність запуску,
+> $\mathbf{R}:\mathbf{T}\to\mathbb{R}_+$ – затримки.
 
 **Стан**
 
@@ -146,10 +157,10 @@ $$\bar{X} = \frac{\sum\limits_{k=1}^{n} x_k \cdot \Delta t_k}{T_{sim}}, \qquad T
 
 | Характеристика | Формула | Джерело |
 |---|---|---|
-| середня довжина черги | $Q = \dfrac{\sum q_k \Delta t_k}{T_{sim}}$ | [1.7 сл.13](pages/t17-l7/p012.md) |
-| середній час очікування | $W = \dfrac{\sum M_{queue}\Delta t_k}{N}$ | [1.7 сл.28](pages/t17-l7/p027.md) |
-| частка відмов | $P = \dfrac{N_0}{N_0+N_1}$ | [1.7 сл.13, 35](pages/t17-l7/p012.md) |
-| середнє завантаження ресурсу | $L = n - \dfrac{\sum M_{free}\Delta t_k}{T_{sim}}$ | [1.7 сл.20](pages/t17-l7/p019.md) |
+| середня довжина черги | $Q = \dfrac{\sum q_k \Delta t_k}{T_{sim}}$, $q_k$ – маркування позиції-черги | [1.7 сл.13](pages/t17-l7/p012.md); практикум 5, с. 21 |
+| середній час очікування | $W = \dfrac{\sum M_{queue}\Delta t_k}{N}$, $N$ – скільки вийшло з черги (лічильник запусків переходу-виходу) | [1.7 сл.28](pages/t17-l7/p027.md); практикум 5, с. 21 |
+| частка відмов (пропущених секцій, невдоволеного попиту) | $P = \dfrac{N_0}{N_0+N_1}$, $N_0$ – невдалі, $N_1$ – вдалі події | [1.7 сл.13](pages/t17-l7/p012.md), [сл.35](pages/t17-l7/p034.md) |
+| середнє завантаження ресурсу | $L = n - \dfrac{\sum M_{free}\Delta t_k}{T_{sim}}$, $n$ – початкове маркування позиції вільного ресурсу, $M_{free}$ – її поточне маркування | [1.7 сл.20](pages/t17-l7/p019.md) (на слайді $n=3$ і $n=2$; у підписі до $M_{big}$ помилка – [source-errors](source-errors.md)) |
 | середній запас | $Y = \dfrac{\sum y_k\Delta t_k}{T_{sim}}$ | [1.7 сл.35](pages/t17-l7/p034.md) |
 | виручка | $M_{profit} - M_{loss}$ | [1.7 сл.28](pages/t17-l7/p027.md) |
 | середній час перебування в мережі МО | $T_{net} = \dfrac{\sum (t - t_{enter})}{N_{serv}}$ | підручник ф. 5.24, с. 176; [qs-universal-algorithm](reference/qs-universal-algorithm.md#статистика) |
