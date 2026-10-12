@@ -1,0 +1,12 @@
+[project]
+name = "lab05-petri-formalization"
+version = "1.0.0"
+description = "Практикум 5: формалізація ДПС стохастичною мережею Петрі"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+]
+
+[tool.uv]
+package = false
