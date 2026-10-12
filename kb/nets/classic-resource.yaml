@@ -1,43 +1,47 @@
 # Класична мережа Петрі: обслуговування з одним ресурсом
-# Джерело: Лекція 6. Формалізм мереж Петрі, слайди 10-14 (анімація запуску)
-# confidence: medium — верхня частина мережі частково перекрита виносками на слайді
+# Джерело: Лекція 6. Формалізм мереж Петрі, слайди 11-20 (анімація запуску), сторінки p010-p019
+# confidence: high — топологія однакова на всіх десяти слайдах, виноски дуг не перекривають.
+# Підписи на слайді мають лише три переходи і позиція «Ресурс вільний»; решта id умовні
+# і збігаються з kb/pages/t17-l6/p010-p021.
 id: classic-resource
 title: "Класична мережа Петрі — надходження, захоплення та звільнення ресурсу"
 source: "docs/07 Тема 1.7 Формалізм стохастичних мереж Петрі/Лекція 6. Формалізм мереж Петрі.pdf#page=11"
 
 places:
-  - {id: p_a,    label: "надходження заявки",  confidence: medium}
-  - {id: p_b,    label: "(позиція-умова)",     confidence: low}
-  - {id: p_wait, label: "заявка чекає",        confidence: medium}
-  - {id: p_busy, label: "ресурс зайнято",      confidence: high}
-  - {id: p_res,  label: "Ресурс вільний",      confidence: high}
-  - {id: p_out,  label: "заявка обслужена",    confidence: high}
+  - {id: p_a,    label: "(заявка готова надійти; виноска «Маркер символізує виконання умови»)"}
+  - {id: p_b,    label: "(позиція петлі джерела: дозволяє t_gen створити наступну заявку)"}
+  - {id: p_wait, label: "(заявка чекає ресурсу)"}
+  - {id: p_res,  label: "Ресурс вільний"}
+  - {id: p_busy, label: "(ресурс зайнято)"}
+  - {id: p_out,  label: "(заявка обслужена; спільний вхід конфліктних t_d1..t_d4)"}
   - {id: p_o1}
   - {id: p_o2}
   - {id: p_o3}
   - {id: p_o4}
 
 transitions:
-  - {id: t_gen,     label: "(джерело заявок)",         confidence: low}
-  - {id: t_arrive,  label: "Надійти на обслуговування", confidence: high}
-  - {id: t_occupy,  label: "Зайняти ресурс",            confidence: high}
-  - {id: t_release, label: "Звільнити ресурс",          confidence: high}
+  - {id: t_gen,     label: "(джерело заявок, без підпису)"}
+  - {id: t_arrive,  label: "Надійти на обслуговування"}
+  - {id: t_occupy,  label: "Зайняти ресурс"}
+  - {id: t_release, label: "Звільнити ресурс"}
   - {id: t_d1}
   - {id: t_d2}
   - {id: t_d3}
   - {id: t_d4}
 
+# Усі кратності 1, затримок і пріоритетів немає (мережа класична).
 arcs:
-  - {from: t_gen,     to: p_a,       w: 1, confidence: medium}
-  - {from: p_a,       to: t_arrive,  w: 1, confidence: medium}
-  - {from: t_arrive,  to: p_b,       w: 1, confidence: low}
-  - {from: t_arrive,  to: p_wait,    w: 1, confidence: medium}
-  - {from: p_wait,    to: t_occupy,  w: 1, confidence: high}
-  - {from: p_res,     to: t_occupy,  w: 1, confidence: high}
-  - {from: t_occupy,  to: p_busy,    w: 1, confidence: high}
-  - {from: p_busy,    to: t_release, w: 1, confidence: high}
-  - {from: t_release, to: p_res,     w: 1, confidence: high}
-  - {from: t_release, to: p_out,     w: 1, confidence: high}
+  - {from: p_b,       to: t_gen,     w: 1}
+  - {from: t_gen,     to: p_a,       w: 1}
+  - {from: p_a,       to: t_arrive,  w: 1}
+  - {from: t_arrive,  to: p_b,       w: 1}
+  - {from: t_arrive,  to: p_wait,    w: 1}
+  - {from: p_wait,    to: t_occupy,  w: 1}
+  - {from: p_res,     to: t_occupy,  w: 1}
+  - {from: t_occupy,  to: p_busy,    w: 1}
+  - {from: p_busy,    to: t_release, w: 1}
+  - {from: t_release, to: p_res,     w: 1}
+  - {from: t_release, to: p_out,     w: 1}
   - {from: p_out,     to: t_d1,      w: 1}
   - {from: p_out,     to: t_d2,      w: 1}
   - {from: p_out,     to: t_d3,      w: 1}
@@ -47,24 +51,65 @@ arcs:
   - {from: t_d3,      to: p_o3,      w: 1}
   - {from: t_d4,      to: p_o4,      w: 1}
 
-# Послідовність маркувань з анімації (слайди 11-14 = сторінки p010-p013)
+initial_marking: {p_a: 1, p_res: 1}
+
+# Маркування на кожному слайді анімації (позиції з нулем пропущено).
+# Інваріант: p_a + p_b = 1 — петля p_b -> t_gen -> p_a -> t_arrive -> p_b тримає рівно одну заявку
+# «на підході»; p_res + p_busy = 1 — ресурс один.
 firing_sequence:
   - slide: 11
+    page: p010
     marking: {p_a: 1, p_res: 1}
-    note: "початкове маркування; ресурс вільний, заявка надійшла"
+    note: "початкове маркування; запускний лише t_arrive"
   - slide: 12
-    marking: {p_b: 1, p_wait: 1, p_res: 1}
+    page: p011
     fired: t_arrive
+    marking: {p_b: 1, p_wait: 1, p_res: 1}
   - slide: 13
-    marking: {p_b: 1, p_busy: 1}
+    page: p012
     fired: t_occupy
+    marking: {p_b: 1, p_busy: 1}
     note: "маркер з p_res вилучено — ресурс захоплено"
   - slide: 14
+    page: p013
+    fired: t_gen
     marking: {p_a: 1, p_busy: 1}
-    note: "нова заявка надходить, поки ресурс зайнято"
+    note: "нова заявка, поки ресурс зайнято"
+  - slide: 15
+    page: p014
+    fired: t_arrive
+    marking: {p_b: 1, p_wait: 1, p_busy: 1}
+    note: "заявка в черзі: t_occupy незапускний, бо p_res порожня"
+  - slide: 16
+    page: p015
+    fired: t_gen
+    marking: {p_a: 1, p_wait: 1, p_busy: 1}
+  - slide: 17
+    page: p016
+    fired: t_arrive
+    marking: {p_b: 1, p_wait: 2, p_busy: 1}
+    note: "у черзі дві заявки"
+  - slide: 18
+    page: p017
+    fired: t_release
+    marking: {p_b: 1, p_wait: 2, p_res: 1, p_out: 1}
+    note: "t_d1..t_d4 конфліктні (виноски «Конфліктний перехід»); t_occupy теж запускний"
+  - slide: 19
+    page: p018
+    fired: t_d2
+    marking: {p_b: 1, p_wait: 2, p_res: 1, p_o2: 1}
+    note: "конфлікт вирішено на користь t_d2"
+  - slide: 20
+    page: p019
+    fired: "(багато кроків пропущено)"
+    marking: {p_b: 1, p_res: 1, p_o1: 23, p_o2: 27, p_o3: 21, p_o4: 19}
+    note: >
+      Підсумок довгого прогону: 90 обслужених заявок розподілились між t_d1..t_d4
+      (23/27/21/19); близькі частки відповідають рівноймовірному розв'язанню конфлікту (трактування, на слайді не підписано).
+      Черга p_wait порожня, ресурс вільний.
 
-# Конфліктні переходи: t_d1..t_d4 мають спільну вхідну позицію p_out —
-# запуск одного з них вилучає маркер, роблячи інші незапускними (слайд 11).
+# t_d1..t_d4 мають спільну вхідну позицію p_out з одним маркером — запуск одного
+# вилучає маркер і робить інші незапускними.
 conflicts:
   - places: p_out
     transitions: [t_d1, t_d2, t_d3, t_d4]
