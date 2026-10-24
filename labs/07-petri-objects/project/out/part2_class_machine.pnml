@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="n-1" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Верстат В1</text>
+    </name>
+    <page id="page1">
+      <place id="p-1-4d04600e">
+        <name>
+          <text>деталь на В1</text>
+        </name>
+        <graphics>
+          <position x="145" y="180"/>
+        </graphics>
+      </place>
+      <place id="p-1-06c6fb44">
+        <name>
+          <text>оброблена на В1</text>
+        </name>
+        <graphics>
+          <position x="355" y="180"/>
+        </graphics>
+      </place>
+      <place id="p-1-abc2fda0">
+        <name>
+          <text>вільні місця В1</text>
+        </name>
+        <initialMarking>
+          <text>3</text>
+        </initialMarking>
+        <graphics>
+          <position x="145" y="300"/>
+        </graphics>
+      </place>
+      <transition id="t-1-93d9fae2">
+        <name>
+          <text>обробка В1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>60.0</timeDelay>
+          <delayMeanValue>60.0</delayMeanValue>
+          <standardDeviation>10.0</standardDeviation>
+          <distribution>norm</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="250" y="180"/>
+        </graphics>
+      </transition>
+      <arc id="arc-40bc5ce3" source="p-1-4d04600e" target="t-1-93d9fae2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-1ccd6274" source="t-1-93d9fae2" target="p-1-06c6fb44">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>

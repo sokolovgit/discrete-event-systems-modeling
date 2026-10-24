@@ -1,0 +1,88 @@
+# Комп'ютерний практикум 7 — Петрі-об'єктні моделі на бібліотеці PetriObj (Java 23+).
+# Шлях до jar можна перевизначити змінною PETRIOBJ_JAR.
+
+JAR := env('PETRIOBJ_JAR', env('HOME') / 'sdk/petriobjmodelpaint/petri-swing-ui-2.3.0-macos/petri-swing-ui-macos.jar')
+RUN := 'java -cp "' + JAR + ':out/classes"'
+
+_default:
+    @just --list
+
+# Посилання lib/petriobj.jar на jar бібліотеки (для jdtls у Zed)
+setup:
+    mkdir -p lib out/shots
+    ln -sf "{{JAR}}" lib/petriobj.jar
+
+# Компіляція всіх моделей
+build:
+    @javac -encoding UTF-8 -cp "{{JAR}}" -d out/classes $(ls src/*.java | grep -v AppShot)
+
+# Усі розрахунки
+all: part1 part2 part3 part4 trace plots diagrams
+
+# П.1: мережа МО з NetLibrary, звірка з аналітикою
+part1: build
+    @{{RUN}} Part1 | tee out/part1.txt
+
+# П.2: роботи, два способи закріплення
+part2: build
+    @{{RUN}} Part2 | tee out/part2.txt
+
+# П.3: маршрутки, n = 1…25
+part3: build
+    @{{RUN}} Part3 | tee out/part3.txt
+
+# П.4: конвеєр – прогін для звірки з практикумом 6
+part4: build
+    @{{RUN}} Part4 | tee out/part4.txt
+
+# П.4: траса перших подій моделі конвеєра і перевірка фундаментальних рівнянь
+trace: build
+    @{{RUN}} TraceModel 8 100000 > out/part4_trace.txt
+    @sed -n '/Перевірка після/,$p' out/part4_trace.txt
+
+# Графік п.3
+plots:
+    @uv run python src/plots.py
+
+# Нотація СМО і діаграми зв'язків Петрі-об'єктів (draw.io, звіряються з out/*_structure.json)
+diagrams:
+    @uv run python src/diagrams.py
+
+# Знімки вікна застосунку для звіту (вікно ненадовго з'являється на екрані)
+shots:
+    mkdir -p out/shots
+    for c in generator smo fork; do java -cp "{{JAR}}" src/AppShot.java out/part1_class_$c.pnml 1000 panel 0 out/shots/p1_class_$c.png; done
+    for c in arrivals machine robot transfer; do java -cp "{{JAR}}" src/AppShot.java out/part2_class_$c.pnml 1000 panel 0 out/shots/p2_class_$c.png; done
+    for c in generator device; do java -cp "{{JAR}}" src/AppShot.java out/part4_class_$c.pnml 1000 panel 0 out/shots/p4_class_$c.png; done
+    for c in stop bus; do java -cp "{{JAR}}" src/AppShot.java out/part3_class_$c.pnml 1000 panel 0 out/shots/p3_class_$c.png; done
+
+# Скопіювати графіки, схеми і знімки у звіт
+sync-report:
+    cp out/*.png out/diagrams/*.png out/shots/p*_class_*.png out/shots/t*.png out/shots/z*.png ../docs/report/assets/
+    @echo "рисунки перенесено у docs/report/assets/"
+
+SKILL := env('HOME') / '.claude/skills/kpi-lab-report'
+REPORT := '../docs/report/report.md'
+
+# Перегенерувати додаток з кодом src/ у кінці звіту
+appendix:
+    #!/usr/bin/env python3
+    import pathlib, re
+    report = pathlib.Path("{{REPORT}}")
+    order = ["Net", "Spec", "Stats", "Part1", "Part2", "Part3", "Part4", "TraceModel"]
+    marker = "# Додаток А. Програмний код"
+    page_break = '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```'
+    body = report.read_text(encoding="utf-8").split(page_break + "\n\n" + marker)[0].rstrip()
+    parts = [body, "", page_break, "", marker, ""]
+    for i, name in enumerate(order, start=1):
+        code = pathlib.Path(f"src/{name}.java").read_text(encoding="utf-8").rstrip()
+        doc = re.search(r"/\*\*\s*\n?\s*\*?\s*(.+?)(?:\*/|\n)", code).group(1).strip().rstrip(".")
+        parts += [f"## А.{i}. Клас {name}", "", doc + ".", "", "```java", code, "```", ""]
+    report.write_text("\n".join(parts), encoding="utf-8")
+    print(f"додаток: {len(order)} класів")
+
+# Звіт + «Продовження таблиці N» за версткою Word, одразу PDF (macOS + Word)
+final NAME: appendix
+    python3 {{SKILL}}/scripts/build_report.py {{REPORT}} {{NAME}}
+    python3 {{SKILL}}/scripts/continue_tables.py "../docs/report/{{NAME}}"
+    python3 {{SKILL}}/scripts/export_pdf.py "../docs/report/{{NAME}}"

@@ -1,0 +1,11 @@
+[project]
+name = "lab07-petri-objects"
+version = "1.0.0"
+description = "Практикум 7: Петрі-об'єктні моделі на бібліотеці PetriObj"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.8",
+]
+
+[tool.uv]
+package = false

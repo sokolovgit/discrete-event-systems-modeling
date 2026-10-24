@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="n-A" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Мікроавтобус A</text>
+    </name>
+    <page id="page1">
+      <place id="p-a-1d45d61b">
+        <name>
+          <text>перевезено A</text>
+        </name>
+        <graphics>
+          <position x="800" y="280"/>
+        </graphics>
+      </place>
+      <place id="p-1-a00cd502">
+        <name>
+          <text>черга 1</text>
+        </name>
+        <graphics>
+          <position x="530" y="460"/>
+        </graphics>
+      </place>
+      <place id="p-a-1-b0a3467a">
+        <name>
+          <text>вільні місця A 1</text>
+        </name>
+        <initialMarking>
+          <text>25</text>
+        </initialMarking>
+        <graphics>
+          <position x="720" y="400"/>
+        </graphics>
+      </place>
+      <place id="p-a-1-375884c6">
+        <name>
+          <text>у салоні A 1</text>
+        </name>
+        <graphics>
+          <position x="720" y="160"/>
+        </graphics>
+      </place>
+      <place id="p-a-1-21047b59">
+        <name>
+          <text>прибув A 1</text>
+        </name>
+        <graphics>
+          <position x="940" y="400"/>
+        </graphics>
+      </place>
+      <place id="p-2-d8b17ef2">
+        <name>
+          <text>черга 2</text>
+        </name>
+        <graphics>
+          <position x="1670" y="460"/>
+        </graphics>
+      </place>
+      <place id="p-a-2-3be61ead">
+        <name>
+          <text>вільні місця A 2</text>
+        </name>
+        <graphics>
+          <position x="1480" y="160"/>
+        </graphics>
+      </place>
+      <place id="p-a-2-4999e803">
+        <name>
+          <text>у салоні A 2</text>
+        </name>
+        <graphics>
+          <position x="1480" y="400"/>
+        </graphics>
+      </place>
+      <place id="p-a-2-6b4e1ed9">
+        <name>
+          <text>прибув A 2</text>
+        </name>
+        <graphics>
+          <position x="1260" y="160"/>
+        </graphics>
+      </place>
+      <transition id="t-a-1-2ac3f37b">
+        <name>
+          <text>посадка в A 1</text>
+        </name>
+        <graphics>
+          <position x="640" y="280"/>
+        </graphics>
+      </transition>
+      <transition id="t-a-12-c586bc6b">
+        <name>
+          <text>переїзд A 1→2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>20.0</timeDelay>
+          <delayMeanValue>20.0</delayMeanValue>
+          <standardDeviation>5.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1100" y="160"/>
+        </graphics>
+      </transition>
+      <transition id="t-a-1-1d621666">
+        <name>
+          <text>висадка A 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="830" y="400"/>
+        </graphics>
+      </transition>
+      <transition id="t-a-2-eb774dcc">
+        <name>
+          <text>посадка в A 2</text>
+        </name>
+        <graphics>
+          <position x="1560" y="280"/>
+        </graphics>
+      </transition>
+      <transition id="t-a-21-f09a0e7d">
+        <name>
+          <text>переїзд A 2→1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>20.0</timeDelay>
+          <delayMeanValue>20.0</delayMeanValue>
+          <standardDeviation>5.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1100" y="400"/>
+        </graphics>
+      </transition>
+      <transition id="t-a-2-e623393e">
+        <name>
+          <text>висадка A 2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>5.0</timeDelay>
+          <delayMeanValue>5.0</delayMeanValue>
+          <standardDeviation>1.0</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="1370" y="160"/>
+        </graphics>
+      </transition>
+      <arc id="arc-ef33b086" source="p-1-a00cd502" target="t-a-1-2ac3f37b">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-52b96024" source="p-a-1-b0a3467a" target="t-a-1-2ac3f37b">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-b1f16e70" source="p-a-1-375884c6" target="t-a-12-c586bc6b">
+        <inscription>
+          <text>25</text>
+        </inscription>
+      </arc>
+      <arc id="arc-b77d2d3e" source="p-2-d8b17ef2" target="t-a-2-eb774dcc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-897296a1" source="p-a-2-3be61ead" target="t-a-2-eb774dcc">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-2e0d076c" source="p-a-2-4999e803" target="t-a-21-f09a0e7d">
+        <inscription>
+          <text>25</text>
+        </inscription>
+      </arc>
+      <arc id="arc-9cae9084" source="p-a-1-21047b59" target="t-a-1-1d621666">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-a55be0c0" source="p-a-2-6b4e1ed9" target="t-a-2-e623393e">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-3e6c88bb" source="t-a-1-2ac3f37b" target="p-a-1-375884c6">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-9ee11678" source="t-a-12-c586bc6b" target="p-a-1d45d61b">
+        <inscription>
+          <text>25</text>
+        </inscription>
+      </arc>
+      <arc id="arc-6a8737e4" source="t-a-2-eb774dcc" target="p-a-2-4999e803">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-534cd236" source="t-a-21-f09a0e7d" target="p-a-1d45d61b">
+        <inscription>
+          <text>25</text>
+        </inscription>
+      </arc>
+      <arc id="arc-cb34c7a1" source="t-a-12-c586bc6b" target="p-a-2-6b4e1ed9">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-0c00d720" source="t-a-1-1d621666" target="p-a-1-b0a3467a">
+        <inscription>
+          <text>25</text>
+        </inscription>
+      </arc>
+      <arc id="arc-a01fbea2" source="t-a-21-f09a0e7d" target="p-a-1-21047b59">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-600a2829" source="t-a-2-e623393e" target="p-a-2-3be61ead">
+        <inscription>
+          <text>25</text>
+        </inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>

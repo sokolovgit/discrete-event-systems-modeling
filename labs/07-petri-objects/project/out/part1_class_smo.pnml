@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="SMOwithoutQueue1" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>SMOwithoutQueue1</text>
+    </name>
+    <page id="page1">
+      <place id="p-p1-bad70e42">
+        <name>
+          <text>P1</text>
+        </name>
+        <graphics>
+          <position x="140" y="170"/>
+        </graphics>
+      </place>
+      <place id="p-p2-a4bc7fc6">
+        <name>
+          <text>P2</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="140" y="310"/>
+        </graphics>
+      </place>
+      <place id="p-p3-8c5b6b77">
+        <name>
+          <text>P3</text>
+        </name>
+        <graphics>
+          <position x="380" y="170"/>
+        </graphics>
+      </place>
+      <transition id="t-t1-e2c7f08a">
+        <name>
+          <text>T1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.6</timeDelay>
+          <delayMeanValue>0.6</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="260" y="170"/>
+        </graphics>
+      </transition>
+      <arc id="arc-221cb6be" source="p-p1-bad70e42" target="t-t1-e2c7f08a">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-dbf8c960" source="p-p2-a4bc7fc6" target="t-t1-e2c7f08a">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-4e53f093" source="t-t1-e2c7f08a" target="p-p2-a4bc7fc6">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-a3128674" source="t-t1-e2c7f08a" target="p-p3-8c5b6b77">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>
