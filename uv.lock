@@ -14,6 +14,7 @@ members = [
     "lab03-queueing-network",
     "lab04-complexity",
     "lab05-petri-formalization",
+    "lab06-petri-sim",
 ]
 
 [[package]]
@@ -473,6 +474,22 @@ requires-dist = [
 name = "lab05-petri-formalization"
 version = "1.0.0"
 source = { virtual = "labs/05-petri-formalization/project" }
+dependencies = [
+    { name = "matplotlib" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "matplotlib", specifier = ">=3.8" },
+    { name = "numpy", specifier = ">=1.26" },
+]
+
+[[package]]
+name = "lab06-petri-sim"
+version = "1.0.0"
+source = { virtual = "labs/06-petri-sim/project" }
 dependencies = [
     { name = "matplotlib" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },

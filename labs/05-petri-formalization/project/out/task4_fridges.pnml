@@ -141,7 +141,7 @@
       </transition>
       <transition id="t2">
         <name>
-          <text>продаж (p=1)</text>
+          <text>продаж (p=2)</text>
         </name>
         <graphics>
           <position x="440" y="160" />
@@ -149,7 +149,7 @@
         <toolspecific tool="PetriObjModel" version="2.3.0">
           <timeDelay>0.0</timeDelay>
           <delayMeanValue>0.0</delayMeanValue>
-          <priority>1</priority>
+          <priority>2</priority>
         </toolspecific>
       </transition>
       <transition id="t3">
@@ -179,7 +179,7 @@
       </transition>
       <transition id="t5">
         <name>
-          <text>пішов в інший магазин</text>
+          <text>пішов в інший магазин (p=1)</text>
         </name>
         <graphics>
           <position x="220" y="500" />
@@ -187,12 +187,13 @@
         <toolspecific tool="PetriObjModel" version="2.3.0">
           <timeDelay>0.0</timeDelay>
           <delayMeanValue>0.0</delayMeanValue>
+          <priority>1</priority>
           <probability>0.8</probability>
         </toolspecific>
       </transition>
       <transition id="t6">
         <name>
-          <text>чекає партії</text>
+          <text>чекає партії (p=1)</text>
         </name>
         <graphics>
           <position x="440" y="720" />
@@ -200,6 +201,7 @@
         <toolspecific tool="PetriObjModel" version="2.3.0">
           <timeDelay>0.0</timeDelay>
           <delayMeanValue>0.0</delayMeanValue>
+          <priority>1</priority>
           <probability>0.2</probability>
         </toolspecific>
       </transition>
