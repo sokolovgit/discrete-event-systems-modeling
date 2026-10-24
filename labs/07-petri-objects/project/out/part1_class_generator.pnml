@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="Generator" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Generator</text>
+    </name>
+    <page id="page1">
+      <place id="p-p1-51cfacb1">
+        <name>
+          <text>P1</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="140" y="170"/>
+        </graphics>
+      </place>
+      <place id="p-p2-6dfd005b">
+        <name>
+          <text>P2</text>
+        </name>
+        <graphics>
+          <position x="380" y="170"/>
+        </graphics>
+      </place>
+      <transition id="t-t1-d418d6e9">
+        <name>
+          <text>T1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>2.0</timeDelay>
+          <delayMeanValue>2.0</delayMeanValue>
+          <probability>1.7976931348623157E308</probability>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="260" y="170"/>
+        </graphics>
+      </transition>
+      <arc id="arc-16fed6e7" source="p-p1-51cfacb1" target="t-t1-d418d6e9">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-624d63ee" source="t-t1-d418d6e9" target="p-p2-6dfd005b">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-d11c958c" source="t-t1-d418d6e9" target="p-p1-51cfacb1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>

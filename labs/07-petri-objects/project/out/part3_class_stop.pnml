@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="n-1" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Зупинка 1</text>
+    </name>
+    <page id="page1">
+      <place id="p-1-4d5dc18e">
+        <name>
+          <text>генератор 1</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="200" y="460"/>
+        </graphics>
+      </place>
+      <place id="p-1-fd320bac">
+        <name>
+          <text>пасажир 1</text>
+        </name>
+        <graphics>
+          <position x="420" y="460"/>
+        </graphics>
+      </place>
+      <place id="p-1-13573c24">
+        <name>
+          <text>черга 1</text>
+        </name>
+        <graphics>
+          <position x="760" y="460"/>
+        </graphics>
+      </place>
+      <place id="p-1-171c7db2">
+        <name>
+          <text>втрачені пасажири 1</text>
+        </name>
+        <graphics>
+          <position x="740" y="170"/>
+        </graphics>
+      </place>
+      <transition id="t-1-3701f77d">
+        <name>
+          <text>надходження 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.5</timeDelay>
+          <delayMeanValue>0.5</delayMeanValue>
+          <standardDeviation>0.2</standardDeviation>
+          <distribution>unif</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="290" y="460"/>
+        </graphics>
+      </transition>
+      <transition id="t-1-25b8b0b3">
+        <name>
+          <text>стати в чергу 1</text>
+        </name>
+        <graphics>
+          <position x="590" y="460"/>
+        </graphics>
+      </transition>
+      <transition id="t-1-8dec10aa">
+        <name>
+          <text>піти на інший маршрут 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <priority>1</priority>
+        </toolspecific>
+        <graphics>
+          <position x="530" y="300"/>
+        </graphics>
+      </transition>
+      <arc id="arc-3efab81b" source="p-1-4d5dc18e" target="t-1-3701f77d">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-5b09a192" source="p-1-fd320bac" target="t-1-25b8b0b3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-ac7be473" source="p-1-fd320bac" target="t-1-8dec10aa">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-094ce4a3" source="p-1-13573c24" target="t-1-8dec10aa">
+        <inscription>
+          <text>30</text>
+        </inscription>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <informational>true</informational>
+        </toolspecific>
+      </arc>
+      <arc id="arc-5f044892" source="t-1-3701f77d" target="p-1-4d5dc18e">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-f1c341d8" source="t-1-3701f77d" target="p-1-fd320bac">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-e03821f0" source="t-1-25b8b0b3" target="p-1-13573c24">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-9bd55ce9" source="t-1-8dec10aa" target="p-1-171c7db2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>

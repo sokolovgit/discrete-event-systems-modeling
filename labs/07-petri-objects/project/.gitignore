@@ -1,0 +1,9 @@
+# посилання на jar PetriObjModelPaint з ~/sdk (just setup)
+lib/
+out/classes/
+# збірка jdtls (Zed)
+out/eclipse/
+tools/.termshot.json
+# знімки й PNG діаграм копіюються у docs/report/assets (just sync-report)
+out/shots/
+out/diagrams/*.png

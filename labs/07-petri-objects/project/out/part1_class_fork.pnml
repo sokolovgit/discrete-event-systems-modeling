@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="Fork" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Fork</text>
+    </name>
+    <page id="page1">
+      <place id="p-p1-32beb3b2">
+        <name>
+          <text>P1</text>
+        </name>
+        <graphics>
+          <position x="140" y="300"/>
+        </graphics>
+      </place>
+      <place id="p-p2-533f7ebd">
+        <name>
+          <text>P2</text>
+        </name>
+        <graphics>
+          <position x="430" y="120"/>
+        </graphics>
+      </place>
+      <place id="p-p3-76585dd9">
+        <name>
+          <text>P3</text>
+        </name>
+        <graphics>
+          <position x="430" y="240"/>
+        </graphics>
+      </place>
+      <place id="p-p4-75a6ed4e">
+        <name>
+          <text>P4</text>
+        </name>
+        <graphics>
+          <position x="430" y="360"/>
+        </graphics>
+      </place>
+      <place id="p-p5-b22da9ba">
+        <name>
+          <text>P5</text>
+        </name>
+        <graphics>
+          <position x="430" y="480"/>
+        </graphics>
+      </place>
+      <transition id="t-t1-cc9fd04f">
+        <name>
+          <text>T1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <probability>0.15</probability>
+        </toolspecific>
+        <graphics>
+          <position x="300" y="120"/>
+        </graphics>
+      </transition>
+      <transition id="t-t2-184b027c">
+        <name>
+          <text>T2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <probability>0.13</probability>
+        </toolspecific>
+        <graphics>
+          <position x="300" y="240"/>
+        </graphics>
+      </transition>
+      <transition id="t-t3-429c80a0">
+        <name>
+          <text>T3</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <probability>0.3</probability>
+        </toolspecific>
+        <graphics>
+          <position x="300" y="360"/>
+        </graphics>
+      </transition>
+      <transition id="t-t4-2b1c5113">
+        <name>
+          <text>T4</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <probability>0.42</probability>
+        </toolspecific>
+        <graphics>
+          <position x="300" y="480"/>
+        </graphics>
+      </transition>
+      <arc id="arc-4ec00446" source="p-p1-32beb3b2" target="t-t1-cc9fd04f">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-effe824b" source="p-p1-32beb3b2" target="t-t2-184b027c">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-077985a6" source="p-p1-32beb3b2" target="t-t3-429c80a0">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-c483663f" source="p-p1-32beb3b2" target="t-t4-2b1c5113">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-d38fe31e" source="t-t1-cc9fd04f" target="p-p2-533f7ebd">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-08dcaf4c" source="t-t2-184b027c" target="p-p3-76585dd9">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-1c0aaa4d" source="t-t3-429c80a0" target="p-p4-75a6ed4e">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-9f26e438" source="t-t4-2b1c5113" target="p-p5-b22da9ba">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="n" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Генератор</text>
+    </name>
+    <page id="page1">
+      <place id="p-598d3eee">
+        <name>
+          <text>генератор</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="140" y="180"/>
+        </graphics>
+      </place>
+      <place id="p-1-2297efb4">
+        <name>
+          <text>біля пристрою 1</text>
+        </name>
+        <graphics>
+          <position x="360" y="180"/>
+        </graphics>
+      </place>
+      <transition id="t-0df90283">
+        <name>
+          <text>надходження</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.25</timeDelay>
+          <delayMeanValue>0.25</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="250" y="180"/>
+        </graphics>
+      </transition>
+      <arc id="arc-51b1cc3b" source="p-598d3eee" target="t-0df90283">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-1c301ef9" source="t-0df90283" target="p-598d3eee">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-13212cc7" source="t-0df90283" target="p-1-2297efb4">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>

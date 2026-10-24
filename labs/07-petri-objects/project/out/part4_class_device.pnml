@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="n-1" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Пристрій 1</text>
+    </name>
+    <page id="page1">
+      <place id="p-1-73122f90">
+        <name>
+          <text>біля пристрою 1</text>
+        </name>
+        <graphics>
+          <position x="140" y="340"/>
+        </graphics>
+      </place>
+      <place id="p-1-dd3cccc0">
+        <name>
+          <text>пристрій 1 вільний</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="210" y="160"/>
+        </graphics>
+      </place>
+      <place id="p-1-5a302b62">
+        <name>
+          <text>оброблено 1</text>
+        </name>
+        <graphics>
+          <position x="530" y="160"/>
+        </graphics>
+      </place>
+      <place id="p-2-534be9a7">
+        <name>
+          <text>біля пристрою 2</text>
+        </name>
+        <graphics>
+          <position x="460" y="340"/>
+        </graphics>
+      </place>
+      <transition id="t-1-995c3406">
+        <name>
+          <text>обробка 1</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+          <priority>1</priority>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="370" y="160"/>
+        </graphics>
+      </transition>
+      <transition id="t-12-6db546c8">
+        <name>
+          <text>переїзд 1→2</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="300" y="340"/>
+        </graphics>
+      </transition>
+      <arc id="arc-2da12471" source="p-1-73122f90" target="t-1-995c3406">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-7e725fba" source="p-1-dd3cccc0" target="t-1-995c3406">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-21ba6d81" source="p-1-73122f90" target="t-12-6db546c8">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-0111ae1a" source="t-1-995c3406" target="p-1-dd3cccc0">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-ce57fcd8" source="t-1-995c3406" target="p-1-5a302b62">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="arc-332ca4a2" source="t-12-6db546c8" target="p-2-534be9a7">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>

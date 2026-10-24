@@ -228,6 +228,15 @@ strings /Applications/Zed.app/Contents/MacOS/zed | grep -c '<ключ>'
 Задачі (`cmd-shift-P` → `task: spawn`) у `.zed/tasks.json`: прогони практикуму,
 лінт, перезбірка бази знань.
 
+**Java (практикум 7) — jdtls з розширення `java`.** Збірки Maven/Gradle немає, тому без
+опису проєкту jdtls відкриває весь репозиторій як «невидимий» проєкт: `src` не джерела,
+jar PetriObj не в classpath, усе `ua.stetsenkoinna.*` нерозв'язне. Тому в
+`labs/07-petri-objects/project/` лежать Eclipse-файли `.project`, `.classpath`
+(`src`, `lib/petriobj.jar`, вихід `out/eclipse`) і `.settings/` (Java 25, UTF-8) — jdtls
+знаходить їх сам. `lib/petriobj.jar` — посилання на jar у `~/sdk`, не в git;
+відновлюється `just setup`. Після змін — `editor: restart language server`; якщо
+підтягується старий стан, видалити `~/Library/Caches/jdtls-*`.
+
 Типізації (pyright) навмисно немає: у репозиторії зі скриптами вона дає хибні
 «unresolved import» і користі не додає.
 
