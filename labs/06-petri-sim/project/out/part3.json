@@ -1,0 +1,492 @@
+{
+ "weeks": 1000.0,
+ "reps": 20,
+ "grid": [
+  {
+   "name": "базова модель",
+   "params": {
+    "demand": 0.2,
+    "review": 4.0,
+    "lead": 3.0,
+    "level": 72,
+    "reorder": 18
+   },
+   "stock": {
+    "mean": 28.9504,
+    "ci": 0.1011
+   },
+   "between_lost": {
+    "mean": 2.3519,
+    "ci": 0.1081
+   },
+   "lost_per_week": {
+    "mean": 0.4293,
+    "ci": 0.018
+   },
+   "lost_share": {
+    "mean": 0.0855,
+    "ci": 0.0034
+   },
+   "wait_share": {
+    "mean": 0.2004,
+    "ci": 0.0074
+   },
+   "demand_per_week": {
+    "mean": 5.0202,
+    "ci": 0.0323
+   },
+   "sold_per_week": {
+    "mean": 4.591,
+    "ci": 0.0294
+   },
+   "backlog": {
+    "mean": 0.1368,
+    "ci": 0.011
+   },
+   "in_transit": {
+    "mean": 13.6516,
+    "ci": 0.0853
+   },
+   "orders": {
+    "mean": 0.2882,
+    "ci": 0.0027
+   },
+   "orders_count": {
+    "mean": 71.75,
+    "ci": 0.6801
+   }
+  },
+  {
+   "name": "попит раз на 0,15 тиж.",
+   "params": {
+    "demand": 0.15,
+    "review": 4.0,
+    "lead": 3.0,
+    "level": 72,
+    "reorder": 18
+   },
+   "stock": {
+    "mean": 26.1043,
+    "ci": 0.1321
+   },
+   "between_lost": {
+    "mean": 0.948,
+    "ci": 0.0158
+   },
+   "lost_per_week": {
+    "mean": 1.0563,
+    "ci": 0.0174
+   },
+   "lost_share": {
+    "mean": 0.1585,
+    "ci": 0.0023
+   },
+   "wait_share": {
+    "mean": 0.202,
+    "ci": 0.0045
+   },
+   "demand_per_week": {
+    "mean": 6.6648,
+    "ci": 0.0281
+   },
+   "sold_per_week": {
+    "mean": 5.6084,
+    "ci": 0.0223
+   },
+   "backlog": {
+    "mean": 0.4027,
+    "ci": 0.0161
+   },
+   "in_transit": {
+    "mean": 16.707,
+    "ci": 0.0831
+   },
+   "orders": {
+    "mean": 0.3357,
+    "ci": 0.0018
+   },
+   "orders_count": {
+    "mean": 83.6,
+    "ci": 0.4586
+   }
+  },
+  {
+   "name": "попит раз на 0,25 тиж.",
+   "params": {
+    "demand": 0.25,
+    "review": 4.0,
+    "lead": 3.0,
+    "level": 72,
+    "reorder": 18
+   },
+   "stock": {
+    "mean": 31.1417,
+    "ci": 0.1281
+   },
+   "between_lost": {
+    "mean": 5.651,
+    "ci": 0.2965
+   },
+   "lost_per_week": {
+    "mean": 0.1794,
+    "ci": 0.0095
+   },
+   "lost_share": {
+    "mean": 0.0449,
+    "ci": 0.0021
+   },
+   "wait_share": {
+    "mean": 0.193,
+    "ci": 0.0127
+   },
+   "demand_per_week": {
+    "mean": 3.9924,
+    "ci": 0.0311
+   },
+   "sold_per_week": {
+    "mean": 3.813,
+    "ci": 0.0252
+   },
+   "backlog": {
+    "mean": 0.045,
+    "ci": 0.005
+   },
+   "in_transit": {
+    "mean": 11.3277,
+    "ci": 0.0742
+   },
+   "orders": {
+    "mean": 0.2446,
+    "ci": 0.0017
+   },
+   "orders_count": {
+    "mean": 60.9,
+    "ci": 0.4242
+   }
+  },
+  {
+   "name": "перегляд кожні 2 тиж.",
+   "params": {
+    "demand": 0.2,
+    "review": 2.0,
+    "lead": 3.0,
+    "level": 72,
+    "reorder": 18
+   },
+   "stock": {
+    "mean": 29.4819,
+    "ci": 0.1305
+   },
+   "between_lost": {
+    "mean": 4.9425,
+    "ci": 0.2707
+   },
+   "lost_per_week": {
+    "mean": 0.2051,
+    "ci": 0.0105
+   },
+   "lost_share": {
+    "mean": 0.0413,
+    "ci": 0.002
+   },
+   "wait_share": {
+    "mean": 0.1968,
+    "ci": 0.0116
+   },
+   "demand_per_week": {
+    "mean": 4.9709,
+    "ci": 0.0288
+   },
+   "sold_per_week": {
+    "mean": 4.7657,
+    "ci": 0.026
+   },
+   "backlog": {
+    "mean": 0.0346,
+    "ci": 0.0036
+   },
+   "in_transit": {
+    "mean": 14.1974,
+    "ci": 0.082
+   },
+   "orders": {
+    "mean": 0.1613,
+    "ci": 0.001
+   },
+   "orders_count": {
+    "mean": 80.5,
+    "ci": 0.5027
+   }
+  },
+  {
+   "name": "перегляд кожні 6 тиж.",
+   "params": {
+    "demand": 0.2,
+    "review": 6.0,
+    "lead": 3.0,
+    "level": 72,
+    "reorder": 18
+   },
+   "stock": {
+    "mean": 27.9262,
+    "ci": 0.1234
+   },
+   "between_lost": {
+    "mean": 1.5251,
+    "ci": 0.0544
+   },
+   "lost_per_week": {
+    "mean": 0.6599,
+    "ci": 0.0239
+   },
+   "lost_share": {
+    "mean": 0.1322,
+    "ci": 0.0048
+   },
+   "wait_share": {
+    "mean": 0.195,
+    "ci": 0.0051
+   },
+   "demand_per_week": {
+    "mean": 4.9919,
+    "ci": 0.0331
+   },
+   "sold_per_week": {
+    "mean": 4.332,
+    "ci": 0.0386
+   },
+   "backlog": {
+    "mean": 0.3232,
+    "ci": 0.0213
+   },
+   "in_transit": {
+    "mean": 12.8949,
+    "ci": 0.1165
+   },
+   "orders": {
+    "mean": 0.388,
+    "ci": 0.0059
+   },
+   "orders_count": {
+    "mean": 64.4,
+    "ci": 0.979
+   }
+  },
+  {
+   "name": "доставка 1 тиж.",
+   "params": {
+    "demand": 0.2,
+    "review": 4.0,
+    "lead": 1.0,
+    "level": 72,
+    "reorder": 18
+   },
+   "stock": {
+    "mean": 36.0781,
+    "ci": 0.1272
+   },
+   "between_lost": {
+    "mean": 11.132,
+    "ci": 1.2553
+   },
+   "lost_per_week": {
+    "mean": 0.0959,
+    "ci": 0.0112
+   },
+   "lost_share": {
+    "mean": 0.0192,
+    "ci": 0.0022
+   },
+   "wait_share": {
+    "mean": 0.1904,
+    "ci": 0.0168
+   },
+   "demand_per_week": {
+    "mean": 4.9885,
+    "ci": 0.0228
+   },
+   "sold_per_week": {
+    "mean": 4.8925,
+    "ci": 0.0207
+   },
+   "backlog": {
+    "mean": 0.0147,
+    "ci": 0.0029
+   },
+   "in_transit": {
+    "mean": 4.8457,
+    "ci": 0.0215
+   },
+   "orders": {
+    "mean": 0.307,
+    "ci": 0.0019
+   },
+   "orders_count": {
+    "mean": 76.45,
+    "ci": 0.4817
+   }
+  },
+  {
+   "name": "доставка 5 тиж.",
+   "params": {
+    "demand": 0.2,
+    "review": 4.0,
+    "lead": 5.0,
+    "level": 72,
+    "reorder": 18
+   },
+   "stock": {
+    "mean": 24.171,
+    "ci": 0.1483
+   },
+   "between_lost": {
+    "mean": 1.148,
+    "ci": 0.0248
+   },
+   "lost_per_week": {
+    "mean": 0.873,
+    "ci": 0.018
+   },
+   "lost_share": {
+    "mean": 0.1749,
+    "ci": 0.0028
+   },
+   "wait_share": {
+    "mean": 0.1995,
+    "ci": 0.0055
+   },
+   "demand_per_week": {
+    "mean": 4.991,
+    "ci": 0.0333
+   },
+   "sold_per_week": {
+    "mean": 4.1163,
+    "ci": 0.0212
+   },
+   "backlog": {
+    "mean": 0.4325,
+    "ci": 0.0243
+   },
+   "in_transit": {
+    "mean": 20.3928,
+    "ci": 0.1118
+   },
+   "orders": {
+    "mean": 0.2572,
+    "ci": 0.002
+   },
+   "orders_count": {
+    "mean": 64.05,
+    "ci": 0.5022
+   }
+  },
+  {
+   "name": "точка замовлення 30",
+   "params": {
+    "demand": 0.2,
+    "review": 4.0,
+    "lead": 3.0,
+    "level": 72,
+    "reorder": 30
+   },
+   "stock": {
+    "mean": 31.63,
+    "ci": 0.1811
+   },
+   "between_lost": {
+    "mean": 9.5388,
+    "ci": 1.0114
+   },
+   "lost_per_week": {
+    "mean": 0.1092,
+    "ci": 0.0089
+   },
+   "lost_share": {
+    "mean": 0.0219,
+    "ci": 0.0018
+   },
+   "wait_share": {
+    "mean": 0.1813,
+    "ci": 0.0151
+   },
+   "demand_per_week": {
+    "mean": 4.9944,
+    "ci": 0.0345
+   },
+   "sold_per_week": {
+    "mean": 4.8851,
+    "ci": 0.0328
+   },
+   "backlog": {
+    "mean": 0.0164,
+    "ci": 0.0033
+   },
+   "in_transit": {
+    "mean": 14.5453,
+    "ci": 0.0986
+   },
+   "orders": {
+    "mean": 0.3707,
+    "ci": 0.0047
+   },
+   "orders_count": {
+    "mean": 92.3,
+    "ci": 1.182
+   }
+  },
+  {
+   "name": "контрольний рівень 90",
+   "params": {
+    "demand": 0.2,
+    "review": 4.0,
+    "lead": 3.0,
+    "level": 90,
+    "reorder": 18
+   },
+   "stock": {
+    "mean": 37.7023,
+    "ci": 0.1564
+   },
+   "between_lost": {
+    "mean": 2.9067,
+    "ci": 0.1401
+   },
+   "lost_per_week": {
+    "mean": 0.3483,
+    "ci": 0.0178
+   },
+   "lost_share": {
+    "mean": 0.0694,
+    "ci": 0.0035
+   },
+   "wait_share": {
+    "mean": 0.2052,
+    "ci": 0.0061
+   },
+   "demand_per_week": {
+    "mean": 5.0192,
+    "ci": 0.0311
+   },
+   "sold_per_week": {
+    "mean": 4.6708,
+    "ci": 0.0342
+   },
+   "backlog": {
+    "mean": 0.1151,
+    "ci": 0.01
+   },
+   "in_transit": {
+    "mean": 13.906,
+    "ci": 0.0981
+   },
+   "orders": {
+    "mean": 0.2279,
+    "ci": 0.0024
+   },
+   "orders_count": {
+    "mean": 56.75,
+    "ci": 0.6012
+   }
+  }
+ ]
+}

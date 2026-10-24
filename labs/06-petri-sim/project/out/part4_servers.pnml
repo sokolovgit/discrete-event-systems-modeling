@@ -1,0 +1,225 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="servers" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>servers</text>
+    </name>
+    <page id="page1">
+      <place id="p1">
+        <name>
+          <text>генератор</text>
+        </name>
+        <graphics>
+          <position x="40" y="300" />
+        </graphics>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p2">
+        <name>
+          <text>запит</text>
+        </name>
+        <graphics>
+          <position x="320" y="300" />
+        </graphics>
+      </place>
+      <place id="p3">
+        <name>
+          <text>черга головного</text>
+        </name>
+        <graphics>
+          <position x="640" y="170" />
+        </graphics>
+      </place>
+      <place id="p4">
+        <name>
+          <text>головний вільний</text>
+        </name>
+        <graphics>
+          <position x="1080" y="50" />
+        </graphics>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p5">
+        <name>
+          <text>оброблено головним</text>
+        </name>
+        <graphics>
+          <position x="1080" y="170" />
+        </graphics>
+      </place>
+      <place id="p6">
+        <name>
+          <text>черга допоміжного</text>
+        </name>
+        <graphics>
+          <position x="640" y="430" />
+        </graphics>
+      </place>
+      <place id="p7">
+        <name>
+          <text>допоміжний вільний</text>
+        </name>
+        <graphics>
+          <position x="1080" y="310" />
+        </graphics>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p8">
+        <name>
+          <text>оброблено допоміжним</text>
+        </name>
+        <graphics>
+          <position x="1080" y="430" />
+        </graphics>
+      </place>
+      <transition id="t1">
+        <name>
+          <text>надходження</text>
+        </name>
+        <graphics>
+          <position x="170" y="300" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t2">
+        <name>
+          <text>на головний (p=1)</text>
+        </name>
+        <graphics>
+          <position x="470" y="170" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.0</timeDelay>
+          <delayMeanValue>0.0</delayMeanValue>
+          <priority>1</priority>
+          <probability>0.7</probability>
+        </toolspecific>
+      </transition>
+      <transition id="t3">
+        <name>
+          <text>обробка головним</text>
+        </name>
+        <graphics>
+          <position x="820" y="170" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t4">
+        <name>
+          <text>на допоміжний (p=1)</text>
+        </name>
+        <graphics>
+          <position x="470" y="430" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.0</timeDelay>
+          <delayMeanValue>0.0</delayMeanValue>
+          <priority>1</priority>
+          <probability>0.3</probability>
+        </toolspecific>
+      </transition>
+      <transition id="t5">
+        <name>
+          <text>обробка допоміжним</text>
+        </name>
+        <graphics>
+          <position x="820" y="430" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>2.0</timeDelay>
+          <delayMeanValue>2.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p1" target="t1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a2" source="t1" target="p1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a3" source="t1" target="p2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a4" source="p2" target="t2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a5" source="t2" target="p3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a6" source="p3" target="t3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a7" source="p4" target="t3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a8" source="t3" target="p4">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a9" source="t3" target="p5">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a10" source="p2" target="t4">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a11" source="t4" target="p6">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a12" source="p6" target="t5">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a13" source="p7" target="t5">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a14" source="t5" target="p7">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a15" source="t5" target="p8">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>

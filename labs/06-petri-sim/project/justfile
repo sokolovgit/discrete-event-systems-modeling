@@ -1,0 +1,86 @@
+# Комп'ютерний практикум 6 — алгоритм імітації стохастичної мережі Петрі (PetriSim)
+# Мережі задач 2–3 беруться з практикуму 5, проганяються рушієм PetriObjModelPaint (Java 23+).
+# Шлях до jar можна перевизначити змінною PETRIOBJ_JAR.
+
+JAR := env_var_or_default('PETRIOBJ_JAR', env_var('HOME') / 'sdk/petriobjmodelpaint/petri-swing-ui-2.3.0-macos/petri-swing-ui-macos.jar')
+SHOT := 'java -cp "' + JAR + '" src/AppShot.java'
+
+_default:
+    @just --list
+
+# Усі розрахунки, ~3 хв
+all: part2 part3 part4 part5
+
+# П.2: конвеєр – базовий прогін і верифікація
+part2:
+    uv run python src/part2_conveyor.py | tee out/part2.txt
+
+# П.3: запас холодильників – базовий прогін і верифікація
+part3:
+    uv run python src/part3_fridges.py | tee out/part3.txt
+
+# П.4: головний і допоміжний сервер, порівняння з M/M/1
+part4:
+    uv run python src/part4_servers.py | tee out/part4.txt
+
+# П.5: покроковий стан мережі серверів (8 подій)
+part5:
+    java -cp "{{JAR}}" src/Trace.java out/part4_servers.pnml 8 2>/dev/null | tee out/part5_trace.txt
+
+# Знімки вікна застосунку для звіту (вікно ненадовго з'являється на екрані)
+shots:
+    mkdir -p out/shots
+    {{SHOT}} out/part2_conveyor.pnml 1000 net 0 out/shots/p1_editor.png 0.68 560
+    {{SHOT}} out/part4_servers.pnml 100 dialog 2 out/shots/p1_dialog.png
+    {{SHOT}} out/part2_conveyor.pnml 1000 anim 0.4 out/shots/p2_anim.png 0.68 560
+    {{SHOT}} out/part2_conveyor.pnml 1000 run 0 out/shots/p2_run.png 0.68 760
+    {{SHOT}} out/part3_fridges.pnml 1000 anim 0.4 out/shots/p3_anim.png 0.7 760
+    {{SHOT}} out/part3_fridges.pnml 1000 run 0 out/shots/p3_run.png 0.7 760
+    {{SHOT}} out/part4_servers.pnml 10000 panel 0 out/shots/p4_net.png
+    {{SHOT}} out/part4_servers.pnml 10000 run 0 out/shots/p4_run.png 0.85 760
+
+# Відкрити мережу в редакторі: just open part4_servers, або шлях до .pnml
+open NET:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    f="{{NET}}"
+    [ -f "$f" ] || f="out/{{NET}}.pnml"
+    [ -f "$f" ] || { echo "немає $f"; exit 1; }
+    nohup java -cp "{{JAR}}" ../../05-petri-formalization/project/src/OpenNet.java "$f" >/dev/null 2>&1 &
+
+# Скопіювати графіки і знімки у звіт
+sync-report:
+    cp out/*.png out/shots/*.png ../docs/report/assets/
+    @echo "графіки і знімки перенесено у docs/report/assets/"
+
+# Перерахувати все і оновити звіт
+rebuild: all shots sync-report
+
+# Прибрати згенероване
+clean:
+    rm -rf out/*.png out/*.json out/*.txt out/*.pnml out/conveyor out/fridges out/servers out/shots
+
+# Форматування і лінт (конфіг — ruff.toml у корені репозиторію)
+fmt:
+    ruff format src
+    ruff check --fix src
+
+lint:
+    ruff format --check --diff src
+    ruff check src
+
+SKILL := env_var('HOME') / '.claude/skills/kpi-lab-report'
+REPORT := '../docs/report/report.md'
+
+# Шаблон стилів для звіту (потрібен один раз)
+reference:
+    python3 {{SKILL}}/scripts/make_reference_docx.py ../docs/report/reference.docx
+
+# Звіт + «Продовження таблиці N» за версткою Word (macOS + Word)
+final *NAME:
+    python3 {{SKILL}}/scripts/build_report.py {{REPORT}} {{NAME}}
+    python3 {{SKILL}}/scripts/continue_tables.py "../docs/report/{{ if NAME == "" { "report.docx" } else { NAME } }}"
+
+# PDF через Word, без діалогів (macOS + Word)
+pdf NAME:
+    python3 {{SKILL}}/scripts/export_pdf.py "../docs/report/{{NAME}}"

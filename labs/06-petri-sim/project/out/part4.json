@@ -1,0 +1,727 @@
+{
+ "time": 10000.0,
+ "reps": 50,
+ "grid_reps": 20,
+ "base": {
+  "name": "базова модель",
+  "params": {
+   "arrival": 1.0,
+   "main": 1.0,
+   "aux": 2.0,
+   "p_aux": 0.3
+  },
+  "analytic": {
+   "main_load": 0.7,
+   "main_queue": 1.6333333333333329,
+   "main_in": 2.333333333333333,
+   "main_wait": 2.333333333333333,
+   "main_time": 3.333333333333333,
+   "aux_load": 0.6,
+   "aux_queue": 0.8999999999999999,
+   "aux_in": 1.4999999999999998,
+   "aux_wait": 2.9999999999999996,
+   "aux_time": 5.0,
+   "time": 3.833333333333333
+  },
+  "main_routed": {
+   "mean": 7000.68,
+   "ci": 24.6133
+  },
+  "main_load": {
+   "mean": 0.6982,
+   "ci": 0.0037
+  },
+  "main_queue": {
+   "mean": 1.6126,
+   "ci": 0.0493
+  },
+  "main_in": {
+   "mean": 2.3108,
+   "ci": 0.0523
+  },
+  "main_rate": {
+   "mean": 0.6999,
+   "ci": 0.0025
+  },
+  "main_wait": {
+   "mean": 2.3019,
+   "ci": 0.0657
+  },
+  "main_time": {
+   "mean": 3.2993,
+   "ci": 0.068
+  },
+  "aux_routed": {
+   "mean": 2997.68,
+   "ci": 13.6999
+  },
+  "aux_load": {
+   "mean": 0.5993,
+   "ci": 0.0036
+  },
+  "aux_queue": {
+   "mean": 0.8759,
+   "ci": 0.0233
+  },
+  "aux_in": {
+   "mean": 1.4752,
+   "ci": 0.0258
+  },
+  "aux_rate": {
+   "mean": 0.2996,
+   "ci": 0.0014
+  },
+  "aux_wait": {
+   "mean": 2.9218,
+   "ci": 0.0763
+  },
+  "aux_time": {
+   "mean": 4.9212,
+   "ci": 0.083
+  },
+  "aux_share": {
+   "mean": 0.2998,
+   "ci": 0.0013
+  },
+  "arrival_rate": {
+   "mean": 0.9998,
+   "ci": 0.0026
+  },
+  "time": {
+   "mean": 3.7859,
+   "ci": 0.0531
+  }
+ },
+ "grid": [
+  {
+   "name": "базова модель",
+   "params": {
+    "arrival": 1.0,
+    "main": 1.0,
+    "aux": 2.0,
+    "p_aux": 0.3
+   },
+   "analytic": {
+    "main_load": 0.7,
+    "main_queue": 1.6333333333333329,
+    "main_in": 2.333333333333333,
+    "main_wait": 2.333333333333333,
+    "main_time": 3.333333333333333,
+    "aux_load": 0.6,
+    "aux_queue": 0.8999999999999999,
+    "aux_in": 1.4999999999999998,
+    "aux_wait": 2.9999999999999996,
+    "aux_time": 5.0,
+    "time": 3.833333333333333
+   },
+   "main_routed": {
+    "mean": 6951.9,
+    "ci": 33.2702
+   },
+   "main_load": {
+    "mean": 0.6952,
+    "ci": 0.0053
+   },
+   "main_queue": {
+    "mean": 1.581,
+    "ci": 0.0757
+   },
+   "main_in": {
+    "mean": 2.2762,
+    "ci": 0.0802
+   },
+   "main_rate": {
+    "mean": 0.6948,
+    "ci": 0.0033
+   },
+   "main_wait": {
+    "mean": 2.2729,
+    "ci": 0.1015
+   },
+   "main_time": {
+    "mean": 3.2729,
+    "ci": 0.105
+   },
+   "aux_routed": {
+    "mean": 2989.85,
+    "ci": 22.9576
+   },
+   "aux_load": {
+    "mean": 0.5981,
+    "ci": 0.0072
+   },
+   "aux_queue": {
+    "mean": 0.887,
+    "ci": 0.0454
+   },
+   "aux_in": {
+    "mean": 1.4851,
+    "ci": 0.0508
+   },
+   "aux_rate": {
+    "mean": 0.2989,
+    "ci": 0.0023
+   },
+   "aux_wait": {
+    "mean": 2.9657,
+    "ci": 0.1444
+   },
+   "aux_time": {
+    "mean": 4.966,
+    "ci": 0.1567
+   },
+   "aux_share": {
+    "mean": 0.3007,
+    "ci": 0.0022
+   },
+   "arrival_rate": {
+    "mean": 0.9942,
+    "ci": 0.0033
+   },
+   "time": {
+    "mean": 3.7829,
+    "ci": 0.0916
+   }
+  },
+  {
+   "name": "запити раз на 1,25 хв",
+   "params": {
+    "arrival": 1.25,
+    "main": 1.0,
+    "aux": 2.0,
+    "p_aux": 0.3
+   },
+   "analytic": {
+    "main_load": 0.5599999999999999,
+    "main_queue": 0.7127272727272724,
+    "main_in": 1.2727272727272725,
+    "main_wait": 1.2727272727272725,
+    "main_time": 2.2727272727272725,
+    "aux_load": 0.48,
+    "aux_queue": 0.44307692307692303,
+    "aux_in": 0.923076923076923,
+    "aux_wait": 1.846153846153846,
+    "aux_time": 3.846153846153846,
+    "time": 2.744755244755244
+   },
+   "main_routed": {
+    "mean": 5624.05,
+    "ci": 34.7663
+   },
+   "main_load": {
+    "mean": 0.5632,
+    "ci": 0.0051
+   },
+   "main_queue": {
+    "mean": 0.7375,
+    "ci": 0.0188
+   },
+   "main_in": {
+    "mean": 1.3007,
+    "ci": 0.0229
+   },
+   "main_rate": {
+    "mean": 0.5623,
+    "ci": 0.0035
+   },
+   "main_wait": {
+    "mean": 1.311,
+    "ci": 0.0298
+   },
+   "main_time": {
+    "mean": 2.3124,
+    "ci": 0.0341
+   },
+   "aux_routed": {
+    "mean": 2402.55,
+    "ci": 28.071
+   },
+   "aux_load": {
+    "mean": 0.4796,
+    "ci": 0.007
+   },
+   "aux_queue": {
+    "mean": 0.447,
+    "ci": 0.0202
+   },
+   "aux_in": {
+    "mean": 0.9266,
+    "ci": 0.0255
+   },
+   "aux_rate": {
+    "mean": 0.2402,
+    "ci": 0.0028
+   },
+   "aux_wait": {
+    "mean": 1.8592,
+    "ci": 0.0749
+   },
+   "aux_time": {
+    "mean": 3.8554,
+    "ci": 0.0843
+   },
+   "aux_share": {
+    "mean": 0.2993,
+    "ci": 0.0026
+   },
+   "arrival_rate": {
+    "mean": 0.8027,
+    "ci": 0.0048
+   },
+   "time": {
+    "mean": 2.7746,
+    "ci": 0.0396
+   }
+  },
+  {
+   "name": "запити раз на 0,8 хв",
+   "params": {
+    "arrival": 0.8,
+    "main": 1.0,
+    "aux": 2.0,
+    "p_aux": 0.3
+   },
+   "analytic": {
+    "main_load": 0.875,
+    "main_queue": 6.125,
+    "main_in": 7.0,
+    "main_wait": 7.0,
+    "main_time": 8.0,
+    "aux_load": 0.75,
+    "aux_queue": 2.25,
+    "aux_in": 3.0,
+    "aux_wait": 6.0,
+    "aux_time": 8.0,
+    "time": 8.0
+   },
+   "main_routed": {
+    "mean": 8772.25,
+    "ci": 36.5351
+   },
+   "main_load": {
+    "mean": 0.8729,
+    "ci": 0.0057
+   },
+   "main_queue": {
+    "mean": 5.7551,
+    "ci": 0.3565
+   },
+   "main_in": {
+    "mean": 6.628,
+    "ci": 0.3612
+   },
+   "main_rate": {
+    "mean": 0.8764,
+    "ci": 0.0036
+   },
+   "main_wait": {
+    "mean": 6.5585,
+    "ci": 0.3989
+   },
+   "main_time": {
+    "mean": 7.5536,
+    "ci": 0.403
+   },
+   "aux_routed": {
+    "mean": 3761.2,
+    "ci": 28.4776
+   },
+   "aux_load": {
+    "mean": 0.7497,
+    "ci": 0.0067
+   },
+   "aux_queue": {
+    "mean": 2.2441,
+    "ci": 0.0965
+   },
+   "aux_in": {
+    "mean": 2.9938,
+    "ci": 0.1016
+   },
+   "aux_rate": {
+    "mean": 0.3758,
+    "ci": 0.0029
+   },
+   "aux_wait": {
+    "mean": 5.9614,
+    "ci": 0.2275
+   },
+   "aux_time": {
+    "mean": 7.9545,
+    "ci": 0.2304
+   },
+   "aux_share": {
+    "mean": 0.3001,
+    "ci": 0.0014
+   },
+   "arrival_rate": {
+    "mean": 1.2533,
+    "ci": 0.0056
+   },
+   "time": {
+    "mean": 7.6733,
+    "ci": 0.3019
+   }
+  },
+  {
+   "name": "обробка головним 0,8 хв",
+   "params": {
+    "arrival": 1.0,
+    "main": 0.8,
+    "aux": 2.0,
+    "p_aux": 0.3
+   },
+   "analytic": {
+    "main_load": 0.5599999999999999,
+    "main_queue": 0.7127272727272724,
+    "main_in": 1.2727272727272725,
+    "main_wait": 1.0181818181818179,
+    "main_time": 1.8181818181818181,
+    "aux_load": 0.6,
+    "aux_queue": 0.8999999999999999,
+    "aux_in": 1.4999999999999998,
+    "aux_wait": 2.9999999999999996,
+    "aux_time": 5.0,
+    "time": 2.7727272727272725
+   },
+   "main_routed": {
+    "mean": 7017.15,
+    "ci": 41.9088
+   },
+   "main_load": {
+    "mean": 0.562,
+    "ci": 0.0044
+   },
+   "main_queue": {
+    "mean": 0.7192,
+    "ci": 0.0237
+   },
+   "main_in": {
+    "mean": 1.2812,
+    "ci": 0.027
+   },
+   "main_rate": {
+    "mean": 0.7016,
+    "ci": 0.0042
+   },
+   "main_wait": {
+    "mean": 1.0247,
+    "ci": 0.0317
+   },
+   "main_time": {
+    "mean": 1.8256,
+    "ci": 0.0345
+   },
+   "aux_routed": {
+    "mean": 3018.1,
+    "ci": 23.1032
+   },
+   "aux_load": {
+    "mean": 0.6035,
+    "ci": 0.0074
+   },
+   "aux_queue": {
+    "mean": 0.9212,
+    "ci": 0.0557
+   },
+   "aux_in": {
+    "mean": 1.5247,
+    "ci": 0.062
+   },
+   "aux_rate": {
+    "mean": 0.3016,
+    "ci": 0.0023
+   },
+   "aux_wait": {
+    "mean": 3.0501,
+    "ci": 0.1752
+   },
+   "aux_time": {
+    "mean": 5.0497,
+    "ci": 0.1904
+   },
+   "aux_share": {
+    "mean": 0.3007,
+    "ci": 0.0016
+   },
+   "arrival_rate": {
+    "mean": 1.0035,
+    "ci": 0.0055
+   },
+   "time": {
+    "mean": 2.7958,
+    "ci": 0.0701
+   }
+  },
+  {
+   "name": "обробка допоміжним 1,5 хв",
+   "params": {
+    "arrival": 1.0,
+    "main": 1.0,
+    "aux": 1.5,
+    "p_aux": 0.3
+   },
+   "analytic": {
+    "main_load": 0.7,
+    "main_queue": 1.6333333333333329,
+    "main_in": 2.333333333333333,
+    "main_wait": 2.333333333333333,
+    "main_time": 3.333333333333333,
+    "aux_load": 0.44999999999999996,
+    "aux_queue": 0.36818181818181805,
+    "aux_in": 0.818181818181818,
+    "aux_wait": 1.227272727272727,
+    "aux_time": 2.727272727272727,
+    "time": 3.1515151515151514
+   },
+   "main_routed": {
+    "mean": 7042.25,
+    "ci": 36.9743
+   },
+   "main_load": {
+    "mean": 0.7048,
+    "ci": 0.0058
+   },
+   "main_queue": {
+    "mean": 1.6995,
+    "ci": 0.1094
+   },
+   "main_in": {
+    "mean": 2.4044,
+    "ci": 0.1135
+   },
+   "main_rate": {
+    "mean": 0.7039,
+    "ci": 0.0037
+   },
+   "main_wait": {
+    "mean": 2.4125,
+    "ci": 0.1523
+   },
+   "main_time": {
+    "mean": 3.4134,
+    "ci": 0.1568
+   },
+   "aux_routed": {
+    "mean": 3003.1,
+    "ci": 23.1823
+   },
+   "aux_load": {
+    "mean": 0.452,
+    "ci": 0.0034
+   },
+   "aux_queue": {
+    "mean": 0.3713,
+    "ci": 0.0149
+   },
+   "aux_in": {
+    "mean": 0.8233,
+    "ci": 0.0174
+   },
+   "aux_rate": {
+    "mean": 0.3003,
+    "ci": 0.0023
+   },
+   "aux_wait": {
+    "mean": 1.2363,
+    "ci": 0.0478
+   },
+   "aux_time": {
+    "mean": 2.7415,
+    "ci": 0.0534
+   },
+   "aux_share": {
+    "mean": 0.299,
+    "ci": 0.002
+   },
+   "arrival_rate": {
+    "mean": 1.0045,
+    "ci": 0.0043
+   },
+   "time": {
+    "mean": 3.2124,
+    "ci": 0.1127
+   }
+  },
+  {
+   "name": "до допоміжного 0,1",
+   "params": {
+    "arrival": 1.0,
+    "main": 1.0,
+    "aux": 2.0,
+    "p_aux": 0.1
+   },
+   "analytic": {
+    "main_load": 0.9,
+    "main_queue": 8.100000000000003,
+    "main_in": 9.000000000000002,
+    "main_wait": 9.000000000000002,
+    "main_time": 10.000000000000002,
+    "aux_load": 0.2,
+    "aux_queue": 0.05000000000000001,
+    "aux_in": 0.25,
+    "aux_wait": 0.5,
+    "aux_time": 2.5,
+    "time": 9.250000000000002
+   },
+   "main_routed": {
+    "mean": 9048.8,
+    "ci": 35.4377
+   },
+   "main_load": {
+    "mean": 0.9055,
+    "ci": 0.0052
+   },
+   "main_queue": {
+    "mean": 7.9255,
+    "ci": 0.6711
+   },
+   "main_in": {
+    "mean": 8.831,
+    "ci": 0.6752
+   },
+   "main_rate": {
+    "mean": 0.9037,
+    "ci": 0.0036
+   },
+   "main_wait": {
+    "mean": 8.7535,
+    "ci": 0.7281
+   },
+   "main_time": {
+    "mean": 9.7542,
+    "ci": 0.7312
+   },
+   "aux_routed": {
+    "mean": 1011.4,
+    "ci": 11.2534
+   },
+   "aux_load": {
+    "mean": 0.2061,
+    "ci": 0.0042
+   },
+   "aux_queue": {
+    "mean": 0.052,
+    "ci": 0.0035
+   },
+   "aux_in": {
+    "mean": 0.2581,
+    "ci": 0.007
+   },
+   "aux_rate": {
+    "mean": 0.1011,
+    "ci": 0.0011
+   },
+   "aux_wait": {
+    "mean": 0.5136,
+    "ci": 0.0333
+   },
+   "aux_time": {
+    "mean": 2.5511,
+    "ci": 0.0604
+   },
+   "aux_share": {
+    "mean": 0.1005,
+    "ci": 0.0011
+   },
+   "arrival_rate": {
+    "mean": 1.006,
+    "ci": 0.0037
+   },
+   "time": {
+    "mean": 9.0298,
+    "ci": 0.6545
+   }
+  },
+  {
+   "name": "до допоміжного 0,4",
+   "params": {
+    "arrival": 1.0,
+    "main": 1.0,
+    "aux": 2.0,
+    "p_aux": 0.4
+   },
+   "analytic": {
+    "main_load": 0.6,
+    "main_queue": 0.8999999999999999,
+    "main_in": 1.4999999999999998,
+    "main_wait": 1.4999999999999998,
+    "main_time": 2.5,
+    "aux_load": 0.8,
+    "aux_queue": 3.2000000000000015,
+    "aux_in": 4.000000000000001,
+    "aux_wait": 8.000000000000002,
+    "aux_time": 10.000000000000002,
+    "time": 5.500000000000001
+   },
+   "main_routed": {
+    "mean": 5977.95,
+    "ci": 25.4162
+   },
+   "main_load": {
+    "mean": 0.6002,
+    "ci": 0.0046
+   },
+   "main_queue": {
+    "mean": 0.8978,
+    "ci": 0.0232
+   },
+   "main_in": {
+    "mean": 1.498,
+    "ci": 0.0251
+   },
+   "main_rate": {
+    "mean": 0.5977,
+    "ci": 0.0025
+   },
+   "main_wait": {
+    "mean": 1.5017,
+    "ci": 0.0376
+   },
+   "main_time": {
+    "mean": 2.5058,
+    "ci": 0.0391
+   },
+   "aux_routed": {
+    "mean": 4022.15,
+    "ci": 30.0308
+   },
+   "aux_load": {
+    "mean": 0.8023,
+    "ci": 0.0099
+   },
+   "aux_queue": {
+    "mean": 3.1887,
+    "ci": 0.2871
+   },
+   "aux_in": {
+    "mean": 3.991,
+    "ci": 0.2957
+   },
+   "aux_rate": {
+    "mean": 0.4018,
+    "ci": 0.003
+   },
+   "aux_wait": {
+    "mean": 7.9151,
+    "ci": 0.6847
+   },
+   "aux_time": {
+    "mean": 9.9097,
+    "ci": 0.6982
+   },
+   "aux_share": {
+    "mean": 0.4022,
+    "ci": 0.0023
+   },
+   "arrival_rate": {
+    "mean": 1.0,
+    "ci": 0.0033
+   },
+   "time": {
+    "mean": 5.488,
+    "ci": 0.2844
+   }
+  }
+ ]
+}
