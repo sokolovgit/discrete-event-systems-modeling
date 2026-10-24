@@ -2,7 +2,7 @@
 # Мережі генеруються у PNML і проганяються рушієм PetriObjModelPaint (Java 23+).
 # Шлях до jar можна перевизначити змінною PETRIOBJ_JAR.
 
-JAR := env_var_or_default('PETRIOBJ_JAR', env_var('HOME') / 'sdk/petriobjmodelpaint/petri-swing-ui-2.3.0-macos/petri-swing-ui-macos.jar')
+JAR := env('PETRIOBJ_JAR', env('HOME') / 'sdk/petriobjmodelpaint/petri-swing-ui-2.3.0-macos/petri-swing-ui-macos.jar')
 
 _default:
     @just --list
@@ -60,7 +60,7 @@ lint:
     ruff format --check --diff src
     ruff check src
 
-SKILL := env_var('HOME') / '.claude/skills/kpi-lab-report'
+SKILL := env('HOME') / '.claude/skills/kpi-lab-report'
 REPORT := '../docs/report/report.md'
 
 # Шаблон стилів для звіту (потрібен один раз)

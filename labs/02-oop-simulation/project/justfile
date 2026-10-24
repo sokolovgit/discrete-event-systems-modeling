@@ -47,7 +47,7 @@ lint:
     ruff format --check --diff src
     ruff check src
 
-SKILL := env_var('HOME') / '.claude/skills/kpi-lab-report'
+SKILL := env('HOME') / '.claude/skills/kpi-lab-report'
 REPORT := '../docs/report/report.md'
 
 # Шаблон стилів для звіту (потрібен один раз)
