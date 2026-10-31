@@ -23,21 +23,36 @@ part3:
 part4:
     uv run python src/part4_servers.py | tee out/part4.txt
 
-# П.5: покроковий стан мережі серверів (8 подій)
+# П.5: покроковий стан мережі серверів (30 подій)
 part5:
-    java -cp "{{JAR}}" src/Trace.java out/part4_servers.pnml 8 2>/dev/null | tee out/part5_trace.txt
+    java -cp "{{JAR}}" src/Trace.java out/part4_servers.pnml 30 2>/dev/null | tee out/part5_trace.txt
 
 # Знімки вікна застосунку для звіту (вікно ненадовго з'являється на екрані)
 shots:
     mkdir -p out/shots
     {{SHOT}} out/part2_conveyor.pnml 1000 net 0 out/shots/p1_editor.png 0.68 560
-    {{SHOT}} out/part4_servers.pnml 100 dialog 2 out/shots/p1_dialog.png
+    {{SHOT}} out/part4_servers.pnml 100 dialog 5 out/shots/p1_dialog.png
     {{SHOT}} out/part2_conveyor.pnml 1000 anim 0.4 out/shots/p2_anim.png 0.68 560
     {{SHOT}} out/part2_conveyor.pnml 1000 run 0 out/shots/p2_run.png 0.68 760
     {{SHOT}} out/part3_fridges.pnml 1000 anim 0.4 out/shots/p3_anim.png 0.7 760
     {{SHOT}} out/part3_fridges.pnml 1000 run 0 out/shots/p3_run.png 0.7 760
-    {{SHOT}} out/part4_servers.pnml 10000 panel 0 out/shots/p4_net.png
-    {{SHOT}} out/part4_servers.pnml 10000 run 0 out/shots/p4_run.png 0.85 760
+    {{SHOT}} out/part4_servers_compact.pnml 10000 panel 0 out/shots/p4_net.png
+    {{SHOT}} out/part4_servers.pnml 10000 run 0 out/shots/p4_run.png 0.38 760
+
+# Пакет файлів до звіту: на кожну мережу PNML і java-метод, збережені застосунком, і рисунок полотна
+package:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for spec in 1_conveyor:part2_conveyor:Conveyor 2_fridges:part3_fridges:Fridges 3_servers:part4_servers:Servers; do
+        IFS=: read -r dir net name <<< "$spec"
+        base=../docs/package/$dir/${dir#*_}
+        java -cp "{{JAR}}" src/Export.java out/$net.pnml $name $base.pnml ${base}_method.txt 2>/dev/null
+        {{SHOT}} $base.pnml 1000 panel 0 $base.png 2>/dev/null
+        rm -f $base.txt
+    done
+    rm -f "../docs/package/Соколов_Олександр_ІП-33_6_мережі.zip"
+    cd ../docs/package && zip -qr "Соколов_Олександр_ІП-33_6_мережі.zip" 1_conveyor 2_fridges 3_servers -x '.*'
+    echo "пакет у docs/package/"
 
 # Відкрити мережу в редакторі: just open part4_servers, або шлях до .pnml
 open NET:

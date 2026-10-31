@@ -1,726 +1,3391 @@
 {
- "time": 10000.0,
+ "time": 100000.0,
  "reps": 50,
  "grid_reps": 20,
  "base": {
   "name": "базова модель",
   "params": {
-   "arrival": 1.0,
-   "main": 1.0,
-   "aux": 2.0,
-   "p_aux": 0.3
+   "arrival": 10.0,
+   "p_aux": 0.3,
+   "queue": 1000,
+   "db": 20.0,
+   "connections": 4,
+   "main": {
+    "threads": 8,
+    "cores": 4,
+    "compute": 40.0
+   },
+   "aux": {
+    "threads": 4,
+    "cores": 2,
+    "compute": 50.0
+   }
   },
   "analytic": {
-   "main_load": 0.7,
-   "main_queue": 1.6333333333333329,
-   "main_in": 2.333333333333333,
-   "main_wait": 2.333333333333333,
-   "main_time": 3.333333333333333,
-   "aux_load": 0.6,
-   "aux_queue": 0.8999999999999999,
-   "aux_in": 1.4999999999999998,
-   "aux_wait": 2.9999999999999996,
-   "aux_time": 5.0,
-   "time": 3.833333333333333
+   "main_cores": 0.7,
+   "main_wait": 14.28847727441791,
+   "main_time": 54.28847727441791,
+   "aux_cores": 0.75,
+   "aux_wait": 64.28571428571429,
+   "aux_time": 114.28571428571429,
+   "time": 72.28764837780682
   },
   "main_routed": {
-   "mean": 7000.68,
-   "ci": 24.6133
+   "mean": 7002.94,
+   "ci": 23.4227
   },
-  "main_load": {
-   "mean": 0.6982,
-   "ci": 0.0037
+  "main_reject": {
+   "mean": 0.0,
+   "ci": 0.0
   },
   "main_queue": {
-   "mean": 1.6126,
-   "ci": 0.0493
+   "mean": 0.5257,
+   "ci": 0.0321
   },
-  "main_in": {
-   "mean": 2.3108,
-   "ci": 0.0523
+  "main_threads": {
+   "mean": 4.8833,
+   "ci": 0.0282
+  },
+  "main_cores": {
+   "mean": 0.699,
+   "ci": 0.0029
   },
   "main_rate": {
-   "mean": 0.6999,
-   "ci": 0.0025
+   "mean": 0.07,
+   "ci": 0.0002
   },
   "main_wait": {
-   "mean": 2.3019,
-   "ci": 0.0657
+   "mean": 7.4985,
+   "ci": 0.4445
   },
   "main_time": {
-   "mean": 3.2993,
-   "ci": 0.068
+   "mean": 77.2274,
+   "ci": 0.6501
   },
   "aux_routed": {
-   "mean": 2997.68,
-   "ci": 13.6999
+   "mean": 3012.72,
+   "ci": 13.9129
   },
-  "aux_load": {
-   "mean": 0.5993,
-   "ci": 0.0036
+  "aux_reject": {
+   "mean": 0.0,
+   "ci": 0.0
   },
   "aux_queue": {
-   "mean": 0.8759,
-   "ci": 0.0233
+   "mean": 1.5631,
+   "ci": 0.1184
   },
-  "aux_in": {
-   "mean": 1.4752,
-   "ci": 0.0258
+  "aux_threads": {
+   "mean": 2.7804,
+   "ci": 0.0232
+  },
+  "aux_cores": {
+   "mean": 0.7498,
+   "ci": 0.0048
   },
   "aux_rate": {
-   "mean": 0.2996,
-   "ci": 0.0014
+   "mean": 0.0301,
+   "ci": 0.0001
   },
   "aux_wait": {
-   "mean": 2.9218,
-   "ci": 0.0763
+   "mean": 51.7911,
+   "ci": 3.7925
   },
   "aux_time": {
-   "mean": 4.9212,
-   "ci": 0.083
+   "mean": 144.0756,
+   "ci": 4.1883
   },
   "aux_share": {
-   "mean": 0.2998,
-   "ci": 0.0013
+   "mean": 0.3008,
+   "ci": 0.0012
   },
   "arrival_rate": {
-   "mean": 0.9998,
-   "ci": 0.0026
+   "mean": 0.1002,
+   "ci": 0.0003
+  },
+  "db_load": {
+   "mean": 0.5013,
+   "ci": 0.002
   },
   "time": {
-   "mean": 3.7859,
-   "ci": 0.0531
+   "mean": 97.3515,
+   "ci": 1.3611
   }
  },
  "grid": [
   {
    "name": "базова модель",
    "params": {
-    "arrival": 1.0,
-    "main": 1.0,
-    "aux": 2.0,
-    "p_aux": 0.3
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
    },
    "analytic": {
-    "main_load": 0.7,
-    "main_queue": 1.6333333333333329,
-    "main_in": 2.333333333333333,
-    "main_wait": 2.333333333333333,
-    "main_time": 3.333333333333333,
-    "aux_load": 0.6,
-    "aux_queue": 0.8999999999999999,
-    "aux_in": 1.4999999999999998,
-    "aux_wait": 2.9999999999999996,
-    "aux_time": 5.0,
-    "time": 3.833333333333333
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
    },
    "main_routed": {
-    "mean": 6951.9,
-    "ci": 33.2702
+    "mean": 7022.6,
+    "ci": 28.1605
    },
-   "main_load": {
-    "mean": 0.6952,
-    "ci": 0.0053
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
    },
    "main_queue": {
-    "mean": 1.581,
-    "ci": 0.0757
+    "mean": 0.5313,
+    "ci": 0.06
    },
-   "main_in": {
-    "mean": 2.2762,
-    "ci": 0.0802
+   "main_threads": {
+    "mean": 4.8957,
+    "ci": 0.0462
+   },
+   "main_cores": {
+    "mean": 0.7013,
+    "ci": 0.0049
    },
    "main_rate": {
-    "mean": 0.6948,
-    "ci": 0.0033
+    "mean": 0.0702,
+    "ci": 0.0003
    },
    "main_wait": {
-    "mean": 2.2729,
-    "ci": 0.1015
+    "mean": 7.5557,
+    "ci": 0.8337
    },
    "main_time": {
-    "mean": 3.2729,
-    "ci": 0.105
+    "mean": 77.2659,
+    "ci": 1.2276
    },
    "aux_routed": {
-    "mean": 2989.85,
-    "ci": 22.9576
+    "mean": 2983.3,
+    "ci": 26.0672
    },
-   "aux_load": {
-    "mean": 0.5981,
-    "ci": 0.0072
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
    },
    "aux_queue": {
-    "mean": 0.887,
-    "ci": 0.0454
+    "mean": 1.4986,
+    "ci": 0.1702
    },
-   "aux_in": {
-    "mean": 1.4851,
-    "ci": 0.0508
+   "aux_threads": {
+    "mean": 2.7594,
+    "ci": 0.0382
+   },
+   "aux_cores": {
+    "mean": 0.7466,
+    "ci": 0.0075
    },
    "aux_rate": {
-    "mean": 0.2989,
-    "ci": 0.0023
+    "mean": 0.0298,
+    "ci": 0.0003
    },
    "aux_wait": {
-    "mean": 2.9657,
-    "ci": 0.1444
+    "mean": 50.1917,
+    "ci": 5.6246
    },
    "aux_time": {
-    "mean": 4.966,
-    "ci": 0.1567
+    "mean": 142.6845,
+    "ci": 6.2708
    },
    "aux_share": {
-    "mean": 0.3007,
-    "ci": 0.0022
+    "mean": 0.2981,
+    "ci": 0.0019
    },
    "arrival_rate": {
-    "mean": 0.9942,
-    "ci": 0.0033
+    "mean": 0.1001,
+    "ci": 0.0004
+   },
+   "db_load": {
+    "mean": 0.4998,
+    "ci": 0.0031
    },
    "time": {
-    "mean": 3.7829,
-    "ci": 0.0916
+    "mean": 96.784,
+    "ci": 2.0802
    }
   },
   {
-   "name": "запити раз на 1,25 хв",
+   "name": "запити раз на 12,5 мс",
    "params": {
-    "arrival": 1.25,
-    "main": 1.0,
-    "aux": 2.0,
-    "p_aux": 0.3
+    "arrival": 12.5,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
    },
    "analytic": {
-    "main_load": 0.5599999999999999,
-    "main_queue": 0.7127272727272724,
-    "main_in": 1.2727272727272725,
-    "main_wait": 1.2727272727272725,
-    "main_time": 2.2727272727272725,
-    "aux_load": 0.48,
-    "aux_queue": 0.44307692307692303,
-    "aux_in": 0.923076923076923,
-    "aux_wait": 1.846153846153846,
-    "aux_time": 3.846153846153846,
-    "time": 2.744755244755244
+    "main_cores": 0.5599999999999999,
+    "main_wait": 5.41512069482725,
+    "main_time": 45.41512069482725,
+    "aux_cores": 0.6,
+    "aux_wait": 28.124999999999993,
+    "aux_time": 78.125,
+    "time": 55.228084486379075
    },
    "main_routed": {
-    "mean": 5624.05,
-    "ci": 34.7663
+    "mean": 5628.6,
+    "ci": 32.3825
    },
-   "main_load": {
-    "mean": 0.5632,
-    "ci": 0.0051
-   },
-   "main_queue": {
-    "mean": 0.7375,
-    "ci": 0.0188
-   },
-   "main_in": {
-    "mean": 1.3007,
-    "ci": 0.0229
-   },
-   "main_rate": {
-    "mean": 0.5623,
-    "ci": 0.0035
-   },
-   "main_wait": {
-    "mean": 1.311,
-    "ci": 0.0298
-   },
-   "main_time": {
-    "mean": 2.3124,
-    "ci": 0.0341
-   },
-   "aux_routed": {
-    "mean": 2402.55,
-    "ci": 28.071
-   },
-   "aux_load": {
-    "mean": 0.4796,
-    "ci": 0.007
-   },
-   "aux_queue": {
-    "mean": 0.447,
-    "ci": 0.0202
-   },
-   "aux_in": {
-    "mean": 0.9266,
-    "ci": 0.0255
-   },
-   "aux_rate": {
-    "mean": 0.2402,
-    "ci": 0.0028
-   },
-   "aux_wait": {
-    "mean": 1.8592,
-    "ci": 0.0749
-   },
-   "aux_time": {
-    "mean": 3.8554,
-    "ci": 0.0843
-   },
-   "aux_share": {
-    "mean": 0.2993,
-    "ci": 0.0026
-   },
-   "arrival_rate": {
-    "mean": 0.8027,
-    "ci": 0.0048
-   },
-   "time": {
-    "mean": 2.7746,
-    "ci": 0.0396
-   }
-  },
-  {
-   "name": "запити раз на 0,8 хв",
-   "params": {
-    "arrival": 0.8,
-    "main": 1.0,
-    "aux": 2.0,
-    "p_aux": 0.3
-   },
-   "analytic": {
-    "main_load": 0.875,
-    "main_queue": 6.125,
-    "main_in": 7.0,
-    "main_wait": 7.0,
-    "main_time": 8.0,
-    "aux_load": 0.75,
-    "aux_queue": 2.25,
-    "aux_in": 3.0,
-    "aux_wait": 6.0,
-    "aux_time": 8.0,
-    "time": 8.0
-   },
-   "main_routed": {
-    "mean": 8772.25,
-    "ci": 36.5351
-   },
-   "main_load": {
-    "mean": 0.8729,
-    "ci": 0.0057
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
    },
    "main_queue": {
-    "mean": 5.7551,
-    "ci": 0.3565
+    "mean": 0.0739,
+    "ci": 0.0097
    },
-   "main_in": {
-    "mean": 6.628,
-    "ci": 0.3612
+   "main_threads": {
+    "mean": 3.6392,
+    "ci": 0.035
    },
-   "main_rate": {
-    "mean": 0.8764,
-    "ci": 0.0036
-   },
-   "main_wait": {
-    "mean": 6.5585,
-    "ci": 0.3989
-   },
-   "main_time": {
-    "mean": 7.5536,
-    "ci": 0.403
-   },
-   "aux_routed": {
-    "mean": 3761.2,
-    "ci": 28.4776
-   },
-   "aux_load": {
-    "mean": 0.7497,
-    "ci": 0.0067
-   },
-   "aux_queue": {
-    "mean": 2.2441,
-    "ci": 0.0965
-   },
-   "aux_in": {
-    "mean": 2.9938,
-    "ci": 0.1016
-   },
-   "aux_rate": {
-    "mean": 0.3758,
-    "ci": 0.0029
-   },
-   "aux_wait": {
-    "mean": 5.9614,
-    "ci": 0.2275
-   },
-   "aux_time": {
-    "mean": 7.9545,
-    "ci": 0.2304
-   },
-   "aux_share": {
-    "mean": 0.3001,
-    "ci": 0.0014
-   },
-   "arrival_rate": {
-    "mean": 1.2533,
-    "ci": 0.0056
-   },
-   "time": {
-    "mean": 7.6733,
-    "ci": 0.3019
-   }
-  },
-  {
-   "name": "обробка головним 0,8 хв",
-   "params": {
-    "arrival": 1.0,
-    "main": 0.8,
-    "aux": 2.0,
-    "p_aux": 0.3
-   },
-   "analytic": {
-    "main_load": 0.5599999999999999,
-    "main_queue": 0.7127272727272724,
-    "main_in": 1.2727272727272725,
-    "main_wait": 1.0181818181818179,
-    "main_time": 1.8181818181818181,
-    "aux_load": 0.6,
-    "aux_queue": 0.8999999999999999,
-    "aux_in": 1.4999999999999998,
-    "aux_wait": 2.9999999999999996,
-    "aux_time": 5.0,
-    "time": 2.7727272727272725
-   },
-   "main_routed": {
-    "mean": 7017.15,
-    "ci": 41.9088
-   },
-   "main_load": {
-    "mean": 0.562,
-    "ci": 0.0044
-   },
-   "main_queue": {
-    "mean": 0.7192,
-    "ci": 0.0237
-   },
-   "main_in": {
-    "mean": 1.2812,
-    "ci": 0.027
-   },
-   "main_rate": {
-    "mean": 0.7016,
+   "main_cores": {
+    "mean": 0.5609,
     "ci": 0.0042
    },
+   "main_rate": {
+    "mean": 0.0562,
+    "ci": 0.0003
+   },
    "main_wait": {
-    "mean": 1.0247,
-    "ci": 0.0317
+    "mean": 1.3119,
+    "ci": 0.1712
    },
    "main_time": {
-    "mean": 1.8256,
-    "ci": 0.0345
+    "mean": 65.9623,
+    "ci": 0.471
    },
    "aux_routed": {
-    "mean": 3018.1,
-    "ci": 23.1032
+    "mean": 2408.3,
+    "ci": 19.0481
    },
-   "aux_load": {
-    "mean": 0.6035,
-    "ci": 0.0074
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
    },
    "aux_queue": {
-    "mean": 0.9212,
-    "ci": 0.0557
+    "mean": 0.3862,
+    "ci": 0.057
    },
-   "aux_in": {
-    "mean": 1.5247,
-    "ci": 0.062
+   "aux_threads": {
+    "mean": 2.0355,
+    "ci": 0.0326
+   },
+   "aux_cores": {
+    "mean": 0.5975,
+    "ci": 0.0076
    },
    "aux_rate": {
-    "mean": 0.3016,
-    "ci": 0.0023
+    "mean": 0.0241,
+    "ci": 0.0002
    },
    "aux_wait": {
-    "mean": 3.0501,
-    "ci": 0.1752
+    "mean": 16.031,
+    "ci": 2.3786
    },
    "aux_time": {
-    "mean": 5.0497,
-    "ci": 0.1904
+    "mean": 100.5348,
+    "ci": 3.0613
    },
    "aux_share": {
-    "mean": 0.3007,
-    "ci": 0.0016
+    "mean": 0.2997,
+    "ci": 0.0018
    },
    "arrival_rate": {
-    "mean": 1.0035,
-    "ci": 0.0055
+    "mean": 0.0804,
+    "ci": 0.0004
    },
-   "time": {
-    "mean": 2.7958,
-    "ci": 0.0701
-   }
-  },
-  {
-   "name": "обробка допоміжним 1,5 хв",
-   "params": {
-    "arrival": 1.0,
-    "main": 1.0,
-    "aux": 1.5,
-    "p_aux": 0.3
-   },
-   "analytic": {
-    "main_load": 0.7,
-    "main_queue": 1.6333333333333329,
-    "main_in": 2.333333333333333,
-    "main_wait": 2.333333333333333,
-    "main_time": 3.333333333333333,
-    "aux_load": 0.44999999999999996,
-    "aux_queue": 0.36818181818181805,
-    "aux_in": 0.818181818181818,
-    "aux_wait": 1.227272727272727,
-    "aux_time": 2.727272727272727,
-    "time": 3.1515151515151514
-   },
-   "main_routed": {
-    "mean": 7042.25,
-    "ci": 36.9743
-   },
-   "main_load": {
-    "mean": 0.7048,
-    "ci": 0.0058
-   },
-   "main_queue": {
-    "mean": 1.6995,
-    "ci": 0.1094
-   },
-   "main_in": {
-    "mean": 2.4044,
-    "ci": 0.1135
-   },
-   "main_rate": {
-    "mean": 0.7039,
-    "ci": 0.0037
-   },
-   "main_wait": {
-    "mean": 2.4125,
-    "ci": 0.1523
-   },
-   "main_time": {
-    "mean": 3.4134,
-    "ci": 0.1568
-   },
-   "aux_routed": {
-    "mean": 3003.1,
-    "ci": 23.1823
-   },
-   "aux_load": {
-    "mean": 0.452,
-    "ci": 0.0034
-   },
-   "aux_queue": {
-    "mean": 0.3713,
-    "ci": 0.0149
-   },
-   "aux_in": {
-    "mean": 0.8233,
-    "ci": 0.0174
-   },
-   "aux_rate": {
-    "mean": 0.3003,
-    "ci": 0.0023
-   },
-   "aux_wait": {
-    "mean": 1.2363,
-    "ci": 0.0478
-   },
-   "aux_time": {
-    "mean": 2.7415,
-    "ci": 0.0534
-   },
-   "aux_share": {
-    "mean": 0.299,
-    "ci": 0.002
-   },
-   "arrival_rate": {
-    "mean": 1.0045,
-    "ci": 0.0043
-   },
-   "time": {
-    "mean": 3.2124,
-    "ci": 0.1127
-   }
-  },
-  {
-   "name": "до допоміжного 0,1",
-   "params": {
-    "arrival": 1.0,
-    "main": 1.0,
-    "aux": 2.0,
-    "p_aux": 0.1
-   },
-   "analytic": {
-    "main_load": 0.9,
-    "main_queue": 8.100000000000003,
-    "main_in": 9.000000000000002,
-    "main_wait": 9.000000000000002,
-    "main_time": 10.000000000000002,
-    "aux_load": 0.2,
-    "aux_queue": 0.05000000000000001,
-    "aux_in": 0.25,
-    "aux_wait": 0.5,
-    "aux_time": 2.5,
-    "time": 9.250000000000002
-   },
-   "main_routed": {
-    "mean": 9048.8,
-    "ci": 35.4377
-   },
-   "main_load": {
-    "mean": 0.9055,
-    "ci": 0.0052
-   },
-   "main_queue": {
-    "mean": 7.9255,
-    "ci": 0.6711
-   },
-   "main_in": {
-    "mean": 8.831,
-    "ci": 0.6752
-   },
-   "main_rate": {
-    "mean": 0.9037,
-    "ci": 0.0036
-   },
-   "main_wait": {
-    "mean": 8.7535,
-    "ci": 0.7281
-   },
-   "main_time": {
-    "mean": 9.7542,
-    "ci": 0.7312
-   },
-   "aux_routed": {
-    "mean": 1011.4,
-    "ci": 11.2534
-   },
-   "aux_load": {
-    "mean": 0.2061,
-    "ci": 0.0042
-   },
-   "aux_queue": {
-    "mean": 0.052,
+   "db_load": {
+    "mean": 0.4014,
     "ci": 0.0035
    },
-   "aux_in": {
-    "mean": 0.2581,
-    "ci": 0.007
+   "time": {
+    "mean": 76.3274,
+    "ci": 0.9512
+   }
+  },
+  {
+   "name": "запити раз на 8 мс",
+   "params": {
+    "arrival": 8.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.875,
+    "main_wait": 59.02888752304855,
+    "main_time": 99.02888752304855,
+    "aux_cores": 0.9375,
+    "aux_wait": 362.9032258064516,
+    "aux_time": 412.9032258064516,
+    "time": 193.19118900806944
+   },
+   "main_routed": {
+    "mean": 8779.55,
+    "ci": 47.1183
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 5.9358,
+    "ci": 0.9993
+   },
+   "main_threads": {
+    "mean": 6.8552,
+    "ci": 0.0664
+   },
+   "main_cores": {
+    "mean": 0.8743,
+    "ci": 0.0061
+   },
+   "main_rate": {
+    "mean": 0.0877,
+    "ci": 0.0005
+   },
+   "main_wait": {
+    "mean": 67.4459,
+    "ci": 11.1001
+   },
+   "main_time": {
+    "mean": 145.5223,
+    "ci": 11.4433
+   },
+   "aux_routed": {
+    "mean": 3748.5,
+    "ci": 25.6045
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 22.646,
+    "ci": 5.4041
+   },
+   "aux_threads": {
+    "mean": 3.8024,
+    "ci": 0.0463
+   },
+   "aux_cores": {
+    "mean": 0.9299,
+    "ci": 0.0078
    },
    "aux_rate": {
-    "mean": 0.1011,
-    "ci": 0.0011
+    "mean": 0.0371,
+    "ci": 0.0002
    },
    "aux_wait": {
-    "mean": 0.5136,
-    "ci": 0.0333
+    "mean": 601.1716,
+    "ci": 140.5861
    },
    "aux_time": {
-    "mean": 2.5511,
-    "ci": 0.0604
+    "mean": 702.6038,
+    "ci": 141.1763
    },
    "aux_share": {
-    "mean": 0.1005,
-    "ci": 0.0011
+    "mean": 0.2992,
+    "ci": 0.0018
    },
    "arrival_rate": {
-    "mean": 1.006,
-    "ci": 0.0037
+    "mean": 0.1253,
+    "ci": 0.0005
+   },
+   "db_load": {
+    "mean": 0.6235,
+    "ci": 0.0031
    },
    "time": {
-    "mean": 9.0298,
-    "ci": 0.6545
+    "mean": 312.8616,
+    "ci": 43.6098
    }
   },
   {
    "name": "до допоміжного 0,4",
    "params": {
-    "arrival": 1.0,
-    "main": 1.0,
-    "aux": 2.0,
-    "p_aux": 0.4
+    "arrival": 10.0,
+    "p_aux": 0.4,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
    },
    "analytic": {
-    "main_load": 0.6,
-    "main_queue": 0.8999999999999999,
-    "main_in": 1.4999999999999998,
-    "main_wait": 1.4999999999999998,
-    "main_time": 2.5,
-    "aux_load": 0.8,
-    "aux_queue": 3.2000000000000015,
-    "aux_in": 4.000000000000001,
-    "aux_wait": 8.000000000000002,
-    "aux_time": 10.000000000000002,
-    "time": 5.500000000000001
+    "main_cores": 0.6,
+    "main_wait": 7.176079734219269,
+    "main_time": 47.17607973421927,
+    "aux_cores": 1.0,
+    "aux_wait": null,
+    "aux_time": null,
+    "time": null
    },
    "main_routed": {
-    "mean": 5977.95,
-    "ci": 25.4162
+    "mean": 5991.1,
+    "ci": 29.4553
    },
-   "main_load": {
-    "mean": 0.6002,
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 0.1436,
+    "ci": 0.0125
+   },
+   "main_threads": {
+    "mean": 3.9962,
+    "ci": 0.0337
+   },
+   "main_cores": {
+    "mean": 0.6001,
+    "ci": 0.005
+   },
+   "main_rate": {
+    "mean": 0.0599,
+    "ci": 0.0003
+   },
+   "main_wait": {
+    "mean": 2.3964,
+    "ci": 0.207
+   },
+   "main_time": {
+    "mean": 69.096,
+    "ci": 0.5368
+   },
+   "aux_routed": {
+    "mean": 3996.4,
+    "ci": 26.2417
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 79.1974,
+    "ci": 14.5795
+   },
+   "aux_threads": {
+    "mean": 3.9451,
+    "ci": 0.0193
+   },
+   "aux_cores": {
+    "mean": 0.9617,
+    "ci": 0.0034
+   },
+   "aux_rate": {
+    "mean": 0.0384,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 1973.1333,
+    "ci": 354.8532
+   },
+   "aux_time": {
+    "mean": 2071.8626,
+    "ci": 354.577
+   },
+   "aux_share": {
+    "mean": 0.4001,
+    "ci": 0.0019
+   },
+   "arrival_rate": {
+    "mean": 0.0999,
+    "ci": 0.0004
+   },
+   "db_load": {
+    "mean": 0.4908,
+    "ci": 0.0027
+   },
+   "time": {
+    "mean": 872.9546,
+    "ci": 144.5957
+   }
+  },
+  {
+   "name": "головний: 4 потоки",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 4,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 7022.0,
+    "ci": 39.4448
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 216.6282,
+    "ci": 21.7072
+   },
+   "main_threads": {
+    "mean": 3.991,
+    "ci": 0.0034
+   },
+   "main_cores": {
+    "mean": 0.6616,
+    "ci": 0.0016
+   },
+   "main_rate": {
+    "mean": 0.0661,
+    "ci": 0.0003
+   },
+   "main_wait": {
+    "mean": 3080.4311,
+    "ci": 296.4031
+   },
+   "main_time": {
+    "mean": 3137.2765,
+    "ci": 296.2078
+   },
+   "aux_routed": {
+    "mean": 2996.6,
+    "ci": 22.9476
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 1.5572,
+    "ci": 0.2191
+   },
+   "aux_threads": {
+    "mean": 2.7721,
+    "ci": 0.0487
+   },
+   "aux_cores": {
+    "mean": 0.7528,
+    "ci": 0.0103
+   },
+   "aux_rate": {
+    "mean": 0.0299,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 51.8885,
+    "ci": 7.1781
+   },
+   "aux_time": {
+    "mean": 144.3823,
+    "ci": 8.0031
+   },
+   "aux_share": {
+    "mean": 0.2991,
+    "ci": 0.0024
+   },
+   "arrival_rate": {
+    "mean": 0.1002,
+    "ci": 0.0004
+   },
+   "db_load": {
+    "mean": 0.479,
+    "ci": 0.0019
+   },
+   "time": {
+    "mean": 2243.3883,
+    "ci": 211.6145
+   }
+  },
+  {
+   "name": "головний: 16 потоків",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 16,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 6963.35,
+    "ci": 44.574
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 0.0253,
+    "ci": 0.0114
+   },
+   "main_threads": {
+    "mean": 5.2348,
+    "ci": 0.0742
+   },
+   "main_cores": {
+    "mean": 0.6948,
+    "ci": 0.0051
+   },
+   "main_rate": {
+    "mean": 0.0696,
+    "ci": 0.0004
+   },
+   "main_wait": {
+    "mean": 0.3627,
+    "ci": 0.1619
+   },
+   "main_time": {
+    "mean": 75.5313,
+    "ci": 0.8777
+   },
+   "aux_routed": {
+    "mean": 2992.15,
+    "ci": 22.0548
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 1.4594,
+    "ci": 0.1557
+   },
+   "aux_threads": {
+    "mean": 2.7637,
+    "ci": 0.0371
+   },
+   "aux_cores": {
+    "mean": 0.7484,
+    "ci": 0.0089
+   },
+   "aux_rate": {
+    "mean": 0.0299,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 48.6764,
+    "ci": 4.9578
+   },
+   "aux_time": {
+    "mean": 141.0326,
+    "ci": 5.5832
+   },
+   "aux_share": {
+    "mean": 0.3006,
+    "ci": 0.0025
+   },
+   "arrival_rate": {
+    "mean": 0.0996,
+    "ci": 0.0004
+   },
+   "db_load": {
+    "mean": 0.496,
+    "ci": 0.003
+   },
+   "time": {
+    "mean": 95.2573,
+    "ci": 1.8638
+   }
+  },
+  {
+   "name": "головний: 6 ядер",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 6,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.4666666666666666,
+    "main_wait": 0.9433322321683429,
+    "main_time": 40.943332232168345,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 62.94604684823213
+   },
+   "main_routed": {
+    "mean": 7005.45,
+    "ci": 36.6405
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 0.1143,
+    "ci": 0.0099
+   },
+   "main_threads": {
+    "mean": 4.3234,
+    "ci": 0.0285
+   },
+   "main_cores": {
+    "mean": 0.4659,
+    "ci": 0.0034
+   },
+   "main_rate": {
+    "mean": 0.07,
+    "ci": 0.0004
+   },
+   "main_wait": {
+    "mean": 1.6296,
+    "ci": 0.1367
+   },
+   "main_time": {
+    "mean": 63.3452,
+    "ci": 0.3728
+   },
+   "aux_routed": {
+    "mean": 2993.8,
+    "ci": 21.3809
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 1.4232,
+    "ci": 0.1802
+   },
+   "aux_threads": {
+    "mean": 2.7692,
+    "ci": 0.0388
+   },
+   "aux_cores": {
+    "mean": 0.7488,
+    "ci": 0.0082
+   },
+   "aux_rate": {
+    "mean": 0.0299,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 47.5008,
+    "ci": 5.9384
+   },
+   "aux_time": {
+    "mean": 139.9935,
+    "ci": 6.6608
+   },
+   "aux_share": {
+    "mean": 0.2994,
+    "ci": 0.0021
+   },
+   "arrival_rate": {
+    "mean": 0.1,
+    "ci": 0.0004
+   },
+   "db_load": {
+    "mean": 0.499,
+    "ci": 0.0026
+   },
+   "time": {
+    "mean": 86.31,
+    "ci": 2.0788
+   }
+  },
+  {
+   "name": "запис у БД 30 мс",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 30.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 7002.2,
+    "ci": 34.2679
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 1.8332,
+    "ci": 0.2549
+   },
+   "main_threads": {
+    "mean": 6.0345,
+    "ci": 0.0639
+   },
+   "main_cores": {
+    "mean": 0.7017,
+    "ci": 0.0053
+   },
+   "main_rate": {
+    "mean": 0.07,
+    "ci": 0.0003
+   },
+   "main_wait": {
+    "mean": 26.1585,
+    "ci": 3.6048
+   },
+   "main_time": {
+    "mean": 112.3323,
+    "ci": 4.0851
+   },
+   "aux_routed": {
+    "mean": 2973.35,
+    "ci": 20.373
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 2.4902,
+    "ci": 0.2748
+   },
+   "aux_threads": {
+    "mean": 3.134,
+    "ci": 0.0391
+   },
+   "aux_cores": {
+    "mean": 0.7424,
+    "ci": 0.0072
+   },
+   "aux_rate": {
+    "mean": 0.0297,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 83.5826,
+    "ci": 8.9091
+   },
+   "aux_time": {
+    "mean": 188.9779,
+    "ci": 9.5909
+   },
+   "aux_share": {
+    "mean": 0.2981,
+    "ci": 0.0013
+   },
+   "arrival_rate": {
+    "mean": 0.0998,
+    "ci": 0.0005
+   },
+   "db_load": {
+    "mean": 0.7471,
+    "ci": 0.005
+   },
+   "time": {
+    "mean": 135.1964,
+    "ci": 4.9284
+   }
+  },
+  {
+   "name": "2 з'єднання з БД",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 2,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 7010.85,
+    "ci": 43.2016
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 182.6239,
+    "ci": 31.573
+   },
+   "main_threads": {
+    "mean": 7.9349,
+    "ci": 0.0195
+   },
+   "main_cores": {
+    "mean": 0.6673,
+    "ci": 0.0055
+   },
+   "main_rate": {
+    "mean": 0.0667,
+    "ci": 0.0003
+   },
+   "main_wait": {
+    "mean": 2594.3077,
+    "ci": 437.4136
+   },
+   "main_time": {
+    "mean": 2707.5078,
+    "ci": 436.8215
+   },
+   "aux_routed": {
+    "mean": 2997.75,
+    "ci": 22.7633
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 6.3081,
+    "ci": 0.8851
+   },
+   "aux_threads": {
+    "mean": 3.5553,
+    "ci": 0.0381
+   },
+   "aux_cores": {
+    "mean": 0.7458,
+    "ci": 0.0066
+   },
+   "aux_rate": {
+    "mean": 0.0299,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 210.1072,
+    "ci": 29.1044
+   },
+   "aux_time": {
+    "mean": 328.7122,
+    "ci": 29.8606
+   },
+   "aux_share": {
+    "mean": 0.2995,
+    "ci": 0.0018
+   },
+   "arrival_rate": {
+    "mean": 0.1001,
+    "ci": 0.0005
+   },
+   "db_load": {
+    "mean": 0.967,
+    "ci": 0.0018
+   },
+   "time": {
+    "mean": 1997.1705,
+    "ci": 309.2404
+   }
+  },
+  {
+   "name": "перевантаження: раз на 4 мс",
+   "params": {
+    "arrival": 4.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 1.0,
+    "main_wait": null,
+    "main_time": null,
+    "aux_cores": 1.0,
+    "aux_wait": null,
+    "aux_time": null,
+    "time": null
+   },
+   "main_routed": {
+    "mean": 17491.6,
+    "ci": 53.0407
+   },
+   "main_reject": {
+    "mean": 0.394,
+    "ci": 0.0039
+   },
+   "main_queue": {
+    "mean": 934.6432,
+    "ci": 1.7528
+   },
+   "main_threads": {
+    "mean": 7.9971,
+    "ci": 0.0006
+   },
+   "main_cores": {
+    "mean": 0.9586,
+    "ci": 0.0012
+   },
+   "main_rate": {
+    "mean": 0.0959,
+    "ci": 0.0005
+   },
+   "main_wait": {
+    "mean": 8819.2756,
+    "ci": 43.3946
+   },
+   "main_time": {
+    "mean": 8894.7359,
+    "ci": 43.7223
+   },
+   "aux_routed": {
+    "mean": 7514.9,
+    "ci": 47.2073
+   },
+   "aux_reject": {
+    "mean": 0.356,
+    "ci": 0.0052
+   },
+   "aux_queue": {
+    "mean": 862.864,
+    "ci": 4.0943
+   },
+   "aux_threads": {
+    "mean": 3.9975,
+    "ci": 0.0008
+   },
+   "aux_cores": {
+    "mean": 0.9592,
+    "ci": 0.0011
+   },
+   "aux_rate": {
+    "mean": 0.0384,
+    "ci": 0.0003
+   },
+   "aux_wait": {
+    "mean": 17837.1367,
+    "ci": 145.9359
+   },
+   "aux_time": {
+    "mean": 17919.7718,
+    "ci": 146.3373
+   },
+   "aux_share": {
+    "mean": 0.3005,
+    "ci": 0.0014
+   },
+   "arrival_rate": {
+    "mean": 0.2501,
+    "ci": 0.0007
+   },
+   "db_load": {
+    "mean": 0.6718,
+    "ci": 0.0035
+   },
+   "time": {
+    "mean": 11722.2774,
+    "ci": 46.8316
+   }
+  }
+ ],
+ "exact": [
+  {
+   "name": "M/M/1: по 1 потоку і ядру",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 0.0,
+    "connections": 4,
+    "main": {
+     "threads": 1,
+     "cores": 1,
+     "compute": 10.0
+    },
+    "aux": {
+     "threads": 1,
+     "cores": 1,
+     "compute": 20.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 23.33333333333333,
+    "main_time": 33.33333333333333,
+    "aux_cores": 0.6,
+    "aux_wait": 29.99999999999999,
+    "aux_time": 49.999999999999986,
+    "time": 38.33333333333332
+   },
+   "main_routed": {
+    "mean": 6994.1,
+    "ci": 40.6548
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 1.595,
+    "ci": 0.058
+   },
+   "main_threads": {
+    "mean": 0.6993,
+    "ci": 0.0062
+   },
+   "main_cores": {
+    "mean": 0.6993,
+    "ci": 0.0062
+   },
+   "main_rate": {
+    "mean": 0.0699,
+    "ci": 0.0004
+   },
+   "main_wait": {
+    "mean": 22.7931,
+    "ci": 0.7546
+   },
+   "main_time": {
+    "mean": 32.7907,
+    "ci": 0.7912
+   },
+   "aux_routed": {
+    "mean": 2977.35,
+    "ci": 26.7921
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 0.8687,
+    "ci": 0.0456
+   },
+   "aux_threads": {
+    "mean": 0.5925,
+    "ci": 0.0067
+   },
+   "aux_cores": {
+    "mean": 0.5925,
+    "ci": 0.0067
+   },
+   "aux_rate": {
+    "mean": 0.0298,
+    "ci": 0.0003
+   },
+   "aux_wait": {
+    "mean": 29.1487,
+    "ci": 1.4036
+   },
+   "aux_time": {
+    "mean": 49.05,
+    "ci": 1.4472
+   },
+   "aux_share": {
+    "mean": 0.2986,
+    "ci": 0.002
+   },
+   "arrival_rate": {
+    "mean": 0.0997,
+    "ci": 0.0005
+   },
+   "db_load": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "time": {
+    "mean": 37.6488,
+    "ci": 0.833
+   }
+  },
+  {
+   "name": "M/M/c: потоки = ядра",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 0.0,
+    "connections": 4,
+    "main": {
+     "threads": 4,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 2,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 7000.25,
+    "ci": 34.3681
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 0.9475,
+    "ci": 0.0564
+   },
+   "main_threads": {
+    "mean": 2.7909,
+    "ci": 0.0197
+   },
+   "main_cores": {
+    "mean": 0.6977,
+    "ci": 0.0049
+   },
+   "main_rate": {
+    "mean": 0.07,
+    "ci": 0.0003
+   },
+   "main_wait": {
+    "mean": 13.5231,
+    "ci": 0.7605
+   },
+   "main_time": {
+    "mean": 53.3902,
+    "ci": 0.8704
+   },
+   "aux_routed": {
+    "mean": 3015.8,
+    "ci": 23.6796
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 1.9503,
+    "ci": 0.1994
+   },
+   "aux_threads": {
+    "mean": 1.5106,
+    "ci": 0.0161
+   },
+   "aux_cores": {
+    "mean": 0.7553,
+    "ci": 0.008
+   },
+   "aux_rate": {
+    "mean": 0.0301,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 64.5634,
+    "ci": 6.3047
+   },
+   "aux_time": {
+    "mean": 114.6552,
+    "ci": 6.5695
+   },
+   "aux_share": {
+    "mean": 0.3011,
+    "ci": 0.0018
+   },
+   "arrival_rate": {
+    "mean": 0.1002,
+    "ci": 0.0004
+   },
+   "db_load": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "time": {
+    "mean": 71.8663,
+    "ci": 2.109
+   }
+  }
+ ],
+ "threads": [
+  {
+   "name": "2",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 2,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 6981.25,
+    "ci": 40.6491
+   },
+   "main_reject": {
+    "mean": 0.3792,
     "ci": 0.0046
    },
    "main_queue": {
-    "mean": 0.8978,
-    "ci": 0.0232
+    "mean": 863.7659,
+    "ci": 3.2614
    },
-   "main_in": {
-    "mean": 1.498,
-    "ci": 0.0251
+   "main_threads": {
+    "mean": 1.9995,
+    "ci": 0.0002
+   },
+   "main_cores": {
+    "mean": 0.3333,
+    "ci": 0.001
    },
    "main_rate": {
-    "mean": 0.5977,
-    "ci": 0.0025
+    "mean": 0.0333,
+    "ci": 0.0002
    },
    "main_wait": {
-    "mean": 1.5017,
-    "ci": 0.0376
+    "mean": 19935.8138,
+    "ci": 110.9757
    },
    "main_time": {
-    "mean": 2.5058,
-    "ci": 0.0391
+    "mean": 19981.9631,
+    "ci": 111.1373
    },
    "aux_routed": {
-    "mean": 4022.15,
-    "ci": 30.0308
+    "mean": 2990.45,
+    "ci": 27.2987
    },
-   "aux_load": {
-    "mean": 0.8023,
-    "ci": 0.0099
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
    },
    "aux_queue": {
-    "mean": 3.1887,
-    "ci": 0.2871
+    "mean": 1.291,
+    "ci": 0.1624
    },
-   "aux_in": {
-    "mean": 3.991,
-    "ci": 0.2957
+   "aux_threads": {
+    "mean": 2.6943,
+    "ci": 0.0455
+   },
+   "aux_cores": {
+    "mean": 0.7407,
+    "ci": 0.0096
    },
    "aux_rate": {
-    "mean": 0.4018,
-    "ci": 0.003
+    "mean": 0.0299,
+    "ci": 0.0003
    },
    "aux_wait": {
-    "mean": 7.9151,
-    "ci": 0.6847
+    "mean": 43.0029,
+    "ci": 5.0941
    },
    "aux_time": {
-    "mean": 9.9097,
-    "ci": 0.6982
+    "mean": 133.079,
+    "ci": 5.8323
    },
    "aux_share": {
-    "mean": 0.4022,
+    "mean": 0.2999,
+    "ci": 0.0024
+   },
+   "arrival_rate": {
+    "mean": 0.0997,
+    "ci": 0.0005
+   },
+   "db_load": {
+    "mean": 0.3151,
+    "ci": 0.0014
+   },
+   "time": {
+    "mean": 11876.9199,
+    "ci": 61.091
+   }
+  },
+  {
+   "name": "3",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 3,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 7014.1,
+    "ci": 61.4068
+   },
+   "main_reject": {
+    "mean": 0.1462,
+    "ci": 0.0077
+   },
+   "main_queue": {
+    "mean": 754.2941,
+    "ci": 9.7095
+   },
+   "main_threads": {
+    "mean": 2.998,
+    "ci": 0.0008
+   },
+   "main_cores": {
+    "mean": 0.4981,
+    "ci": 0.0018
+   },
+   "main_rate": {
+    "mean": 0.0499,
+    "ci": 0.0003
+   },
+   "main_wait": {
+    "mean": 12600.9966,
+    "ci": 174.1774
+   },
+   "main_time": {
+    "mean": 12651.0806,
+    "ci": 174.2655
+   },
+   "aux_routed": {
+    "mean": 2993.2,
+    "ci": 21.3861
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 1.5256,
+    "ci": 0.1549
+   },
+   "aux_threads": {
+    "mean": 2.754,
+    "ci": 0.0377
+   },
+   "aux_cores": {
+    "mean": 0.7504,
+    "ci": 0.0079
+   },
+   "aux_rate": {
+    "mean": 0.0299,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 50.8584,
+    "ci": 4.958
+   },
+   "aux_time": {
+    "mean": 142.8613,
+    "ci": 5.669
+   },
+   "aux_share": {
+    "mean": 0.2991,
     "ci": 0.0023
    },
    "arrival_rate": {
-    "mean": 1.0,
+    "mean": 0.1001,
+    "ci": 0.0007
+   },
+   "db_load": {
+    "mean": 0.4003,
+    "ci": 0.0022
+   },
+   "time": {
+    "mean": 8480.6208,
+    "ci": 103.426
+   }
+  },
+  {
+   "name": "4",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 4,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 6976.1,
+    "ci": 47.3446
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 188.7349,
+    "ci": 29.178
+   },
+   "main_threads": {
+    "mean": 3.9923,
+    "ci": 0.0029
+   },
+   "main_cores": {
+    "mean": 0.6619,
+    "ci": 0.0019
+   },
+   "main_rate": {
+    "mean": 0.0661,
+    "ci": 0.0003
+   },
+   "main_wait": {
+    "mean": 2695.2697,
+    "ci": 405.0779
+   },
+   "main_time": {
+    "mean": 2752.5114,
+    "ci": 404.7982
+   },
+   "aux_routed": {
+    "mean": 2975.85,
+    "ci": 25.6281
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 1.4491,
+    "ci": 0.1849
+   },
+   "aux_threads": {
+    "mean": 2.7218,
+    "ci": 0.0483
+   },
+   "aux_cores": {
+    "mean": 0.7423,
+    "ci": 0.0096
+   },
+   "aux_rate": {
+    "mean": 0.0297,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 48.5666,
+    "ci": 5.9489
+   },
+   "aux_time": {
+    "mean": 140.0095,
+    "ci": 6.8075
+   },
+   "aux_share": {
+    "mean": 0.299,
+    "ci": 0.0025
+   },
+   "arrival_rate": {
+    "mean": 0.0995,
+    "ci": 0.0005
+   },
+   "db_load": {
+    "mean": 0.4791,
+    "ci": 0.0025
+   },
+   "time": {
+    "mean": 1973.894,
+    "ci": 287.7304
+   }
+  },
+  {
+   "name": "5",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 5,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 7010.9,
+    "ci": 44.8863
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 4.045,
+    "ci": 0.4597
+   },
+   "main_threads": {
+    "mean": 4.3478,
+    "ci": 0.0331
+   },
+   "main_cores": {
+    "mean": 0.6989,
+    "ci": 0.0058
+   },
+   "main_rate": {
+    "mean": 0.07,
+    "ci": 0.0004
+   },
+   "main_wait": {
+    "mean": 57.5758,
+    "ci": 6.2681
+   },
+   "main_time": {
+    "mean": 119.5904,
+    "ci": 6.4166
+   },
+   "aux_routed": {
+    "mean": 3023.7,
+    "ci": 24.162
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 1.4842,
+    "ci": 0.2119
+   },
+   "aux_threads": {
+    "mean": 2.7827,
+    "ci": 0.0486
+   },
+   "aux_cores": {
+    "mean": 0.7556,
+    "ci": 0.0101
+   },
+   "aux_rate": {
+    "mean": 0.0302,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 48.9938,
+    "ci": 6.8847
+   },
+   "aux_time": {
+    "mean": 141.0016,
+    "ci": 7.7446
+   },
+   "aux_share": {
+    "mean": 0.3013,
+    "ci": 0.0026
+   },
+   "arrival_rate": {
+    "mean": 0.1003,
+    "ci": 0.0004
+   },
+   "db_load": {
+    "mean": 0.5003,
+    "ci": 0.0021
+   },
+   "time": {
+    "mean": 126.1104,
+    "ci": 4.6906
+   }
+  },
+  {
+   "name": "6",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 6,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 7009.1,
+    "ci": 45.0562
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 1.498,
+    "ci": 0.1258
+   },
+   "main_threads": {
+    "mean": 4.5408,
+    "ci": 0.0336
+   },
+   "main_cores": {
+    "mean": 0.702,
+    "ci": 0.0049
+   },
+   "main_rate": {
+    "mean": 0.07,
+    "ci": 0.0004
+   },
+   "main_wait": {
+    "mean": 21.3381,
+    "ci": 1.7144
+   },
+   "main_time": {
+    "mean": 86.1221,
+    "ci": 1.8303
+   },
+   "aux_routed": {
+    "mean": 2996.8,
+    "ci": 22.9371
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 1.4019,
+    "ci": 0.14
+   },
+   "aux_threads": {
+    "mean": 2.7448,
+    "ci": 0.0319
+   },
+   "aux_cores": {
+    "mean": 0.7451,
+    "ci": 0.0073
+   },
+   "aux_rate": {
+    "mean": 0.0299,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 46.71,
+    "ci": 4.4706
+   },
+   "aux_time": {
+    "mean": 138.2986,
+    "ci": 4.9392
+   },
+   "aux_share": {
+    "mean": 0.2995,
+    "ci": 0.002
+   },
+   "arrival_rate": {
+    "mean": 0.1001,
+    "ci": 0.0005
+   },
+   "db_load": {
+    "mean": 0.4984,
+    "ci": 0.0036
+   },
+   "time": {
+    "mean": 101.773,
+    "ci": 2.3467
+   }
+  },
+  {
+   "name": "8",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 6999.35,
+    "ci": 39.345
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 0.4703,
+    "ci": 0.044
+   },
+   "main_threads": {
+    "mean": 4.8411,
+    "ci": 0.0359
+   },
+   "main_cores": {
+    "mean": 0.6956,
+    "ci": 0.0037
+   },
+   "main_rate": {
+    "mean": 0.0699,
+    "ci": 0.0004
+   },
+   "main_wait": {
+    "mean": 6.7124,
+    "ci": 0.6111
+   },
+   "main_time": {
+    "mean": 75.877,
+    "ci": 0.8288
+   },
+   "aux_routed": {
+    "mean": 3017.05,
+    "ci": 24.8674
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 1.3706,
+    "ci": 0.1492
+   },
+   "aux_threads": {
+    "mean": 2.7681,
+    "ci": 0.0448
+   },
+   "aux_cores": {
+    "mean": 0.7487,
+    "ci": 0.0088
+   },
+   "aux_rate": {
+    "mean": 0.0301,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 45.3082,
+    "ci": 4.6774
+   },
+   "aux_time": {
+    "mean": 137.0424,
+    "ci": 5.5406
+   },
+   "aux_share": {
+    "mean": 0.3012,
+    "ci": 0.0021
+   },
+   "arrival_rate": {
+    "mean": 0.1002,
+    "ci": 0.0005
+   },
+   "db_load": {
+    "mean": 0.4992,
+    "ci": 0.0028
+   },
+   "time": {
+    "mean": 94.3276,
+    "ci": 1.7936
+   }
+  },
+  {
+   "name": "10",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 10,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 7033.1,
+    "ci": 46.9035
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 0.2824,
+    "ci": 0.0529
+   },
+   "main_threads": {
+    "mean": 5.1349,
+    "ci": 0.0715
+   },
+   "main_cores": {
+    "mean": 0.7024,
+    "ci": 0.0068
+   },
+   "main_rate": {
+    "mean": 0.0703,
+    "ci": 0.0005
+   },
+   "main_wait": {
+    "mean": 4.0064,
+    "ci": 0.7432
+   },
+   "main_time": {
+    "mean": 77.007,
+    "ci": 1.3396
+   },
+   "aux_routed": {
+    "mean": 3010.4,
+    "ci": 20.7146
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 1.6901,
+    "ci": 0.2014
+   },
+   "aux_threads": {
+    "mean": 2.8056,
+    "ci": 0.0433
+   },
+   "aux_cores": {
+    "mean": 0.7557,
+    "ci": 0.0087
+   },
+   "aux_rate": {
+    "mean": 0.0301,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 56.0131,
+    "ci": 6.4098
+   },
+   "aux_time": {
+    "mean": 149.1972,
+    "ci": 7.2729
+   },
+   "aux_share": {
+    "mean": 0.2997,
+    "ci": 0.0016
+   },
+   "arrival_rate": {
+    "mean": 0.1004,
+    "ci": 0.0006
+   },
+   "db_load": {
+    "mean": 0.502,
+    "ci": 0.0035
+   },
+   "time": {
+    "mean": 98.6733,
+    "ci": 2.5412
+   }
+  },
+  {
+   "name": "12",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 12,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 7026.55,
+    "ci": 46.0123
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 0.123,
+    "ci": 0.0306
+   },
+   "main_threads": {
+    "mean": 5.2492,
+    "ci": 0.0801
+   },
+   "main_cores": {
+    "mean": 0.7045,
+    "ci": 0.0053
+   },
+   "main_rate": {
+    "mean": 0.0702,
+    "ci": 0.0005
+   },
+   "main_wait": {
+    "mean": 1.745,
+    "ci": 0.4294
+   },
+   "main_time": {
+    "mean": 76.4376,
+    "ci": 1.1964
+   },
+   "aux_routed": {
+    "mean": 3002.15,
+    "ci": 22.9131
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 1.5389,
+    "ci": 0.1397
+   },
+   "aux_threads": {
+    "mean": 2.7754,
+    "ci": 0.0351
+   },
+   "aux_cores": {
+    "mean": 0.7495,
+    "ci": 0.0068
+   },
+   "aux_rate": {
+    "mean": 0.03,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 51.2013,
+    "ci": 4.4667
+   },
+   "aux_time": {
+    "mean": 143.6422,
+    "ci": 5.0918
+   },
+   "aux_share": {
+    "mean": 0.2994,
+    "ci": 0.0024
+   },
+   "arrival_rate": {
+    "mean": 0.1003,
+    "ci": 0.0004
+   },
+   "db_load": {
+    "mean": 0.4997,
+    "ci": 0.0031
+   },
+   "time": {
+    "mean": 96.5724,
+    "ci": 1.7822
+   }
+  },
+  {
+   "name": "16",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 16,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 6974.05,
+    "ci": 38.4944
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 0.0269,
+    "ci": 0.0158
+   },
+   "main_threads": {
+    "mean": 5.2345,
+    "ci": 0.0876
+   },
+   "main_cores": {
+    "mean": 0.6961,
+    "ci": 0.0057
+   },
+   "main_rate": {
+    "mean": 0.0697,
+    "ci": 0.0004
+   },
+   "main_wait": {
+    "mean": 0.3833,
+    "ci": 0.2236
+   },
+   "main_time": {
+    "mean": 75.4245,
+    "ci": 1.1383
+   },
+   "aux_routed": {
+    "mean": 3010.55,
+    "ci": 26.6249
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 1.6007,
+    "ci": 0.2278
+   },
+   "aux_threads": {
+    "mean": 2.7889,
+    "ci": 0.0495
+   },
+   "aux_cores": {
+    "mean": 0.7541,
+    "ci": 0.0096
+   },
+   "aux_rate": {
+    "mean": 0.0301,
+    "ci": 0.0003
+   },
+   "aux_wait": {
+    "mean": 53.0003,
+    "ci": 7.3062
+   },
+   "aux_time": {
+    "mean": 145.6128,
+    "ci": 8.2272
+   },
+   "aux_share": {
+    "mean": 0.3015,
+    "ci": 0.0021
+   },
+   "arrival_rate": {
+    "mean": 0.0998,
+    "ci": 0.0005
+   },
+   "db_load": {
+    "mean": 0.4974,
+    "ci": 0.003
+   },
+   "time": {
+    "mean": 96.6272,
+    "ci": 2.6737
+   }
+  }
+ ],
+ "arrivals": [
+  {
+   "name": "16.0",
+   "params": {
+    "arrival": 16.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.4375,
+    "main_wait": 2.104340585902408,
+    "main_time": 42.104340585902406,
+    "aux_cores": 0.46875,
+    "aux_wait": 14.080100125156445,
+    "aux_time": 64.08010012515645,
+    "time": 48.69706844767862
+   },
+   "main_routed": {
+    "mean": 4383.1,
+    "ci": 27.5708
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 0.0094,
+    "ci": 0.0014
+   },
+   "main_threads": {
+    "mean": 2.7182,
+    "ci": 0.0237
+   },
+   "main_cores": {
+    "mean": 0.4382,
+    "ci": 0.004
+   },
+   "main_rate": {
+    "mean": 0.0438,
+    "ci": 0.0003
+   },
+   "main_wait": {
+    "mean": 0.2151,
+    "ci": 0.0323
+   },
+   "main_time": {
+    "mean": 62.2305,
+    "ci": 0.3674
+   },
+   "aux_routed": {
+    "mean": 1878.15,
+    "ci": 12.9959
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 0.0897,
+    "ci": 0.0129
+   },
+   "aux_threads": {
+    "mean": 1.4928,
+    "ci": 0.0226
+   },
+   "aux_cores": {
+    "mean": 0.4678,
+    "ci": 0.006
+   },
+   "aux_rate": {
+    "mean": 0.0188,
+    "ci": 0.0001
+   },
+   "aux_wait": {
+    "mean": 4.7714,
+    "ci": 0.6747
+   },
+   "aux_time": {
+    "mean": 84.2445,
+    "ci": 1.3184
+   },
+   "aux_share": {
+    "mean": 0.3,
+    "ci": 0.0018
+   },
+   "arrival_rate": {
+    "mean": 0.0626,
+    "ci": 0.0003
+   },
+   "db_load": {
+    "mean": 0.3115,
+    "ci": 0.0023
+   },
+   "time": {
+    "mean": 68.8402,
+    "ci": 0.4455
+   }
+  },
+  {
+   "name": "14.0",
+   "params": {
+    "arrival": 14.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.49999999999999994,
+    "main_wait": 3.478260869565217,
+    "main_time": 43.47826086956522,
+    "aux_cores": 0.5357142857142856,
+    "aux_wait": 20.125223613595697,
+    "aux_time": 70.1252236135957,
+    "time": 51.47234969277436
+   },
+   "main_routed": {
+    "mean": 4990.15,
+    "ci": 35.8511
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 0.0324,
+    "ci": 0.0048
+   },
+   "main_threads": {
+    "mean": 3.1633,
+    "ci": 0.0273
+   },
+   "main_cores": {
+    "mean": 0.4985,
+    "ci": 0.0043
+   },
+   "main_rate": {
+    "mean": 0.0499,
+    "ci": 0.0004
+   },
+   "main_wait": {
+    "mean": 0.6477,
+    "ci": 0.0924
+   },
+   "main_time": {
+    "mean": 64.038,
+    "ci": 0.355
+   },
+   "aux_routed": {
+    "mean": 2161.8,
+    "ci": 21.874
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 0.2145,
+    "ci": 0.0304
+   },
+   "aux_threads": {
+    "mean": 1.8013,
+    "ci": 0.03
+   },
+   "aux_cores": {
+    "mean": 0.5439,
+    "ci": 0.0078
+   },
+   "aux_rate": {
+    "mean": 0.0216,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 9.9019,
+    "ci": 1.3694
+   },
+   "aux_time": {
+    "mean": 93.2189,
+    "ci": 2.2357
+   },
+   "aux_share": {
+    "mean": 0.3023,
+    "ci": 0.0024
+   },
+   "arrival_rate": {
+    "mean": 0.0715,
+    "ci": 0.0004
+   },
+   "db_load": {
+    "mean": 0.3585,
+    "ci": 0.0027
+   },
+   "time": {
+    "mean": 72.8661,
+    "ci": 0.7729
+   }
+  },
+  {
+   "name": "12.0",
+   "params": {
+    "arrival": 12.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.5833333333333333,
+    "main_wait": 6.387761888925835,
+    "main_time": 46.38776188892584,
+    "aux_cores": 0.625,
+    "aux_wait": 32.05128205128205,
+    "aux_time": 82.05128205128204,
+    "time": 57.086817937632695
+   },
+   "main_routed": {
+    "mean": 5818.75,
+    "ci": 31.8621
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 0.1062,
+    "ci": 0.0138
+   },
+   "main_threads": {
+    "mean": 3.8017,
+    "ci": 0.045
+   },
+   "main_cores": {
+    "mean": 0.5819,
+    "ci": 0.0063
+   },
+   "main_rate": {
+    "mean": 0.0581,
+    "ci": 0.0003
+   },
+   "main_wait": {
+    "mean": 1.8236,
+    "ci": 0.2333
+   },
+   "main_time": {
+    "mean": 67.1519,
+    "ci": 0.6916
+   },
+   "aux_routed": {
+    "mean": 2500.85,
+    "ci": 19.721
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 0.4634,
+    "ci": 0.0454
+   },
+   "aux_threads": {
+    "mean": 2.1533,
+    "ci": 0.0252
+   },
+   "aux_cores": {
+    "mean": 0.6228,
+    "ci": 0.0067
+   },
+   "aux_rate": {
+    "mean": 0.025,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 18.5354,
+    "ci": 1.8239
+   },
+   "aux_time": {
+    "mean": 104.6404,
+    "ci": 2.3209
+   },
+   "aux_share": {
+    "mean": 0.3006,
+    "ci": 0.0023
+   },
+   "arrival_rate": {
+    "mean": 0.0832,
+    "ci": 0.0003
+   },
+   "db_load": {
+    "mean": 0.4143,
+    "ci": 0.0029
+   },
+   "time": {
+    "mean": 78.4227,
+    "ci": 0.8296
+   }
+  },
+  {
+   "name": "11.0",
+   "params": {
+    "arrival": 11.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.6363636363636362,
+    "main_wait": 9.222200883426149,
+    "main_time": 49.22220088342615,
+    "aux_cores": 0.6818181818181818,
+    "aux_wait": 43.436293436293425,
+    "aux_time": 93.43629343629343,
+    "time": 62.486428649286324
+   },
+   "main_routed": {
+    "mean": 6361.5,
+    "ci": 36.8087
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 0.2402,
+    "ci": 0.0231
+   },
+   "main_threads": {
+    "mean": 4.2919,
+    "ci": 0.0411
+   },
+   "main_cores": {
+    "mean": 0.6381,
+    "ci": 0.0052
+   },
+   "main_rate": {
+    "mean": 0.0636,
+    "ci": 0.0004
+   },
+   "main_wait": {
+    "mean": 3.7728,
+    "ci": 0.359
+   },
+   "main_time": {
+    "mean": 71.2387,
+    "ci": 0.7439
+   },
+   "aux_routed": {
+    "mean": 2718.1,
+    "ci": 20.1272
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 0.8021,
+    "ci": 0.0941
+   },
+   "aux_threads": {
+    "mean": 2.4305,
+    "ci": 0.0386
+   },
+   "aux_cores": {
+    "mean": 0.6813,
+    "ci": 0.0079
+   },
+   "aux_rate": {
+    "mean": 0.0271,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 29.431,
+    "ci": 3.2974
+   },
+   "aux_time": {
+    "mean": 118.8301,
+    "ci": 4.1519
+   },
+   "aux_share": {
+    "mean": 0.2994,
+    "ci": 0.0019
+   },
+   "arrival_rate": {
+    "mean": 0.0908,
+    "ci": 0.0004
+   },
+   "db_load": {
+    "mean": 0.4532,
+    "ci": 0.0036
+   },
+   "time": {
+    "mean": 85.5022,
+    "ci": 1.2298
+   }
+  },
+  {
+   "name": "10.0",
+   "params": {
+    "arrival": 10.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7,
+    "main_wait": 14.28847727441791,
+    "main_time": 54.28847727441791,
+    "aux_cores": 0.75,
+    "aux_wait": 64.28571428571429,
+    "aux_time": 114.28571428571429,
+    "time": 72.28764837780682
+   },
+   "main_routed": {
+    "mean": 6984.15,
+    "ci": 37.5456
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 0.5012,
+    "ci": 0.063
+   },
+   "main_threads": {
+    "mean": 4.8522,
+    "ci": 0.0477
+   },
+   "main_cores": {
+    "mean": 0.6972,
+    "ci": 0.0053
+   },
+   "main_rate": {
+    "mean": 0.0698,
+    "ci": 0.0004
+   },
+   "main_wait": {
+    "mean": 7.1635,
+    "ci": 0.8783
+   },
+   "main_time": {
+    "mean": 76.6328,
+    "ci": 1.2366
+   },
+   "aux_routed": {
+    "mean": 2981.5,
+    "ci": 25.5859
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 1.4324,
+    "ci": 0.1969
+   },
+   "aux_threads": {
+    "mean": 2.7247,
+    "ci": 0.0384
+   },
+   "aux_cores": {
+    "mean": 0.7407,
+    "ci": 0.0075
+   },
+   "aux_rate": {
+    "mean": 0.0298,
+    "ci": 0.0003
+   },
+   "aux_wait": {
+    "mean": 47.9022,
+    "ci": 6.3498
+   },
+   "aux_time": {
+    "mean": 139.2821,
+    "ci": 7.1004
+   },
+   "aux_share": {
+    "mean": 0.2992,
+    "ci": 0.0022
+   },
+   "arrival_rate": {
+    "mean": 0.0997,
+    "ci": 0.0004
+   },
+   "db_load": {
+    "mean": 0.4982,
+    "ci": 0.003
+   },
+   "time": {
+    "mean": 95.4034,
+    "ci": 2.3363
+   }
+  },
+  {
+   "name": "9.0",
+   "params": {
+    "arrival": 9.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.7777777777777777,
+    "main_wait": 25.065901083126697,
+    "main_time": 65.0659010831267,
+    "aux_cores": 0.8333333333333334,
+    "aux_wait": 113.63636363636365,
+    "aux_time": 163.63636363636365,
+    "time": 94.63703984909779
+   },
+   "main_routed": {
+    "mean": 7755.35,
+    "ci": 37.9633
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 1.3453,
+    "ci": 0.1108
+   },
+   "main_threads": {
+    "mean": 5.6498,
+    "ci": 0.0441
+   },
+   "main_cores": {
+    "mean": 0.7738,
+    "ci": 0.0041
+   },
+   "main_rate": {
+    "mean": 0.0775,
+    "ci": 0.0004
+   },
+   "main_wait": {
+    "mean": 17.3484,
+    "ci": 1.44
+   },
+   "main_time": {
+    "mean": 90.199,
+    "ci": 1.6682
+   },
+   "aux_routed": {
+    "mean": 3322.4,
+    "ci": 26.4817
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 3.5483,
+    "ci": 0.5127
+   },
+   "aux_threads": {
+    "mean": 3.1895,
+    "ci": 0.0488
+   },
+   "aux_cores": {
+    "mean": 0.8256,
+    "ci": 0.0096
+   },
+   "aux_rate": {
+    "mean": 0.0332,
+    "ci": 0.0003
+   },
+   "aux_wait": {
+    "mean": 106.5672,
+    "ci": 15.0612
+   },
+   "aux_time": {
+    "mean": 202.5545,
+    "ci": 15.8837
+   },
+   "aux_share": {
+    "mean": 0.2999,
+    "ci": 0.0016
+   },
+   "arrival_rate": {
+    "mean": 0.1108,
+    "ci": 0.0005
+   },
+   "db_load": {
+    "mean": 0.5522,
     "ci": 0.0033
    },
    "time": {
-    "mean": 5.488,
-    "ci": 0.2844
+    "mean": 123.9115,
+    "ci": 4.9717
+   }
+  },
+  {
+   "name": "8.5",
+   "params": {
+    "arrival": 8.5,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.8235294117647058,
+    "main_wait": 36.234352294800246,
+    "main_time": 76.23435229480025,
+    "aux_cores": 0.8823529411764706,
+    "aux_wait": 175.78124999999997,
+    "aux_time": 225.78124999999997,
+    "time": 121.09842160636015
+   },
+   "main_routed": {
+    "mean": 8263.0,
+    "ci": 36.1065
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 2.9295,
+    "ci": 0.5745
+   },
+   "main_threads": {
+    "mean": 6.296,
+    "ci": 0.0784
+   },
+   "main_cores": {
+    "mean": 0.8308,
+    "ci": 0.0065
+   },
+   "main_rate": {
+    "mean": 0.0825,
+    "ci": 0.0004
+   },
+   "main_wait": {
+    "mean": 35.3797,
+    "ci": 6.8192
+   },
+   "main_time": {
+    "mean": 111.5665,
+    "ci": 7.4429
+   },
+   "aux_routed": {
+    "mean": 3532.0,
+    "ci": 18.2905
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 6.5779,
+    "ci": 1.1925
+   },
+   "aux_threads": {
+    "mean": 3.4912,
+    "ci": 0.0492
+   },
+   "aux_cores": {
+    "mean": 0.8791,
+    "ci": 0.009
+   },
+   "aux_rate": {
+    "mean": 0.0352,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 185.8511,
+    "ci": 33.2658
+   },
+   "aux_time": {
+    "mean": 284.6875,
+    "ci": 34.2233
+   },
+   "aux_share": {
+    "mean": 0.2995,
+    "ci": 0.0015
+   },
+   "arrival_rate": {
+    "mean": 0.118,
+    "ci": 0.0004
+   },
+   "db_load": {
+    "mean": 0.5894,
+    "ci": 0.0031
+   },
+   "time": {
+    "mean": 163.5339,
+    "ci": 11.9354
+   }
+  },
+  {
+   "name": "8.0",
+   "params": {
+    "arrival": 8.0,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.875,
+    "main_wait": 59.02888752304855,
+    "main_time": 99.02888752304855,
+    "aux_cores": 0.9375,
+    "aux_wait": 362.9032258064516,
+    "aux_time": 412.9032258064516,
+    "time": 193.19118900806944
+   },
+   "main_routed": {
+    "mean": 8735.55,
+    "ci": 51.3791
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 6.934,
+    "ci": 1.3851
+   },
+   "main_threads": {
+    "mean": 6.8842,
+    "ci": 0.079
+   },
+   "main_cores": {
+    "mean": 0.8766,
+    "ci": 0.0065
+   },
+   "main_rate": {
+    "mean": 0.0872,
+    "ci": 0.0005
+   },
+   "main_wait": {
+    "mean": 79.0558,
+    "ci": 15.2797
+   },
+   "main_time": {
+    "mean": 157.8535,
+    "ci": 15.6904
+   },
+   "aux_routed": {
+    "mean": 3748.1,
+    "ci": 20.5182
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 21.2935,
+    "ci": 6.6968
+   },
+   "aux_threads": {
+    "mean": 3.7894,
+    "ci": 0.0346
+   },
+   "aux_cores": {
+    "mean": 0.9274,
+    "ci": 0.0061
+   },
+   "aux_rate": {
+    "mean": 0.0372,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 565.8603,
+    "ci": 174.6652
+   },
+   "aux_time": {
+    "mean": 666.9615,
+    "ci": 174.9513
+   },
+   "aux_share": {
+    "mean": 0.3003,
+    "ci": 0.0017
+   },
+   "arrival_rate": {
+    "mean": 0.1248,
+    "ci": 0.0006
+   },
+   "db_load": {
+    "mean": 0.6256,
+    "ci": 0.003
+   },
+   "time": {
+    "mean": 311.5655,
+    "ci": 52.4813
+   }
+  },
+  {
+   "name": "7.5",
+   "params": {
+    "arrival": 7.5,
+    "p_aux": 0.3,
+    "queue": 1000,
+    "db": 20.0,
+    "connections": 4,
+    "main": {
+     "threads": 8,
+     "cores": 4,
+     "compute": 40.0
+    },
+    "aux": {
+     "threads": 4,
+     "cores": 2,
+     "compute": 50.0
+    }
+   },
+   "analytic": {
+    "main_cores": 0.9333333333333332,
+    "main_wait": 128.44535927361613,
+    "main_time": 168.44535927361613,
+    "aux_cores": 1.0,
+    "aux_wait": null,
+    "aux_time": null,
+    "time": null
+   },
+   "main_routed": {
+    "mean": 9345.6,
+    "ci": 46.1043
+   },
+   "main_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "main_queue": {
+    "mean": 29.7218,
+    "ci": 11.8995
+   },
+   "main_threads": {
+    "mean": 7.6014,
+    "ci": 0.0891
+   },
+   "main_cores": {
+    "mean": 0.931,
+    "ci": 0.0071
+   },
+   "main_rate": {
+    "mean": 0.093,
+    "ci": 0.0004
+   },
+   "main_wait": {
+    "mean": 316.2333,
+    "ci": 125.5438
+   },
+   "main_time": {
+    "mean": 397.56,
+    "ci": 126.0792
+   },
+   "aux_routed": {
+    "mean": 4008.5,
+    "ci": 30.7475
+   },
+   "aux_reject": {
+    "mean": 0.0,
+    "ci": 0.0
+   },
+   "aux_queue": {
+    "mean": 96.4875,
+    "ci": 13.7951
+   },
+   "aux_threads": {
+    "mean": 3.968,
+    "ci": 0.0114
+   },
+   "aux_cores": {
+    "mean": 0.9546,
+    "ci": 0.0022
+   },
+   "aux_rate": {
+    "mean": 0.0382,
+    "ci": 0.0002
+   },
+   "aux_wait": {
+    "mean": 2397.1662,
+    "ci": 332.5375
+   },
+   "aux_time": {
+    "mean": 2496.1786,
+    "ci": 332.1305
+   },
+   "aux_share": {
+    "mean": 0.3002,
+    "ci": 0.0019
+   },
+   "arrival_rate": {
+    "mean": 0.1335,
+    "ci": 0.0006
+   },
+   "db_load": {
+    "mean": 0.6564,
+    "ci": 0.0032
+   },
+   "time": {
+    "mean": 1030.3745,
+    "ci": 99.6338
    }
   }
  ]

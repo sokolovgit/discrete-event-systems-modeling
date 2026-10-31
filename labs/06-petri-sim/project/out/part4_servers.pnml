@@ -10,7 +10,7 @@
           <text>генератор</text>
         </name>
         <graphics>
-          <position x="40" y="300" />
+          <position x="20" y="900" />
         </graphics>
         <initialMarking>
           <text>1</text>
@@ -21,61 +21,180 @@
           <text>запит</text>
         </name>
         <graphics>
-          <position x="320" y="300" />
+          <position x="300" y="900" />
         </graphics>
       </place>
       <place id="p3">
         <name>
-          <text>черга головного</text>
+          <text>з'єднання БД</text>
         </name>
         <graphics>
-          <position x="640" y="170" />
+          <position x="2240" y="620" />
         </graphics>
+        <initialMarking>
+          <text>4</text>
+        </initialMarking>
       </place>
       <place id="p4">
         <name>
-          <text>головний вільний</text>
+          <text>до головного</text>
         </name>
         <graphics>
-          <position x="1080" y="50" />
+          <position x="670" y="900" />
         </graphics>
-        <initialMarking>
-          <text>1</text>
-        </initialMarking>
       </place>
       <place id="p5">
         <name>
-          <text>оброблено головним</text>
+          <text>відмовлено головним</text>
         </name>
         <graphics>
-          <position x="1080" y="170" />
+          <position x="960" y="760" />
         </graphics>
       </place>
       <place id="p6">
         <name>
-          <text>черга допоміжного</text>
+          <text>місця в черзі головного</text>
         </name>
         <graphics>
-          <position x="640" y="430" />
+          <position x="560" y="1080" />
         </graphics>
+        <initialMarking>
+          <text>1000</text>
+        </initialMarking>
       </place>
       <place id="p7">
         <name>
-          <text>допоміжний вільний</text>
+          <text>черга головного</text>
         </name>
         <graphics>
-          <position x="1080" y="310" />
+          <position x="1030" y="900" />
         </graphics>
-        <initialMarking>
-          <text>1</text>
-        </initialMarking>
       </place>
       <place id="p8">
         <name>
-          <text>оброблено допоміжним</text>
+          <text>вільні потоки головного</text>
         </name>
         <graphics>
-          <position x="1080" y="430" />
+          <position x="800" y="1150" />
+        </graphics>
+        <initialMarking>
+          <text>8</text>
+        </initialMarking>
+      </place>
+      <place id="p9">
+        <name>
+          <text>очікує ядро головного</text>
+        </name>
+        <graphics>
+          <position x="1390" y="900" />
+        </graphics>
+      </place>
+      <place id="p10">
+        <name>
+          <text>вільні ядра головного</text>
+        </name>
+        <graphics>
+          <position x="1760" y="780" />
+        </graphics>
+        <initialMarking>
+          <text>4</text>
+        </initialMarking>
+      </place>
+      <place id="p11">
+        <name>
+          <text>очікує БД головного</text>
+        </name>
+        <graphics>
+          <position x="1750" y="900" />
+        </graphics>
+      </place>
+      <place id="p12">
+        <name>
+          <text>відповідь головного</text>
+        </name>
+        <graphics>
+          <position x="2110" y="900" />
+        </graphics>
+      </place>
+      <place id="p13">
+        <name>
+          <text>до допоміжного</text>
+        </name>
+        <graphics>
+          <position x="1180" y="380" />
+        </graphics>
+      </place>
+      <place id="p14">
+        <name>
+          <text>відмовлено допоміжним</text>
+        </name>
+        <graphics>
+          <position x="1480" y="240" />
+        </graphics>
+      </place>
+      <place id="p15">
+        <name>
+          <text>місця в черзі допоміжного</text>
+        </name>
+        <graphics>
+          <position x="1040" y="560" />
+        </graphics>
+        <initialMarking>
+          <text>1000</text>
+        </initialMarking>
+      </place>
+      <place id="p16">
+        <name>
+          <text>черга допоміжного</text>
+        </name>
+        <graphics>
+          <position x="1560" y="380" />
+        </graphics>
+      </place>
+      <place id="p17">
+        <name>
+          <text>вільні потоки допоміжного</text>
+        </name>
+        <graphics>
+          <position x="1320" y="620" />
+        </graphics>
+        <initialMarking>
+          <text>4</text>
+        </initialMarking>
+      </place>
+      <place id="p18">
+        <name>
+          <text>очікує ядро допоміжного</text>
+        </name>
+        <graphics>
+          <position x="1920" y="380" />
+        </graphics>
+      </place>
+      <place id="p19">
+        <name>
+          <text>вільні ядра допоміжного</text>
+        </name>
+        <graphics>
+          <position x="2260" y="280" />
+        </graphics>
+        <initialMarking>
+          <text>2</text>
+        </initialMarking>
+      </place>
+      <place id="p20">
+        <name>
+          <text>очікує БД допоміжного</text>
+        </name>
+        <graphics>
+          <position x="2340" y="380" />
+        </graphics>
+      </place>
+      <place id="p21">
+        <name>
+          <text>відповідь допоміжного</text>
+        </name>
+        <graphics>
+          <position x="2760" y="380" />
         </graphics>
       </place>
       <transition id="t1">
@@ -83,65 +202,165 @@
           <text>надходження</text>
         </name>
         <graphics>
-          <position x="170" y="300" />
+          <position x="160" y="900" />
         </graphics>
         <toolspecific tool="PetriObjModel" version="2.3.0">
-          <timeDelay>1.0</timeDelay>
-          <delayMeanValue>1.0</delayMeanValue>
+          <timeDelay>10.0</timeDelay>
+          <delayMeanValue>10.0</delayMeanValue>
           <distribution>exp</distribution>
         </toolspecific>
       </transition>
       <transition id="t2">
         <name>
-          <text>на головний (p=1)</text>
+          <text>на головний (p=2)</text>
         </name>
         <graphics>
-          <position x="470" y="170" />
+          <position x="490" y="900" />
         </graphics>
         <toolspecific tool="PetriObjModel" version="2.3.0">
           <timeDelay>0.0</timeDelay>
           <delayMeanValue>0.0</delayMeanValue>
-          <priority>1</priority>
+          <priority>2</priority>
           <probability>0.7</probability>
         </toolspecific>
       </transition>
       <transition id="t3">
         <name>
-          <text>обробка головним</text>
+          <text>у чергу головного (p=1)</text>
         </name>
         <graphics>
-          <position x="820" y="170" />
-        </graphics>
-        <toolspecific tool="PetriObjModel" version="2.3.0">
-          <timeDelay>1.0</timeDelay>
-          <delayMeanValue>1.0</delayMeanValue>
-          <distribution>exp</distribution>
-        </toolspecific>
-      </transition>
-      <transition id="t4">
-        <name>
-          <text>на допоміжний (p=1)</text>
-        </name>
-        <graphics>
-          <position x="470" y="430" />
+          <position x="850" y="900" />
         </graphics>
         <toolspecific tool="PetriObjModel" version="2.3.0">
           <timeDelay>0.0</timeDelay>
           <delayMeanValue>0.0</delayMeanValue>
           <priority>1</priority>
-          <probability>0.3</probability>
+        </toolspecific>
+      </transition>
+      <transition id="t4">
+        <name>
+          <text>відмова головного</text>
+        </name>
+        <graphics>
+          <position x="820" y="760" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.0</timeDelay>
+          <delayMeanValue>0.0</delayMeanValue>
         </toolspecific>
       </transition>
       <transition id="t5">
         <name>
-          <text>обробка допоміжним</text>
+          <text>потік головного</text>
         </name>
         <graphics>
-          <position x="820" y="430" />
+          <position x="1210" y="900" />
         </graphics>
         <toolspecific tool="PetriObjModel" version="2.3.0">
-          <timeDelay>2.0</timeDelay>
-          <delayMeanValue>2.0</delayMeanValue>
+          <timeDelay>0.0</timeDelay>
+          <delayMeanValue>0.0</delayMeanValue>
+        </toolspecific>
+      </transition>
+      <transition id="t6">
+        <name>
+          <text>обчислення головним</text>
+        </name>
+        <graphics>
+          <position x="1570" y="900" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>40.0</timeDelay>
+          <delayMeanValue>40.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t7">
+        <name>
+          <text>запис у БД головного</text>
+        </name>
+        <graphics>
+          <position x="1930" y="900" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>20.0</timeDelay>
+          <delayMeanValue>20.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t8">
+        <name>
+          <text>на допоміжний (p=2)</text>
+        </name>
+        <graphics>
+          <position x="1020" y="380" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.0</timeDelay>
+          <delayMeanValue>0.0</delayMeanValue>
+          <priority>2</priority>
+          <probability>0.3</probability>
+        </toolspecific>
+      </transition>
+      <transition id="t9">
+        <name>
+          <text>у чергу допоміжного (p=1)</text>
+        </name>
+        <graphics>
+          <position x="1380" y="380" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.0</timeDelay>
+          <delayMeanValue>0.0</delayMeanValue>
+          <priority>1</priority>
+        </toolspecific>
+      </transition>
+      <transition id="t10">
+        <name>
+          <text>відмова допоміжного</text>
+        </name>
+        <graphics>
+          <position x="1330" y="240" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.0</timeDelay>
+          <delayMeanValue>0.0</delayMeanValue>
+        </toolspecific>
+      </transition>
+      <transition id="t11">
+        <name>
+          <text>потік допоміжного</text>
+        </name>
+        <graphics>
+          <position x="1740" y="380" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.0</timeDelay>
+          <delayMeanValue>0.0</delayMeanValue>
+        </toolspecific>
+      </transition>
+      <transition id="t12">
+        <name>
+          <text>обчислення допоміжним</text>
+        </name>
+        <graphics>
+          <position x="2100" y="380" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>50.0</timeDelay>
+          <delayMeanValue>50.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t13">
+        <name>
+          <text>запис у БД допоміжного</text>
+        </name>
+        <graphics>
+          <position x="2580" y="380" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>20.0</timeDelay>
+          <delayMeanValue>20.0</delayMeanValue>
           <distribution>exp</distribution>
         </toolspecific>
       </transition>
@@ -165,57 +384,197 @@
           <text>1</text>
         </inscription>
       </arc>
-      <arc id="a5" source="t2" target="p3">
+      <arc id="a5" source="t2" target="p4">
         <inscription>
           <text>1</text>
         </inscription>
       </arc>
-      <arc id="a6" source="p3" target="t3">
+      <arc id="a6" source="p4" target="t3">
         <inscription>
           <text>1</text>
         </inscription>
       </arc>
-      <arc id="a7" source="p4" target="t3">
+      <arc id="a7" source="p6" target="t3">
         <inscription>
           <text>1</text>
         </inscription>
       </arc>
-      <arc id="a8" source="t3" target="p4">
+      <arc id="a8" source="t3" target="p7">
         <inscription>
           <text>1</text>
         </inscription>
       </arc>
-      <arc id="a9" source="t3" target="p5">
+      <arc id="a9" source="p4" target="t4">
         <inscription>
           <text>1</text>
         </inscription>
       </arc>
-      <arc id="a10" source="p2" target="t4">
+      <arc id="a10" source="t4" target="p5">
         <inscription>
           <text>1</text>
         </inscription>
       </arc>
-      <arc id="a11" source="t4" target="p6">
+      <arc id="a11" source="p7" target="t5">
         <inscription>
           <text>1</text>
         </inscription>
       </arc>
-      <arc id="a12" source="p6" target="t5">
+      <arc id="a12" source="p8" target="t5">
         <inscription>
           <text>1</text>
         </inscription>
       </arc>
-      <arc id="a13" source="p7" target="t5">
+      <arc id="a13" source="t5" target="p6">
         <inscription>
           <text>1</text>
         </inscription>
       </arc>
-      <arc id="a14" source="t5" target="p7">
+      <arc id="a14" source="t5" target="p9">
         <inscription>
           <text>1</text>
         </inscription>
       </arc>
-      <arc id="a15" source="t5" target="p8">
+      <arc id="a15" source="p9" target="t6">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a16" source="p10" target="t6">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a17" source="t6" target="p10">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a18" source="t6" target="p11">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a19" source="p11" target="t7">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a20" source="p3" target="t7">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a21" source="t7" target="p3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a22" source="t7" target="p8">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a23" source="t7" target="p12">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a24" source="p2" target="t8">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a25" source="t8" target="p13">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a26" source="p13" target="t9">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a27" source="p15" target="t9">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a28" source="t9" target="p16">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a29" source="p13" target="t10">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a30" source="t10" target="p14">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a31" source="p16" target="t11">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a32" source="p17" target="t11">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a33" source="t11" target="p15">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a34" source="t11" target="p18">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a35" source="p18" target="t12">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a36" source="p19" target="t12">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a37" source="t12" target="p19">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a38" source="t12" target="p20">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a39" source="p20" target="t13">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a40" source="p3" target="t13">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a41" source="t13" target="p3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a42" source="t13" target="p17">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a43" source="t13" target="p21">
         <inscription>
           <text>1</text>
         </inscription>
