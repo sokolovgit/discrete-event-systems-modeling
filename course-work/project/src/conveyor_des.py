@@ -2,7 +2,7 @@
 import heapq, random, sys
 from collections import deque
 
-def run(lam, t_ob, n=5, b=None, T=60000.0, warm=10000.0, seed=1, windows=4):
+def run(lam, t_ob, n=5, b=None, T=60000.0, warm=10000.0, seed=1, windows=4, keep=False):
     rng = random.Random(seed)
     b = b or [0]*n
     busy = [False]*n; buf = [deque() for _ in range(n)]
@@ -50,7 +50,10 @@ def run(lam, t_ob, n=5, b=None, T=60000.0, warm=10000.0, seed=1, windows=4):
         lo, hi = warm + span*k/windows, warm + span*(k+1)/windows
         xs = [w for w, tt in zip(W, Wt) if lo <= tt < hi]
         win.append(sum(xs)/len(xs) if xs else float("nan"))
-    return dict(W=sum(W)/len(W), R=sum(R)/len(R), K=busy_area/span, Q=done/span, in_sys=len(born), win=win)
+    res = dict(W=sum(W)/len(W), R=sum(R)/len(R), K=busy_area/span, Q=done/span, in_sys=len(born), win=win)
+    if keep:
+        res |= dict(Ws=W, Wt=Wt, Rs=R)
+    return res
 
 if __name__ == "__main__":
     for lam, t in [(4,1.0),(4.5,1.0),(4,1.1),(4.8,1.0),(4.9,1.0),(4,1.2),(4,1.24)]:

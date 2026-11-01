@@ -1,0 +1,20 @@
+# Курсова B17: модель конвеєра (мережа Петрі), перевірки, рисунки для записки.
+# PetriObjModelPaint (рушій Стеценко) — лише для незалежної перевірки мережі.
+
+MEDIA := justfile_directory() / '../docs/report/media'
+
+_default:
+    @just --list
+
+# Мережа розділу 2 проти рушія PetriObjModelPaint і прямої подієвої моделі
+check-net:
+    cd src && uv run python check_net.py
+
+# Рисунок мережі для записки (draw.io → PDF)
+net-figure:
+    cd src && uv run python net_diagram.py {{MEDIA}}/petri-net.drawio pdf
+    pdftocairo -pdf {{MEDIA}}/petri-net.pdf {{MEDIA}}/petri-net.tmp.pdf && mv {{MEDIA}}/petri-net.tmp.pdf {{MEDIA}}/petri-net.pdf
+
+# PNML мережі для редактора PetriObjModelPaint: just pnml 5 1,1,1,1,1
+pnml N="5" B="":
+    cd src && uv run python conveyor_net.py {{N}} {{B}}

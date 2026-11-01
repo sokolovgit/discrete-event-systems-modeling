@@ -34,6 +34,7 @@
 | [reference/petriobj-library.md](reference/petriobj-library.md) | API бібліотеки `PetriObj` — **для практикуму 7** |
 | [reference/petrisim-api.md](reference/petrisim-api.md) | клас `PetriSim` детально |
 | [reference/information-arc.md](reference/information-arc.md) | інформаційна дуга: означення, правила, застосування |
+| [reference/spn-notation.md](reference/spn-notation.md) | **нотація діаграм стохастичної мережі Петрі** — як малювати позиції, дуги, переходи (d, «r, b») за посібником до курсової; розбіжності зі слайдами |
 | [reference/factorial-experiment.md](reference/factorial-experiment.md) | факторний експеримент + таблиці Кочрена і Стьюдента |
 | [reference/qn-benchmark.md](reference/qn-benchmark.md) | **еталонна мережа СМО з аналітичним розв'язком** — для перевірки власної реалізації |
 | [reference/qs-universal-algorithm.md](reference/qs-universal-algorithm.md) | **універсальний алгоритм імітації мережі МО** — практикум 3: маршрути, блокування, типи вимог, статистика, генератор Ерланга |
