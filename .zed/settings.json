@@ -50,5 +50,19 @@
   },
   "terminal": {
     "working_directory": "current_project_directory"
+  },
+  "lsp": {
+    "texlab": {
+      "settings": {
+        "texlab": {
+          "diagnostics": {
+            "ignoredPatterns": [
+              "^Undefined reference$",
+              "^Unused entry$"
+            ]
+          }
+        }
+      }
+    }
   }
 }

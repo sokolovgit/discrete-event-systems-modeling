@@ -1,0 +1,42 @@
+% Курсова з «Моделювання систем»: склад і порядок -- за Вказівками до курсової роботи
+% і посібником ModSimKR (додатки А--В), оформлення -- ДСТУ 3008:2015.
+\documentclass[coursework]{kpi-thesis}
+\usepackage{kpi-titles}
+\kpiset{
+  title         = {Імітаційна модель конвеєрної системи з п'ятьма обслуговуючими пристроями
+                   на основі формального опису стохастичною мережею Петрі},
+  discipline    = {Моделювання систем. Курсова робота},
+  group         = {ІП-33},
+  course        = {IV},
+  gender        = {m},
+  student       = {Соколов Олександр Вячеславович},
+  advisor       = {\todo{посада, науковий ступінь} Стеценко Інна Вячеславівна},
+  advisor-short = {Інна СТЕЦЕНКО},
+  year          = {2026},
+}
+% Числа для анотації -- з попереднього прогону цього ж документа.
+\kpiloadstats{self}{build/main.kpistats}
+
+\begin{document}
+\input{title}
+\mainmatter
+\input{chapters/00-task}
+\input{chapters/00-annotation}
+\tableofcontents
+
+\input{chapters/00-intro}
+\input{chapters/01-conceptual}
+\input{chapters/02-formal}
+\input{chapters/03-implementation}
+\input{chapters/04-experiments}
+\input{chapters/05-interpretation}
+\input{chapters/99-conclusions}
+\input{chapters/sources}
+
+\appendices
+\appendix{Лістинг алгоритму імітації}\label{app:simulation}
+\todo{лістинг коду моделі}
+
+\appendix{Лістинг експериментального дослідження}\label{app:experiments}
+\todo{лістинг коду експериментів}
+\end{document}
