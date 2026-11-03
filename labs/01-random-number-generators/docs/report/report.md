@@ -94,8 +94,10 @@ $$x_i = -\frac{1}{\lambda}\ln \xi_i .$$
 Теоретичні характеристики цього закону: $M[x] = 1/\lambda$ і $D[x] = 1/\lambda^2$.
 Гіпотеза полягає в тому, що згенеровані числа мають експоненційний закон розподілу з
 параметром $\lambda$, використаним при генеруванні. Перевірку виконано для чотирьох
-значень $\lambda$, кожне на незалежній вибірці обсягом 10000 чисел. Результати наведені
-в таблиці 1.1.
+значень $\lambda$, кожне на незалежній вибірці обсягом 10000 чисел. Параметр $\lambda$
+задано, а не оцінено за вибіркою, тому $r = 0$. Після об'єднання розріджених інтервалів
+правого хвоста з 20 інтервалів залишається $k = 17$ груп для $\lambda = 0{,}5$ і $1$ та
+$k = 16$ для $\lambda = 2$ і $5$, звідки $df = k - 1$. Результати наведені в таблиці 1.1.
 
 Таблиця 1.1 – Перевірка на відповідність експоненційному закону
 
@@ -241,22 +243,46 @@ $\chi^2_{кр} = 16{,}92$, тобто критерій упевнено розр
 $$\sigma_{\ln}^2 = \ln\left(1 + \frac{s^2}{\bar{x}^2}\right), \qquad
 \mu_{\ln} = \ln \bar{x} - \frac{\sigma_{\ln}^2}{2}.$$
 
-Результати перевірки наведені в таблиці 2.2.
+Результати перевірки наведені в таблиці 2.2. Для кожного закону вказано кількість груп
+$k$, що залишилися після об'єднання розріджених інтервалів, кількість оцінених
+параметрів $r$ і число ступенів вільності $df = k - 1 - r$, для якого взято
+$\chi^2_{кр}$ при $\alpha = 0{,}05$.
 
 Таблиця 2.2 – Перевірка законів розподілу часової затримки
 
-| Закон | $\chi^2$ | $\chi^2_{кр}$ | $p$ |
-| --- | --- | --- | --- |
-| логнормальний | 101,04 | 5,99 | 0,0000 |
-| Ерланга | 102,86 | 5,99 | 0,0000 |
-| нормальний | 106,60 | 5,99 | 0,0000 |
-| рівномірний | 190,13 | 3,84 | 0,0000 |
-| Вейбулла | 407,30 | 5,99 | 0,0000 |
-| експоненційний | 3821,66 | 7,81 | 0,0000 |
+| Закон | $k$ | $r$ | $df$ | $\chi^2$ | $\chi^2_{кр}$ | $p$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| логнормальний | 5 | 2 | 2 | 101,04 | 5,99 | 0,0000 |
+| Ерланга | 5 | 2 | 2 | 102,86 | 5,99 | 0,0000 |
+| нормальний | 5 | 2 | 2 | 106,60 | 5,99 | 0,0000 |
+| рівномірний | 4 | 2 | 1 | 190,13 | 3,84 | 0,0000 |
+| Вейбулла | 5 | 2 | 2 | 407,30 | 5,99 | 0,0000 |
+| експоненційний | 5 | 1 | 3 | 3821,66 | 7,81 | 0,0000 |
+
+Гістограма будувалася на 20 інтервалах, але 441 з 500 вимірювань потрапляють у перші
+два, а інтервали з 5-го по 20-й разом містять лише 10 вимірювань. Тому для виконання
+умови $n_i \ge 5$ інтервали 5–20 об'єднуються в одну групу і залишається $k = 5$ груп.
+Для рівномірного закону з параметрами за моментами вибірки очікувані частоти правіше
+від $0{,}166$ с нульові, тому з ними зливається ще й 4-й інтервал і $k = 4$.
+Експоненційний закон має один параметр, тому для нього $df = 3$. Групи для
+логнормального закону наведені в таблиці 2.3, сума доданків останнього стовпця дає
+значення $\chi^2$ з таблиці 2.2.
+
+Таблиця 2.3 – Групи інтервалів для перевірки логнормального закону
+
+| Група | Інтервали | Межі, с | $n_i$ | $n p_i^{T}$ | $\frac{(n_i - n p_i^{T})^2}{n p_i^{T}}$ |
+| ------ | --------- | ------------------- | ------ | -------- | ------------ |
+| 1 | 1 | 0,13721–0,14457 | 251 | 219,48 | 4,53 |
+| 2 | 2 | 0,14457–0,15192 | 190 | 123,85 | 35,33 |
+| 3 | 3 | 0,15192–0,15928 | 35 | 88,42 | 32,27 |
+| 4 | 4 | 0,15928–0,16664 | 14 | 44,93 | 21,29 |
+| 5 | 5–20 | 0,16664–0,28433 | 10 | 23,32 | 7,61 |
+| Разом | | | 500 | 500,00 | 101,04 |
 
 Жоден із розглянутих законів не задовольняє критерій. Малі критичні значення є наслідком
-об'єднання розріджених інтервалів: після нього залишається 3–4 групи. Найкраще
-узгодження, хоча й недостатнє, дає логнормальний закон, що показано на рисунку 2.2.
+саме об'єднання розріджених інтервалів, яке зменшує число ступенів вільності до 1–3.
+Найкраще узгодження, хоча й недостатнє, дає логнормальний закон, що показано на
+рисунку 2.2.
 
 ![Ідентифікація закону розподілу](assets/05_identification.png)
 
@@ -265,16 +291,17 @@ $$\sigma_{\ln}^2 = \ln\left(1 + \frac{s^2}{\bar{x}^2}\right), \qquad
 Окремо перевірено базову компоненту затримки, тобто нижні 95 % вимірювань зі значеннями
 до $0{,}15863$ с. Вона унімодальна, з різкою нижньою межею $0{,}1372$ с і модою близько
 $0{,}1436$ с, проте формально теж відхиляється: для логнормального закону
-$\chi^2 = 50{,}29$ при $\chi^2_{кр} = 23{,}68$.
+$\chi^2 = 50{,}29$ при $\chi^2_{кр} = 23{,}68$. Тут вибірка розподілена щільніше, тому
+після об'єднання залишається $k = 17$ груп і $df = 17 - 1 - 2 = 14$.
 
 ### Генератор, що імітує затримку
 
 Побудовано два генератори. Параметричний відтворює логнормальний закон із параметрами,
 оціненими за моментами вибірки. Емпіричний використовує обернену емпіричну функцію
 розподілу з лінійною інтерполяцією між порядковими статистиками, тобто не робить
-припущення про аналітичний вид закону. Точність відтворення наведена в таблиці 2.3.
+припущення про аналітичний вид закону. Точність відтворення наведена в таблиці 2.4.
 
-Таблиця 2.3 – Точність відтворення часової затримки
+Таблиця 2.4 – Точність відтворення часової затримки
 
 | Генератор | Похибка $M$, % | Похибка СКВ, % | $D$ за критерієм Колмогорова-Смірнова | $p$ |
 | --- | --- | --- | --- | --- |
@@ -308,44 +335,17 @@ $\chi^2 = 50{,}29$ при $\chi^2_{кр} = 23{,}68$.
 
 ## Програмна реалізація
 
-Генерування методом зворотного перетворення та конгруентним співвідношенням:
+Програму написано мовою Python з використанням бібліотек NumPy і SciPy. Вона складається
+з трьох модулів, повні тексти яких наведені в додатку А:
 
-```python
-def exponential(lam, n, rng):
-    return -np.log(1.0 - rng.random(n)) / lam
-
-
-def mcg(n, a=A, c=C, seed=1):
-    z, out = seed, np.empty(n)
-    for i in range(n):
-        z = (a * z) % c
-        out[i] = z / c
-    return out
-```
-
-Розрахунок критерію згоди з об'єднанням розріджених інтервалів:
-
-```python
-def chi2_test(data, dist, n_params=0, bins=BINS, span=None):
-    lo, hi = span if span else (data.min(), data.max())
-    counts, edges = np.histogram(data, bins=bins, range=(lo, hi))
-    p = np.diff(dist.cdf(edges))
-    p[0] += dist.cdf(edges[0])
-    p[-1] += 1.0 - dist.cdf(edges[-1])
-    obs, exp = _merge_sparse(counts, p * len(data))
-    chi2 = float(((obs - exp) ** 2 / exp).sum())
-    df = len(obs) - 1 - n_params
-    return (chi2, df, float(stats.chi2.ppf(1 - ALPHA, df)),
-            float(stats.chi2.sf(chi2, df)), len(obs))
-```
-
-Генератор, що імітує заміряну затримку за емпіричним розподілом:
-
-```python
-def empirical_sample(data, n, rng):
-    s = np.sort(data)
-    return np.interp(rng.random(n), np.linspace(0, 1, len(s)), s)
-```
+- `rng.py` – генератори (метод зворотного перетворення, мультиплікативний конгруентний,
+  емпіричний), критерій згоди $\chi^2$ з об'єднанням розріджених інтервалів, коефіцієнт
+  послідовної кореляції та перелік законів розподілу з оцінкою параметрів за моментами;
+- `part1.py` – завдання 1: перевірка експоненційного генератора для чотирьох значень
+  $\lambda$, перевірка конгруентного генератора для п'яти комбінацій $a$ і $c$, контроль
+  потужності та калібрування критерію, побудова рисунків 1.1–1.3;
+- `part2.py` – завдання 2: вимірювання часу сортування, ідентифікація закону розподілу,
+  імітація затримки двома генераторами та оцінка точності, побудова рисунків 2.1–2.3.
 
 # Висновок
 
@@ -373,3 +373,647 @@ $c = 2^{31}$ задовольняє критерій рівномірності 
 розподілу методичних вказівок. Для її імітації придатним є генератор на основі оберненої
 емпіричної функції розподілу, який відтворює форму розподілу з $p = 1{,}0000$ за критерієм
 Колмогорова-Смірнова ціною заниження середнього квадратичного відхилення на 6,89 %.
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Додаток А. Програмний код
+
+## А.1. Модуль rng.py
+
+Генератори випадкових чисел і критерій згоди.
+
+```python
+"""Генератори випадкових чисел і перевірка за критерієм згоди χ².
+
+h  = (max − min) / k
+χ² = Σ (nᵢ − n·pᵢ)² / (n·pᵢ)
+df = k − 1 − r
+"""
+
+import numpy as np
+from scipy import stats
+
+BINS = 20
+ALPHA = 0.05
+MIN_COUNT = 5
+
+A, C = 5**13, 2**31
+
+
+def exponential(lam, n, rng):
+    """Зворотне перетворення:  xᵢ = −(1/λ)·ln ξᵢ,  ξᵢ ~ U(0;1)."""
+    return -np.log(1.0 - rng.random(n)) / lam
+
+
+def mcg(n, a=A, c=C, seed=1):
+    """Мультиплікативний конгруентний:  zᵢ₊₁ = a·zᵢ mod c,  xᵢ₊₁ = zᵢ₊₁ / c."""
+    z, out = seed, np.empty(n)
+    for i in range(n):
+        z = (a * z) % c
+        out[i] = z / c
+    return out
+
+
+def empirical_sample(data, n, rng):
+    """Обернена емпірична функція розподілу:  x = F̂⁻¹(ξ)."""
+    s = np.sort(data)
+    return np.interp(rng.random(n), np.linspace(0, 1, len(s)), s)
+
+
+def _merge_sparse(obs, exp):
+    """Об'єднання сусідніх інтервалів до nᵢ ≥ 5."""
+    obs, exp = list(obs), list(exp)
+    while len(obs) > 2:
+        i = next((i for i in range(len(obs)) if obs[i] < MIN_COUNT or exp[i] < MIN_COUNT), None)
+        if i is None:
+            break
+        j = i + 1 if i + 1 < len(obs) else i - 1
+        lo, hi = min(i, j), max(i, j)
+        obs[lo] += obs[hi]
+        exp[lo] += exp[hi]
+        del obs[hi], exp[hi]
+    return np.array(obs, float), np.array(exp, float)
+
+
+def chi2_test(data, dist, n_params=0, bins=BINS, span=None):
+    """Критерій згоди:  χ² = Σ (nᵢ − n·pᵢ)² / (n·pᵢ),  df = k − 1 − r."""
+    lo, hi = span if span else (data.min(), data.max())
+    counts, edges = np.histogram(data, bins=bins, range=(lo, hi))
+    p = np.diff(dist.cdf(edges))
+    p[0] += dist.cdf(edges[0])
+    p[-1] += 1.0 - dist.cdf(edges[-1])
+    obs, exp = _merge_sparse(counts, p * len(data))
+    chi2 = float(((obs - exp) ** 2 / exp).sum())
+    df = len(obs) - 1 - n_params
+    if df <= 0:
+        return chi2, df, np.nan, np.nan, len(obs)
+    return (
+        chi2,
+        df,
+        float(stats.chi2.ppf(1 - ALPHA, df)),
+        float(stats.chi2.sf(chi2, df)),
+        len(obs),
+    )
+
+
+def serial_correlation(x):
+    """Коефіцієнт кореляції між xᵢ та xᵢ₊₁."""
+    return float(np.corrcoef(x[:-1], x[1:])[0, 1])
+
+
+def candidate_laws(d):
+    """Закони таблиці 1.1 з параметрами, оціненими за моментами вибірки."""
+    m, s = d.mean(), d.std()
+    laws = {
+        "нормальний": (stats.norm(m, s), 2),
+        "експоненційний": (stats.expon(scale=m), 1),
+        "рівномірний": (stats.uniform(m - s * np.sqrt(3), 2 * s * np.sqrt(3)), 2),
+    }
+    if m > 0:
+        v = np.log1p((s / m) ** 2)
+        laws["логнормальний"] = (stats.lognorm(np.sqrt(v), scale=np.exp(np.log(m) - v / 2)), 2)
+        k = max(1, round((m / s) ** 2))
+        laws["Ерланга"] = (stats.gamma(k, scale=m / k), 2)
+        shape, _, scale = stats.weibull_min.fit(d, floc=0)
+        laws["Вейбулла"] = (stats.weibull_min(shape, scale=scale), 2)
+    lo, hi = d.min(), d.max()
+    mode = 3 * m - lo - hi
+    if lo <= mode <= hi:
+        laws["трикутний"] = (stats.triang((mode - lo) / (hi - lo), loc=lo, scale=hi - lo), 3)
+    return laws
+
+
+def identify(d, bins=BINS):
+    """Перевірка всіх законів, упорядкованих за спаданням p."""
+    rows = []
+    for name, (dist, k) in candidate_laws(d).items():
+        chi2, df, crit, p, nb = chi2_test(d, dist, n_params=k, bins=bins)
+        rows.append(
+            {
+                "law": name,
+                "dist": dist,
+                "n_params": k,
+                "chi2": chi2,
+                "df": df,
+                "critical": crit,
+                "p": p,
+                "bins": nb,
+                "passed": bool(chi2 < crit),
+            }
+        )
+    return sorted(rows, key=lambda r: (r["passed"], r["p"]), reverse=True)
+
+
+def describe(d):
+    return {
+        "n": len(d),
+        "mean": float(d.mean()),
+        "var": float(d.var()),
+        "std": float(d.std()),
+        "min": float(d.min()),
+        "max": float(d.max()),
+    }
+```
+
+## А.2. Модуль part1.py
+
+Завдання 1.
+
+```python
+"""Частина 1: експоненційний генератор і мультиплікативний конгруентний."""
+
+import json
+from pathlib import Path
+
+import matplotlib
+import matplotlib.pyplot as plt
+import numpy as np
+import rng
+from scipy import stats
+
+matplotlib.use("Agg")
+
+N = 10_000
+OUT = Path(__file__).resolve().parents[1] / "out"
+OUT.mkdir(exist_ok=True)
+
+LAMBDAS = [0.5, 1.0, 2.0, 5.0]
+VARIANTS = [
+    (rng.A, rng.C, "a = 5¹³, c = 2³¹  (задані)"),
+    (5**5, rng.C, "a = 5⁵, c = 2³¹"),
+    (3, rng.C, "a = 3, c = 2³¹"),
+    (rng.A, 2**16, "a = 5¹³, c = 2¹⁶"),
+    (16807, 2**31 - 1, "a = 7⁵, c = 2³¹−1"),
+]
+OK, NO = "#2a9d5c", "#c1443c"
+
+
+def verdict_box(ax, chi2, crit, p, passed, extra=""):
+    ax.text(
+        0.97,
+        0.95,
+        f"χ² = {chi2:.2f}   кр = {crit:.2f}\np = {p:.4f}{extra}",
+        transform=ax.transAxes,
+        ha="right",
+        va="top",
+        fontsize=8,
+        bbox={
+            "boxstyle": "round,pad=0.4",
+            "fc": "white",
+            "ec": OK if passed else NO,
+            "lw": 1.6,
+            "alpha": 0.92,
+        },
+    )
+
+
+def part_exponential(report):
+    fig, axes = plt.subplots(2, 2, figsize=(11, 7))
+    print("\nГЕНЕРАТОР 1:  x = −(1/λ)·ln(ξ)")
+    for ax, lam in zip(axes.ravel(), LAMBDAS, strict=True):
+        data = rng.exponential(lam, N, np.random.default_rng(20260910 + int(lam * 10)))
+        dist = stats.expon(scale=1 / lam)
+        chi2, df, crit, p, nb = rng.chi2_test(data, dist)
+        d = rng.describe(data)
+
+        counts, edges = np.histogram(data, bins=rng.BINS)
+        ax.bar(
+            edges[:-1],
+            counts,
+            width=np.diff(edges),
+            align="edge",
+            color="#4c78a8",
+            edgecolor="white",
+            linewidth=0.6,
+            label="спостережувані частоти $n_i$",
+        )
+        centers = (edges[:-1] + edges[1:]) / 2
+        ax.plot(
+            centers,
+            N * np.diff(dist.cdf(edges)),
+            color=NO,
+            lw=2,
+            marker="o",
+            ms=3,
+            label="очікувані за законом $n\\cdot p_i$",
+        )
+        ax.set_title(
+            f"λ = {lam}    середнє {d['mean']:.4f} (теор. {1 / lam:.4f}),   "
+            f"дисперсія {d['var']:.4f} (теор. {1 / lam**2:.4f})",
+            fontsize=9,
+        )
+        ax.set_xlabel("x")
+        ax.set_ylabel("кількість влучень")
+        ax.legend(fontsize=7, loc="center right")
+        verdict_box(ax, chi2, crit, p, chi2 < crit, f"\ndf = {df},  інтервалів {nb}")
+
+        print(
+            f"  λ={lam:<5} mean={d['mean']:.5f}  var={d['var']:.5f}  "
+            f"χ²={chi2:7.3f}  кр={crit:6.3f}  p={p:.4f}  "
+            f"{'відповідає' if chi2 < crit else 'ВІДХИЛЕНО'}"
+        )
+        report["exponential"].append(
+            {
+                "lambda": lam,
+                **d,
+                "chi2": chi2,
+                "df": df,
+                "critical": crit,
+                "p": p,
+                "passed": chi2 < crit,
+            }
+        )
+    fig.suptitle("Експоненційний генератор: гістограми частот і очікувані частоти", fontsize=11)
+    fig.tight_layout()
+    fig.savefig(OUT / "01_exponential.png", dpi=130)
+    plt.close(fig)
+
+
+def part_control(report):
+    """Контроль потужності та калібрування критерію."""
+    data = rng.exponential(2.0, N, np.random.default_rng(20260910))
+    chi2, df, crit, p, _ = rng.chi2_test(data, stats.expon(scale=1 / 3.0))
+    print(
+        f"\n  Контроль потужності: вибірка λ=2 проти закону λ=3 -> "
+        f"χ²={chi2:.1f} при критичному {crit:.2f} — відхилено"
+    )
+    report["control"] = {"chi2": chi2, "critical": crit}
+
+    reps = 1000
+    bad = badu = 0
+    for s in range(reps):
+        x = rng.exponential(2.0, N, np.random.default_rng(s))
+        c, _, cr, _, _ = rng.chi2_test(x, stats.expon(scale=0.5))
+        bad += c >= cr
+        u = np.random.default_rng(s).random(N)
+        c, _, cr, _, _ = rng.chi2_test(u, stats.uniform(0, 1), span=(0, 1))
+        badu += c >= cr
+    print(
+        f"  Калібрування на {reps} вибірках (очікувано 0.050): "
+        f"експоненційний {bad / reps:.3f}, рівномірний {badu / reps:.3f}"
+    )
+    report["calibration"] = {
+        "reps": reps,
+        "rejection_exponential": bad / reps,
+        "rejection_uniform": badu / reps,
+    }
+
+    same = [
+        round(
+            rng.chi2_test(
+                rng.exponential(l, N, np.random.default_rng(1)), stats.expon(scale=1 / l)
+            )[0],
+            9,
+        )
+        for l in LAMBDAS
+    ]
+    print(
+        f"  χ² при спільному зерні для λ={LAMBDAS}: {same[0]:.6f} — "
+        f"{'однакові' if len(set(same)) == 1 else 'різні'}"
+    )
+    report["scale_invariance"] = {"identical": len(set(same)) == 1, "chi2": same[0]}
+
+
+def part_mcg(report):
+    print("\nГЕНЕРАТОР 2:  z(i+1) = a·z(i) mod c,  x = z/c")
+    uni = stats.uniform(0, 1)
+    fig, axes = plt.subplots(2, 3, figsize=(13, 7))
+    fig2, axes2 = plt.subplots(2, 3, figsize=(13, 7))
+    k = len(VARIANTS)
+    for ax, ax2, (a, c, label) in zip(axes.ravel()[:k], axes2.ravel()[:k], VARIANTS, strict=True):
+        data = rng.mcg(N, a=a, c=c)
+        chi2, df, crit, p, _ = rng.chi2_test(data, uni, span=(0, 1))
+        d = rng.describe(data)
+        corr = rng.serial_correlation(data)
+        passed = chi2 < crit
+
+        counts, edges = np.histogram(data, bins=rng.BINS, range=(0, 1))
+        ax.bar(
+            edges[:-1],
+            counts,
+            width=np.diff(edges),
+            align="edge",
+            color="#4c78a8",
+            edgecolor="white",
+            linewidth=0.6,
+        )
+        ax.axhline(N / rng.BINS, color=NO, lw=2, label=f"очікувані $N/k$ = {N // rng.BINS}")
+        ax.set_title(
+            f"{label}\nсереднє {d['mean']:.4f} (теор. 0,5),  "
+            f"дисперсія {d['var']:.5f} (теор. 0,08333)",
+            fontsize=8.5,
+        )
+        ax.set_xlabel("x")
+        ax.set_ylabel("кількість влучень")
+        ax.set_ylim(0, 1.6)
+        ax.legend(fontsize=7, loc="lower right")
+        verdict_box(ax, chi2, crit, p, passed)
+
+        ax2.plot(
+            data[:-1][:2000],
+            data[1:][:2000],
+            ".",
+            ms=1.6,
+            color=NO if abs(corr) > 0.05 else "#4c78a8",
+        )
+        ax2.set_title(f"{label}\nпослідовна кореляція = {corr:+.4f}", fontsize=8.5)
+        ax2.set_xlabel("$x_i$")
+        ax2.set_ylabel("$x_{i+1}$")
+        ax2.set_xlim(0, 1)
+        ax2.set_ylim(0, 1)
+        ax2.set_aspect("equal")
+
+        print(
+            f"  {label:<26} mean={d['mean']:.5f}  corr={corr:+.5f}  "
+            f"χ²={chi2:7.3f}  p={p:.4f}  {'рівномірний' if passed else 'ВІДХИЛЕНО'}"
+        )
+        report["mcg"].append(
+            {
+                "a": a,
+                "c": c,
+                "label": label,
+                **d,
+                "serial_correlation": corr,
+                "chi2": chi2,
+                "critical": crit,
+                "p": p,
+                "passed": passed,
+            }
+        )
+    for axs in (axes, axes2):
+        axs.ravel()[-1].axis("off")
+    fig.suptitle("МКГ: перевірка на рівномірність", fontsize=11)
+    fig2.suptitle("МКГ: сусідні пари $(x_i,\\ x_{i+1})$ — перевірка на незалежність", fontsize=11)
+    fig.tight_layout()
+    fig.savefig(OUT / "02_mcg_uniformity.png", dpi=130)
+    plt.close(fig)
+    fig2.tight_layout()
+    fig2.savefig(OUT / "03_mcg_independence.png", dpi=130)
+    plt.close(fig2)
+
+
+def main():
+    report = {"n": N, "bins": rng.BINS, "alpha": rng.ALPHA, "exponential": [], "mcg": []}
+    part_exponential(report)
+    part_control(report)
+    part_mcg(report)
+    (OUT / "part1.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(f"\nГрафіки та результати -> {OUT}")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+## А.3. Модуль part2.py
+
+Завдання 2.
+
+```python
+"""Частина 2: закон розподілу часової затримки сортування 10⁶ об'єктів."""
+
+import json
+import sys
+import time
+from pathlib import Path
+
+import matplotlib
+import matplotlib.pyplot as plt
+import numpy as np
+import rng
+from scipy import stats
+
+matplotlib.use("Agg")
+
+N_OBJECTS = 1_000_000
+SAMPLES = 500
+OUT = Path(__file__).resolve().parents[1] / "out"
+TIMES = OUT / "sort_times.json"
+OK, NO = "#2a9d5c", "#c1443c"
+
+
+def measure(samples=SAMPLES, warmup=5):
+    """Затримка виконання list.sort() для колекції з n_objects елементів."""
+    r = np.random.default_rng(20260910)
+    out = []
+    for i in range(samples + warmup):
+        data = r.random(N_OBJECTS).tolist()
+        t = time.perf_counter()
+        data.sort()
+        if i >= warmup:
+            out.append(time.perf_counter() - t)
+        if i and i % 100 == 0:
+            print(f"    {i}/{samples + warmup}", flush=True)
+    return out
+
+
+def plot_data(d, cut, path):
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.5))
+    a1.hist(d, bins=rng.BINS, color="#4c78a8", edgecolor="white", linewidth=0.6)
+    a1.axvline(cut, color=NO, ls="--", lw=1.5, label=f"95-й перцентиль = {cut:.4f} с")
+    a1.set_title(
+        f"Увесь діапазон [{d.min():.4f}; {d.max():.4f}] с\n20 інтервалів методики §1.3", fontsize=9
+    )
+    a1.set_xlabel("час сортування, с")
+    a1.set_ylabel("кількість влучень")
+    a1.legend(fontsize=8)
+
+    bulk = d[d <= cut]
+    a2.hist(bulk, bins=rng.BINS, color="#4c78a8", edgecolor="white", linewidth=0.6)
+    a2.set_title(
+        f"Базова компонента: нижні 95 % ({len(bulk)} з {len(d)} вимірювань)\n"
+        f"різка нижня межа {bulk.min():.4f} с, пологий правий хвіст",
+        fontsize=9,
+    )
+    a2.set_xlabel("час сортування, с")
+    a2.set_ylabel("кількість влучень")
+    fig.suptitle(
+        "Часова затримка сортування: поодинокі викиди руйнують рівномірну сітку інтервалів",
+        fontsize=11,
+    )
+    fig.tight_layout()
+    fig.savefig(path, dpi=130)
+    plt.close(fig)
+
+
+def plot_laws(d, rows, path, top=4):
+    fig, ax = plt.subplots(figsize=(10, 5))
+    counts, edges = np.histogram(d, bins=rng.BINS)
+    ax.bar(
+        edges[:-1],
+        counts,
+        width=np.diff(edges),
+        align="edge",
+        color="#4c78a8",
+        edgecolor="white",
+        linewidth=0.6,
+        label="заміряні затримки $n_i$",
+    )
+    centers = (edges[:-1] + edges[1:]) / 2
+    for r in rows[:top]:
+        ax.plot(
+            centers,
+            len(d) * np.diff(r["dist"].cdf(edges)),
+            lw=1.8,
+            marker="o",
+            ms=3,
+            label=f"{r['law']}: χ² = {r['chi2']:.1f}, кр = {r['critical']:.1f}, p = {r['p']:.3f}",
+        )
+    ax.set_title("Жоден закон таблиці 1.1 не описує заміряну затримку", fontsize=11)
+    ax.set_xlabel("час сортування, с")
+    ax.set_ylabel("кількість влучень")
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=130)
+    plt.close(fig)
+
+
+def plot_imitation(d, emp, par, par_name, path):
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.5))
+    bins = np.linspace(
+        min(d.min(), emp.min(), par.min()), max(d.max(), emp.max(), par.max()), rng.BINS + 1
+    )
+    a1.hist(
+        d,
+        bins=bins,
+        density=True,
+        histtype="stepfilled",
+        alpha=0.45,
+        label=f"заміряні ({len(d)})",
+        color="#4c78a8",
+        edgecolor="#2c4a6a",
+        linewidth=1.2,
+    )
+    a1.hist(
+        emp,
+        bins=bins,
+        density=True,
+        histtype="step",
+        lw=2,
+        label=f"емпіричний ({len(emp)})",
+        color=OK,
+    )
+    a1.hist(
+        par,
+        bins=bins,
+        density=True,
+        histtype="step",
+        lw=2,
+        label=f"параметричний: {par_name}",
+        color=NO,
+    )
+    a1.set_title("Заміряна затримка проти імітованої", fontsize=10)
+    a1.set_xlabel("час сортування, с")
+    a1.set_ylabel("щільність")
+    a1.legend(fontsize=8)
+
+    q = np.linspace(0.005, 0.995, 200)
+    a2.plot(np.quantile(d, q), np.quantile(emp, q), color=OK, lw=2, label="емпіричний")
+    a2.plot(
+        np.quantile(d, q), np.quantile(par, q), color=NO, lw=2, label=f"параметричний ({par_name})"
+    )
+    lim = [d.min(), np.quantile(d, 0.995)]
+    a2.plot(lim, lim, "k--", lw=1, label="ідеальний збіг")
+    a2.set_xlim(lim)
+    a2.set_ylim(lim)
+    a2.set_title("Квантиль-квантиль: збіг форми розподілу", fontsize=10)
+    a2.set_xlabel("квантилі заміряних, с")
+    a2.set_ylabel("квантилі імітованих, с")
+    a2.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=130)
+    plt.close(fig)
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    if "--measure" in sys.argv or not TIMES.exists():
+        print(f"Замір: {SAMPLES} сортувань колекції з {N_OBJECTS:,} об'єктів".replace(",", " "))
+        t0 = time.perf_counter()
+        TIMES.write_text(json.dumps(measure()), encoding="utf-8")
+        print(f"  зайняло {time.perf_counter() - t0:.1f} с")
+    d = np.array(json.loads(TIMES.read_text(encoding="utf-8")))
+    st = rng.describe(d)
+    print(
+        f"\nЗамірів {st['n']}:  середнє {st['mean']:.6f} с,  СКВ {st['std']:.6f} с,  "
+        f"мін {st['min']:.6f},  макс {st['max']:.6f}"
+    )
+    print(
+        f"  коефіцієнт варіації {st['std'] / st['mean']:.4f},  "
+        f"скіс {stats.skew(d):.2f},  ексцес {stats.kurtosis(d):.1f}"
+    )
+    counts, _ = np.histogram(d, bins=rng.BINS)
+    print(f"  влучення по 20 інтервалах: {counts.tolist()}")
+
+    cut = float(np.quantile(d, 0.95))
+    plot_data(d, cut, OUT / "04_sort_timing.png")
+
+    print("\nІДЕНТИФІКАЦІЯ ЗАКОНУ (увесь діапазон)")
+    rows = rng.identify(d)
+    for r in rows:
+        print(
+            f"  [{'+' if r['passed'] else '-'}] {r['law']:<16} χ² = {r['chi2']:9.2f}  "
+            f"кр = {r['critical']:6.2f}  p = {r['p']:.4f}"
+        )
+    plot_laws(d, rows, OUT / "05_identification.png")
+
+    print(
+        f"\nДІАГНОСТИКА: базова компонента, t <= {cut:.5f} с "
+        f"({(d <= cut).sum()} з {len(d)} вимірювань)"
+    )
+    for r in rng.identify(d[d <= cut])[:3]:
+        print(
+            f"  [{'+' if r['passed'] else '-'}] {r['law']:<16} χ² = {r['chi2']:9.2f}  "
+            f"кр = {r['critical']:6.2f}  p = {r['p']:.4f}"
+        )
+
+    print("\nІМІТАЦІЯ ЗАТРИМКИ")
+    r = np.random.default_rng(777)
+    best = rows[0]
+    n_imit = 10_000
+    emp = rng.empirical_sample(d, n_imit, r)
+    par = best["dist"].rvs(size=n_imit, random_state=r)
+    acc = []
+    for name, sample in (("емпіричний", emp), (f"параметричний ({best['law']})", par)):
+        ks = stats.ks_2samp(d, sample)
+        em = abs(sample.mean() - d.mean()) / d.mean() * 100
+        es = abs(sample.std() - d.std()) / d.std() * 100
+        print(
+            f"  {name:<32} похибка середнього {em:5.2f} %   похибка СКВ {es:5.2f} %   "
+            f"КС: D = {ks.statistic:.4f}, p = {ks.pvalue:.4f}"
+        )
+        acc.append(
+            {
+                "generator": name,
+                "err_mean_pct": em,
+                "err_std_pct": es,
+                "ks_D": float(ks.statistic),
+                "ks_p": float(ks.pvalue),
+            }
+        )
+    plot_imitation(d, emp, par, best["law"], OUT / "06_imitation.png")
+
+    (OUT / "part2.json").write_text(
+        json.dumps(
+            {
+                "n_objects": N_OBJECTS,
+                "stats": st,
+                "cutoff_95": cut,
+                "identification": [{k: v for k, v in r.items() if k != "dist"} for r in rows],
+                "accuracy": acc,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    print(f"\nГрафіки та результати -> {OUT}")
+
+
+if __name__ == "__main__":
+    main()
+```
