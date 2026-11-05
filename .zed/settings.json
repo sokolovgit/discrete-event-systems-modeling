@@ -37,7 +37,9 @@
     "**/.ruff_cache",
     "**/.pytest_cache",
     "**/.DS_Store",
-    "**/.obsidian"
+    "**/.obsidian",
+    "**/target",
+    "**/out/eclipse"
   ],
   "file_types": {
     "Just": [
