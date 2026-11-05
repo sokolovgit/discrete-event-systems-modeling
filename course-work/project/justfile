@@ -1,10 +1,29 @@
 # Курсова B17: модель конвеєра (мережа Петрі), перевірки, рисунки для записки.
+# Рушій — Java/Maven в engine/; аналіз і графіки — Python у src/.
 # PetriObjModelPaint (рушій Стеценко) — лише для незалежної перевірки мережі.
 
 MEDIA := justfile_directory() / '../docs/report/media'
+JAR := env('PETRIOBJ_JAR', env('HOME') / 'sdk/petriobjmodelpaint/petri-swing-ui-2.3.0-macos/petri-swing-ui-macos.jar')
 
 _default:
     @just --list
+
+# Посилання на jar PetriObj для jdtls (Zed) у petriobj/lib
+setup:
+    mkdir -p petriobj/lib
+    ln -sf "{{JAR}}" petriobj/lib/petriobj.jar
+
+# Зібрати рушій і прогнати тести (jar → engine/target/spn-engine.jar)
+build:
+    cd engine && mvn -q -B package
+
+# Лише тести рушія
+test:
+    cd engine && mvn -q -B test
+
+# Запустити рушій з аргументами: just run --n 5 --b 0,0,0,0,10
+run *ARGS: build
+    java -jar engine/target/spn-engine.jar {{ARGS}}
 
 # Мережа розділу 2 проти рушія PetriObjModelPaint і прямої подієвої моделі
 check-net:

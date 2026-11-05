@@ -35,7 +35,7 @@ REPS = 3
 
 def petriobj(path: Path) -> list[dict]:
     res = subprocess.run(
-        ["java", "-cp", JAR, str(ROOT / "src" / "PetriRun.java"), str(T), str(REPS), str(path)],
+        ["java", "-cp", JAR, str(ROOT / "petriobj" / "src" / "PetriRun.java"), str(T), str(REPS), str(path)],
         capture_output=True,
         text=True,
         check=True,
