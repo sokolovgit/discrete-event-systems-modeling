@@ -228,7 +228,13 @@ strings /Applications/Zed.app/Contents/MacOS/zed | grep -c '<ключ>'
 Задачі (`cmd-shift-P` → `task: spawn`) у `.zed/tasks.json`: прогони практикуму,
 лінт, перезбірка бази знань.
 
-**Java (практикум 7) — jdtls з розширення `java`.** Збірки Maven/Gradle немає, тому без
+**Java — jdtls з розширення `java`.** Кожна тека з Java — окремий проєкт, інакше jdtls зливає
+все в один «невидимий» проєкт без jar PetriObj і сипле `cannot be resolved`: рушій курсової —
+Maven (`course-work/project/engine/pom.xml`); скрипти PetriObj (`labs/05`, `labs/06`, `labs/07`,
+`course-work/project/petriobj`) — Eclipse-файли + `lib/petriobj.jar` (`just setup` у кожній теці).
+Після змін структури — видалити `~/Library/Caches/jdtls-*` і перезапустити сервер.
+
+**Практикум 7.** Збірки Maven/Gradle немає, тому без
 опису проєкту jdtls відкриває весь репозиторій як «невидимий» проєкт: `src` не джерела,
 jar PetriObj не в classpath, усе `ua.stetsenkoinna.*` нерозв'язне. Тому в
 `labs/07-petri-objects/project/` лежать Eclipse-файли `.project`, `.classpath`

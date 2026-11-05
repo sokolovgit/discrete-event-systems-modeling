@@ -3,6 +3,11 @@
 # Шлях до jar можна перевизначити змінною PETRIOBJ_JAR.
 
 JAR := env('PETRIOBJ_JAR', env('HOME') / 'sdk/petriobjmodelpaint/petri-swing-ui-2.3.0-macos/petri-swing-ui-macos.jar')
+
+# Посилання на jar PetriObj для jdtls (Zed): .classpath бачить його як lib/petriobj.jar
+setup:
+    mkdir -p lib
+    ln -sf "{{JAR}}" lib/petriobj.jar
 SHOT := 'java -cp "' + JAR + '" src/AppShot.java'
 
 _default:
