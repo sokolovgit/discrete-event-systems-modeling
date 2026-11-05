@@ -17,8 +17,14 @@ BAR_W, BAR_H = 8, 44
 LBL = {
     "below": "labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;",
     "above": "labelPosition=center;verticalLabelPosition=top;align=center;verticalAlign=bottom;",
-    "left": "labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacingRight=3;",
-    "right": "labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=3;",
+    "left": (
+        "labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;"
+        "spacingRight=3;"
+    ),
+    "right": (
+        "labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;"
+        "spacingLeft=3;"
+    ),
 }
 
 
@@ -165,7 +171,6 @@ def main(out: Path) -> None:
     for k, a in enumerate(net.arcs):
         style = "html=1;endArrow=block;endFill=1;endSize=6;strokeWidth=1.3;rounded=0;"
         pts = ""
-        src, dst = pos[a.source], pos[a.target]
         ns, nd = names[a.source], names[a.target]
         if ns.startswith("F"):
             style += "exitX=0;exitY=0.7;entryX=0;entryY=0.1;"
@@ -189,7 +194,6 @@ def main(out: Path) -> None:
             f"</mxCell>"
         )
     t23 = next(t for t in net.transitions if t.name.startswith("Переїзд 2"))
-    a3 = next(p for p in net.places if p.name == "A3")
     vertex(
         "dots",
         f"text;html=1;align=left;verticalAlign=middle;{F}",

@@ -15,7 +15,7 @@ from pathlib import Path
 from conveyor_des import run as des_run
 from conveyor_net import build
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "out" / "check"
 JAR = os.environ.get(
     "PETRIOBJ_JAR",
@@ -35,7 +35,15 @@ REPS = 3
 
 def petriobj(path: Path) -> list[dict]:
     res = subprocess.run(
-        ["java", "-cp", JAR, str(ROOT / "petriobj" / "src" / "PetriRun.java"), str(T), str(REPS), str(path)],
+        [
+            "java",
+            "-cp",
+            JAR,
+            str(ROOT / "petriobj" / "src" / "PetriRun.java"),
+            str(T),
+            str(REPS),
+            str(path),
+        ],
         capture_output=True,
         text=True,
         check=True,

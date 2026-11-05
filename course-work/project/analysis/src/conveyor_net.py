@@ -70,7 +70,7 @@ if __name__ == "__main__":
     import sys
     from pathlib import Path
 
-    out = Path(__file__).resolve().parent.parent / "out"
+    out = Path(__file__).resolve().parents[2] / "out"
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 5
     b = [int(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else None
     net = build(n, b)
