@@ -3,6 +3,32 @@
 \documentclass[coursework]{kpi-thesis}
 \usepackage{kpi-titles}
 \usepackage{needspace}
+% Нумерований перелік «1)» (посібник, с. 99); клас за методичкою диплома ставить «а)».
+\setlist*[enumerate,1]{label=\arabic*)}
+% Псевдокод: ключові слова англійською, як в алгоритмах посібника; підпис -- як у таблиць.
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\floatname{algorithm}{Алгоритм}
+\floatplacement{algorithm}{H}
+\numberwithin{algorithm}{section}
+\captionsetup*[algorithm]{labelsep=kpidash, justification=raggedright, singlelinecheck=false}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\algrenewcommand\alglinenumber[1]{\small #1}
+\AtBeginEnvironment{algorithmic}{\setstretch{1.1}}
+% Фрагменти коду в тексті -- 12 пт (посібник, с. 97), лістинги в додатках -- 8 пт.
+% \setstretch першим: він повторно вмикає поточний розмір шрифту і скасував би \fontsize
+% (у стилі kpicode класу саме так, і код виходить 14 пт).
+\lstdefinestyle{fragment}{style=kpicode, language=Python,
+  basicstyle=\setstretch{1}\ttfamily\fontsize{12}{14}\selectfont}
+% Лістинги додатків -- fvextra: listings під XeLaTeX переставляє розділові знаки біля кирилиці.
+\usepackage{fvextra}
+\NewDocumentCommand\codefragment{m m m}{%
+  \par{\raggedright #1 (файл \detokenize{#2}):\par}
+  \VerbatimInput[fontsize=\setstretch{1}\fontsize{10}{11.5}\selectfont,
+    breaklines=true, breakanywhere=true]{generated/#3}}
+% Числа з прогонів верифікації (just verify).
+\input{generated/verify-numbers}
 \kpiset{
   title         = {Імітаційна модель конвеєрної системи з п'ятьма обслуговуючими пристроями
                    на основі формального опису стохастичною мережею Петрі},
@@ -40,12 +66,7 @@
 \input{chapters/sources}
 
 \appendices
-\appendix{Лістинг алгоритму імітації}\label{app:simulation}
-\todo{лістинг коду моделі}
-
-\appendix{Протокол подій імітації}\label{app:trace}
-\todo{фрагмент протоколу подій, що доводить правильність алгоритму}
-
-\appendix{Лістинг експериментального дослідження}\label{app:experiments}
-\todo{лістинг коду експериментів}
+\input{chapters/A-simulation}
+\input{chapters/B-results}
+\input{chapters/C-experiments}
 \end{document}
