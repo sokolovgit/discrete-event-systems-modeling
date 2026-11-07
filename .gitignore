@@ -18,3 +18,6 @@ __pycache__/
 
 # Word lock files
 ~$*
+
+# termshot: id вікна й калібрування
+tools/.termshot.json
