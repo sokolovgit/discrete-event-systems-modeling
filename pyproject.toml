@@ -14,7 +14,7 @@ package = false
 [tool.uv.workspace]
 # Глоби, а не явні шляхи: course-work/ з'являється лише на своїй гілці,
 # і відсутність теки не має ламати синхронізацію.
-members = ["labs/*/project", "course-work/*/analysis"]
+members = ["labs/*/project", "course-work/*/engine", "course-work/*/model", "course-work/*/utils", "course-work/*/analysis"]
 
 [tool.ty.environment]
 # Спільний venv workspace. Без цього тайпчекер, запущений із теки практикуму,
