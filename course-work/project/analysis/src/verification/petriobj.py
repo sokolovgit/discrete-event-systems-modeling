@@ -1,22 +1,16 @@
-"""Перевірка мережі розділу 2 незалежними засобами, без опори на практикуми.
-
-1. Ту саму PNML проганяє рушій PetriObjModelPaint (Стеценко) — середні маркування, і з них
-   Q, U_i, K, B_i, R та W за формулою Літтла.
-2. Ті самі конфігурації проганяє пряма подієва модель conveyor_des.py (не мережа Петрі).
-3. Граничний випадок λ → 0: усе обробляє перший пристрій, W → t_об, R → 0.
-"""
-
 import json
 import os
 import subprocess
 import sys
 from pathlib import Path
 
-from conveyor_des import run as des_run
-from conveyor_net import build
+import pandas as pd
+from petrinet.layout import build
+from report.paths import PROJECT, RESULTS
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "out" / "check"
+from verification.des import run as des_run
+
+OUT = RESULTS / "check"
 JAR = os.environ.get(
     "PETRIOBJ_JAR",
     str(Path.home() / "sdk/petriobjmodelpaint/petri-swing-ui-2.3.0-macos/petri-swing-ui-macos.jar"),
@@ -39,7 +33,7 @@ def petriobj(path: Path) -> list[dict]:
             "java",
             "-cp",
             JAR,
-            str(ROOT / "petriobj" / "src" / "PetriRun.java"),
+            str(PROJECT / "petriobj" / "src" / "PetriRun.java"),
             str(T),
             str(REPS),
             str(path),
@@ -76,17 +70,12 @@ def main() -> None:
     for name, n, b, lam, t_ob in CASES:
         path = OUT / f"{name.replace(' ', '_').replace(',', '')}.pnml"
         build(n, b, lam, t_ob).write(path)
-        runs = [metrics(r, n, lam) for r in petriobj(path)]
-        po = {k: sum(r[k] for r in runs) / len(runs) for k in runs[0]}
+        runs = pd.DataFrame([metrics(r, n, lam) for r in petriobj(path)])
+        rows.append({"case": name, "model": "petriobj", **runs.mean().to_dict()})
         d = des_run(lam, t_ob, n=n, b=b, T=T, warm=T / 10, seed=7)
-        rows.append((name, po, d))
-        print(
-            f"{name:14} PetriObj: Q={po['Q']:.3f} W={po['W']:.2f} R={po['R']:.3f} "
-            f"K={po['K']:.3f} U1={po['U1']:.3f} | DES: Q={d['Q']:.3f} W={d['W']:.2f} "
-            f"R={d['R']:.3f} K={d['K']:.3f}",
-            flush=True,
-        )
-    (OUT / "check.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
+        rows.append({"case": name, "model": "des", **{k: d[k] for k in ("Q", "W", "R", "K")}})
+        print(pd.DataFrame(rows[-2:]).to_string(index=False), flush=True)
+    pd.DataFrame(rows).to_csv(OUT / "check.csv", index=False)
 
 
 if __name__ == "__main__":

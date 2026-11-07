@@ -1,12 +1,26 @@
 [project]
-name = "coursework-b17-conveyor"
+name = "b17-analysis"
 version = "0.1.0"
-description = "Курсова B17: імітаційна модель конвеєрної системи на основі стохастичної мережі Петрі"
+description = "Курсова B17: верифікація моделі та експериментальне дослідження"
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26",
+    "scipy>=1.13",
     "matplotlib>=3.8",
+    "pandas>=2.2",
+    "spn-engine",
+    "b17-conveyor",
+    "b17-utils",
 ]
 
-[tool.uv]
-package = false
+[tool.uv.sources]
+spn-engine = { workspace = true }
+b17-conveyor = { workspace = true }
+b17-utils = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["verification"]

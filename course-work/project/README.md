@@ -2,21 +2,16 @@
 
 | Шлях | Що це |
 |---|---|
-| `analysis/` | Python-частина (`pyproject.toml` + `src/`) |
-| `engine/` | рушій стохастичної мережі Петрі і модель конвеєра — Java 25, Maven (`pom.xml`) |
-| `analysis/src/conveyor_net.py` | опис мережі розділу 2 → PNML для PetriObjModelPaint |
-| `analysis/src/net_diagram.py` | рисунок мережі для записки (draw.io) |
-| `analysis/src/conveyor_des.py` | незалежна пряма подієва модель (Python) для звірки рушія |
+| `engine/` | рушій стохастичної мережі Петрі з багатоканальними переходами — пакет `spn`, лише стандартна бібліотека; про конвеєр нічого не знає |
+| `model/` | модель конвеєра на рушії — пакет `conveyor`: мережа розділу 2, параметри, статистика прогону за формулами 2.3 |
+| `utils/` | утиліти моделювання й записки: пакет `petrinet` — `layout` (координати мережі й PNML для PetriObjModelPaint, `just pnml` → `utils/out/`), `diagram` (рисунок 2.1, `just net-figure`); пакет `report` — `latex` (таблиці для записки), `paths` (шляхи) |
+| `analysis/` | пакет `verification`: `des` — незалежна подієва модель, `petriobj` — звірка з PetriObjModelPaint (`just check-net`), `verify` — прогони й перевірки верифікації, `publish` — таблиці, графіки й протокол для записки (`just verify`); згодом пакет `experiments`; результати в CSV — `results/` |
 | `petriobj/` | запуск PetriObjModelPaint з командного рядка (`PetriRun.java`), окремий Eclipse-проєкт для jdtls |
-| `analysis/src/check_net.py` | мережа проти PetriObjModelPaint і подієвої моделі |
-| `out/` | результати прогонів |
 
-Команди — у `justfile` (`just build`, `just test`, `just run …`, `just check-net`).
-Maven ставиться з `~/dotfiles/Brewfile`; Python-залежності (`analysis/pyproject.toml`) — у спільному uv workspace репозиторію.
+Залежності йдуть в один бік: `engine` ← `model` ← `utils` ← `analysis`. Кожна частина — учасник
+спільного uv workspace репозиторію (`just sync` у корені).
 
-Далі тут з'являться код експериментального дослідження (буфери ємності 1, оптимізація
-розміщення 10 буферів між 5 пристроями, вплив кількості пристроїв), обробка результатів і
-графіки.
+Команди — у `justfile` (`just test`, `just run`, `just trace`, `just verify`, `just check-net`, `just net-figure`, `just uml`, `just listings`, `just pnml`).
 
 ⚠️ У тексті записки має бути **посилання на репозиторій з кодом** — вимога посібника (с. 8);
 цей репозиторій приватний, див. `../TODO.md`.

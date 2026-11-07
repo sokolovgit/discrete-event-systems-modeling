@@ -1,5 +1,3 @@
-"""Пряма подієва модель конвеєра (не мережа Петрі) — незалежна звірка мережі й рушія."""
-
 import heapq
 import random
 import sys
@@ -55,7 +53,7 @@ def run(lam, t_ob, n=5, b=None, T=60000.0, warm=10000.0, seed=1, windows=4, keep
                 push(t + 1.0, 0, "reach", (p, i + 1))
             else:
                 ret[p] += 1
-                push(t + 5.0, 0, "reach", (p, 0))  # повернута деталь — раніше за нову
+                push(t + 5.0, 0, "reach", (p, 0))
         elif kind == "done":
             p, i = data
             if t > warm:

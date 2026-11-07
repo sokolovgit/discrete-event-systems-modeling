@@ -1,5 +1,5 @@
 # Курсова B17: модель конвеєра (мережа Петрі), перевірки, рисунки для записки.
-# Рушій — Java/Maven в engine/; аналіз і графіки — Python в analysis/.
+# Рушій, аналіз і графіки — Python; PetriObj (Java) — лише незалежна звірка.
 # PetriObjModelPaint (рушій Стеценко) — лише для незалежної перевірки мережі.
 
 MEDIA := justfile_directory() / '../docs/report/media'
@@ -13,27 +13,40 @@ setup:
     mkdir -p petriobj/lib
     ln -sf "{{JAR}}" petriobj/lib/petriobj.jar
 
-# Зібрати рушій і прогнати тести (jar → engine/target/spn-engine.jar)
-build:
-    cd engine && mvn -q -B package
+# Тести рушія і моделі
+test *ARGS:
+    uv run --package spn-engine pytest engine {{ARGS}}
+    uv run --package b17-conveyor pytest model {{ARGS}}
 
-# Лише тести рушія
-test:
-    cd engine && mvn -q -B test
+# Серія прогонів: just run --buffers 1,1,1,1,1 --runs 20 --csv analysis/results/b1.csv
+run *ARGS:
+    uv run --package b17-conveyor python -m conveyor run {{ARGS}}
 
-# Запустити рушій з аргументами: just run --n 5 --b 0,0,0,0,10
-run *ARGS: build
-    java -jar engine/target/spn-engine.jar {{ARGS}}
+# Протокол подій: just trace --until 15
+trace *ARGS:
+    uv run --package b17-conveyor python -m conveyor trace {{ARGS}}
+
+# Верифікація: таблиці й протокол подій для записки (docs/report/generated/)
+verify:
+    uv run --package b17-analysis python -m verification.publish
 
 # Мережа розділу 2 проти рушія PetriObjModelPaint і прямої подієвої моделі
 check-net:
-    cd analysis/src && uv run python check_net.py
+    uv run --package b17-analysis python -m verification.petriobj
 
 # Рисунок мережі для записки (draw.io → PDF)
 net-figure:
-    cd analysis/src && uv run python net_diagram.py {{MEDIA}}/petri-net.drawio pdf
+    uv run --package b17-utils python -m petrinet.diagram {{MEDIA}}/petri-net.drawio pdf
     pdftocairo -pdf {{MEDIA}}/petri-net.pdf {{MEDIA}}/petri-net.tmp.pdf && mv {{MEDIA}}/petri-net.tmp.pdf {{MEDIA}}/petri-net.pdf
+
+# Діаграми класів рушія і моделі для розділу 3 (draw.io → PDF)
+uml:
+    uv run --package b17-utils python -m report.uml
 
 # PNML мережі для редактора PetriObjModelPaint: just pnml 5 1,1,1,1,1
 pnml N="5" B="":
-    cd analysis/src && uv run python conveyor_net.py {{N}} {{B}}
+    uv run --package b17-utils python -m petrinet.layout {{N}} {{B}}
+
+# Фрагменти коду для додатків записки (docs/report/generated/listings/)
+listings:
+    uv run --package b17-utils python -m report.listings
