@@ -1,15 +1,9 @@
-"""Рисунок мережі розділу 2 у draw.io з того самого опису, що йде в PNML і рушій.
-
-Мережа будується для n = 3, а третій пристрій підписується як n-й: на рисунку пристрої
-1, 2 і n, між 2-м і n-м — трикрапка.
-"""
-
 import subprocess
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from conveyor_net import build
+from petrinet.layout import build
 
 F = "fontFamily=Times New Roman;fontSize=16;fontColor=#000000;"
 R = 20
@@ -60,7 +54,6 @@ for i in (1, 2, 3):
 
 
 def t_label(name: str) -> tuple[str, str, str, str]:
-    """Назва, параметри (d, а нижче «r, b», якщо вони не типові) і де їх розмістити."""
     i = name.split()[1] if name.split()[1:] and name.split()[1].isdigit() else ""
     if name.startswith("Надходження"):
         return "Надходження", "1/<i>λ</i>", "right", "right2"
@@ -81,7 +74,6 @@ def t_label(name: str) -> tuple[str, str, str, str]:
 
 def main(out: Path) -> None:
     net = build(3, [0, 0, 0])
-    # останній ряд — n-й пристрій — нижче, щоб між ним і другим помістилася трикрапка
     last = {"A3", "B3", "E3", "F3", "N3", "Прийняття 3", "Обробка 3"}
     for x in net.places + net.transitions:
         if x.name in last:

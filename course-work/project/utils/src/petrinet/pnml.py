@@ -1,5 +1,3 @@
-"""Опис мережі Петрі з координатами і запис у PNML формату PetriObjModelPaint."""
-
 from dataclasses import dataclass, field
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -103,7 +101,6 @@ class Net:
 
 
 def label(t: Transition) -> str:
-    # редактор показує під переходом лише затримку і ймовірність, тож пріоритет – у підписі
     return f"{t.name} (p={t.priority})" if t.priority else t.name
 
 

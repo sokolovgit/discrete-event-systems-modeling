@@ -1,0 +1,17 @@
+[project]
+name = "b17-utils"
+version = "0.1.0"
+description = "Курсова B17: PNML для PetriObjModelPaint, рисунок мережі, таблиці для записки"
+requires-python = ">=3.11"
+dependencies = ["spn-engine", "b17-conveyor"]
+
+[tool.uv.sources]
+spn-engine = { workspace = true }
+b17-conveyor = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["petrinet", "report"]
