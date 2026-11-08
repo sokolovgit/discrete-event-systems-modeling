@@ -21,3 +21,6 @@ __pycache__/
 
 # termshot: id вікна й калібрування
 tools/.termshot.json
+
+# draw.io: резервні копії поруч із відкритою діаграмою
+.$*.bkp

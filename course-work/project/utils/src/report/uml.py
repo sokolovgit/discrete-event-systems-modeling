@@ -1,4 +1,5 @@
 import subprocess
+import sys
 from html import escape
 from pathlib import Path
 
@@ -6,7 +7,7 @@ from report.paths import MEDIA
 
 DRAWIO = "/Applications/draw.io.app/Contents/MacOS/draw.io"
 FONT = "fontFamily=Times New Roman;fontSize=12;fontColor=#000000;"
-LINE = 15
+LINE = 14
 
 KIND = {
     "gen": "endArrow=block;endFill=0;endSize=10;",
@@ -133,55 +134,57 @@ class Diagram:
 
 def engine() -> Diagram:
     d = Diagram()
-    d.box("Simulator", 20, 30, 260,
+    d.box("Simulator", 10, 20, 250,
           ["+t: float", "+rng: Random", "-_order: Random",
            "-_calendar: (float, int, Transition, Part)[*]", "-_seq: int"],
           ["+run(until: float)", "-_advance(t: float)", "-_exit_due(): Place[*]",
            "-_exit(tr, part)", "-_enter_all(candidates)", "-_enter(tr)"])  # fmt: skip
-    d.box("Net", 320, 30, 175, None, ["+place(name): Place", "+transition(name): Transition"])
-    d.box("Observer", 525, 30, 165, None,
+    d.box("Net", 380, 20, 240, None, ["+place(name): Place", "+transition(name): Transition"])
+    d.box("Observer", 10, 300, 250, None,
           ["+advance(t0, t1)", "+entered(tr, part, t)", "+exited(tr, part, t)",
            "+released(part, t)"])  # fmt: skip
-    d.box("Tracer", 525, 200, 165, ["+places: Place[*]"], ["+lines()"])
-    d.box("TraceRecord", 525, 330, 165, ["+t: float", "+kind: str", "+transition: str",
-                                         "+part: Part", "+marking: int[*]"])  # fmt: skip
-    d.box("Place", 20, 330, 180,
+    d.box("Tracer", 10, 450, 250, ["+places: Place[*]"], ["+lines()"])
+    d.box("TraceRecord", 10, 590, 250, ["+t: float", "+kind: str", "+transition: str",
+                                        "+part: Part", "+marking: int[*]"])  # fmt: skip
+    d.box("Place", 290, 300, 180,
           ["+name: str", "+count: int", "+typed: bool", "+/consumers: Transition[*]",
            "-_parts: Part[*]"],
           ["+put(part)", "+take(): Part"])  # fmt: skip
-    d.box("Transition", 300, 330, 190,
+    d.box("Transition", 560, 300, 180,
           ["+name: str", "+priority: int", "+active: int", "+releases_part: bool"],
           ["+enabled(): bool"])  # fmt: skip
-    d.box("PartSource", 20, 580, 190, None, ["+__call__(t, rng): Part"], stereo="interface")
-    d.box("Part", 20, 710, 150, ["+t_in: float", "+tau: float"])
-    d.box("Delay", 325, 580, 200, None, ["+sample(part, rng): float"], stereo="interface")
-    d.box("Constant", 230, 710, 120, ["+value: float"])
-    d.box("Exponential", 360, 710, 120, ["+mean: float"])
-    d.box("FromPart", 490, 710, 120)
+    d.box("PartSource", 290, 510, 180, None, ["+__call__(t, rng): Part"], stereo="interface")
+    d.box("Delay", 600, 510, 190, None, ["+sample(part, rng): float"], stereo="interface")
+    d.box("Part", 290, 650, 150, ["+t_in: float", "+tau: float"])
+    d.box("Constant", 460, 650, 100, ["+value: float"])
+    d.box("Exponential", 575, 650, 105, ["+mean: float"])
+    d.box("FromPart", 695, 650, 95)
 
-    d.edge("assoc", [(d.right("Simulator"), 60), (d.left("Net"), 60)], "+net", at=(286, 36))
-    d.edge("assoc", [(125, d.top("Simulator")), (125, 12), (607, 12), (607, d.top("Observer"))],
-           "-_observers 0..*", at=(612, 12))  # fmt: skip
-    d.edge("gen", [(607, d.top("Tracer")), (607, d.bottom("Observer"))])
-    d.edge("comp", [(607, d.bottom("Tracer")), (607, d.top("TraceRecord"))], "+records 0..*",
-           at=(612, d.top("TraceRecord") - 18))  # fmt: skip
-    d.edge("aggr", [(350, d.bottom("Net")), (350, 312), (110, 312), (110, d.top("Place"))],
-           "+places 1..*", at=(115, 313))  # fmt: skip
-    d.edge("aggr", [(420, d.bottom("Net")), (420, d.top("Transition"))], "+transitions 1..*",
-           at=(425, 314))  # fmt: skip
-    d.edge("assoc", [(d.left("Transition"), 365), (d.right("Place"), 365)], "+inputs 1..*",
-           at=(206, 343))  # fmt: skip
-    d.edge("assoc", [(d.left("Transition"), 410), (d.right("Place"), 410)], "+outputs 1..*",
-           at=(206, 388))  # fmt: skip
-    d.edge("assoc", [(420, d.bottom("Transition")), (420, d.top("Delay"))], "+delay",
-           at=(425, d.top("Delay") - 18))  # fmt: skip
-    d.edge("assoc", [(310, d.bottom("Transition")), (310, 610), (d.right("PartSource"), 610)],
-           "+source 0..1", at=(216, 592))  # fmt: skip
-    d.edge("dep", [(95, d.bottom("PartSource")), (95, d.top("Part"))], "«create»")
-    trunk = d.bottom("Delay") + 22
+    d.edge("assoc", [(d.right("Simulator"), 60), (d.left("Net"), 60)], "+net", at=(300, 40))
+    d.edge("assoc", [(135, d.bottom("Simulator")), (135, d.top("Observer"))],
+           "-_observers 0..*", at=(140, d.top("Observer") - 24))  # fmt: skip
+    d.edge("gen", [(135, d.top("Tracer")), (135, d.bottom("Observer"))])
+    d.edge("comp", [(135, d.bottom("Tracer")), (135, d.top("TraceRecord"))], "+records 0..*",
+           at=(140, d.top("TraceRecord") - 24))  # fmt: skip
+    d.edge("aggr", [(425, d.bottom("Net")), (425, d.top("Place"))], "+places 1..*",
+           at=(430, d.top("Place") - 24))  # fmt: skip
+    d.edge("aggr", [(590, d.bottom("Net")), (590, d.top("Transition"))], "+transitions 1..*",
+           at=(595, d.top("Transition") - 24))  # fmt: skip
+    d.edge("assoc", [(d.left("Transition"), 345), (d.right("Place"), 345)], "+inputs 1..*",
+           at=(475, 325))  # fmt: skip
+    d.edge("assoc", [(d.left("Transition"), 390), (d.right("Place"), 390)], "+outputs 1..*",
+           at=(475, 370))  # fmt: skip
+    d.edge("assoc", [(690, d.bottom("Transition")), (690, d.top("Delay"))], "+delay",
+           at=(695, d.top("Delay") - 24))  # fmt: skip
+    src_y = d.top("PartSource") + 40
+    d.edge("assoc", [(575, d.bottom("Transition")), (575, src_y), (d.right("PartSource"), src_y)],
+           "+source 0..1", at=(478, src_y - 22))  # fmt: skip
+    d.edge("dep", [(365, d.bottom("PartSource")), (365, d.top("Part"))], "«create»",
+           at=(370, d.top("Part") - 24))  # fmt: skip
+    trunk = d.bottom("Delay") + 25
     for name in ("Constant", "Exponential", "FromPart"):
-        cx = d.left(name) + 60
-        d.edge("real", [(cx, d.top(name)), (cx, trunk), (410, trunk), (410, d.bottom("Delay"))])
+        cx = (d.left(name) + d.right(name)) / 2
+        d.edge("real", [(cx, d.top(name)), (cx, trunk), (695, trunk), (695, d.bottom("Delay"))])
     return d
 
 
@@ -251,8 +254,10 @@ def export(path: Path) -> None:
 
 
 if __name__ == "__main__":
-    for name, diagram in (("classes-spn", engine()), ("classes-conveyor", model())):
+    force = "--force" in sys.argv
+    for name, build in (("classes-spn", engine), ("classes-conveyor", model)):
         path = MEDIA / f"{name}.drawio"
-        diagram.write(path)
+        if force or not path.exists():
+            build().write(path)
         export(path)
         print(path.with_suffix(".pdf"))
