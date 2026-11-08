@@ -17,8 +17,7 @@
 \algrenewcommand\alglinenumber[1]{\small #1}
 \AtBeginEnvironment{algorithmic}{\setstretch{1.1}}
 % Фрагменти коду в тексті -- 12 пт (посібник, с. 97), лістинги в додатках -- 8 пт.
-% \setstretch першим: він повторно вмикає поточний розмір шрифту і скасував би \fontsize
-% (у стилі kpicode класу саме так, і код виходить 14 пт).
+% \setstretch першим: він повторно вмикає поточний розмір шрифту і скасував би \fontsize.
 \lstdefinestyle{fragment}{style=kpicode, language=Python,
   basicstyle=\setstretch{1}\ttfamily\fontsize{12}{14}\selectfont}
 % Лістинги додатків -- fvextra: listings під XeLaTeX переставляє розділові знаки біля кирилиці.
@@ -29,6 +28,8 @@
     breaklines=true, breakanywhere=true]{generated/#3}}
 % Числа з прогонів верифікації (just verify).
 \input{generated/verify-numbers}
+% Числа з прогонів експериментів (just experiments).
+\input{generated/exp-numbers}
 \kpiset{
   title         = {Імітаційна модель конвеєрної системи з п'ятьма обслуговуючими пристроями
                    на основі формального опису стохастичною мережею Петрі},
