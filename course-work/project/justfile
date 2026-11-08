@@ -34,6 +34,10 @@ verify:
 experiments: && listings
     uv run --package b17-analysis python -m experiments.publish
 
+# Пробний запуск пропозицій розділу 5
+proposals:
+    uv run --package b17-analysis python -m experiments.proposals
+
 # Мережа розділу 2 проти рушія PetriObjModelPaint і прямої подієвої моделі
 check-net:
     uv run --package b17-analysis python -m verification.petriobj
