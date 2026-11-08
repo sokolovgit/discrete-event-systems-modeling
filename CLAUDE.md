@@ -59,7 +59,7 @@ pyproject.toml, uv.lock, ruff.toml, justfile, .zed/ — інструментар
 | `kb/formulas.md` | формульник з посиланнями на сторінки-джерела |
 | `kb/glossary.md` | терміни та означення |
 | `kb/algorithms.md` | алгоритми імітації та аналізу як псевдокод |
-| `kb/source-errors.md` | **59 помилок у слайдах, підручнику і практикумах** — див. нижче |
+| `kb/source-errors.md` | **63 помилки у слайдах, підручниках і практикумах** — див. нижче |
 | `kb/reference/simulation-oop-design.md` | **еталонний ООП-алгоритм імітації — практикуми 2–4** |
 | `kb/reference/petriobj-library.md` | API `PetriObj` — для практикуму 7 |
 | `kb/reference/information-arc.md` | інформаційна дуга: правила й де застосовується |
