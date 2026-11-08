@@ -30,6 +30,10 @@ trace *ARGS:
 verify:
     uv run --package b17-analysis python -m verification.publish
 
+# Експериментальне дослідження: таблиці й графіки розділу 4 (docs/report/generated/)
+experiments: && listings
+    uv run --package b17-analysis python -m experiments.publish
+
 # Мережа розділу 2 проти рушія PetriObjModelPaint і прямої подієвої моделі
 check-net:
     uv run --package b17-analysis python -m verification.petriobj

@@ -21,6 +21,20 @@ APPENDICES = {
          "analysis/src/verification/verify.py", ["Variant", "VARIANTS", "check"]),
         ("Незалежна подієва модель конвеєра",
          "analysis/src/verification/des.py", ["run"]),
+        ("Тривалість експерименту за пробними траєкторіями",
+         "analysis/src/experiments/experiments.py", ["_trajectory", "duration"]),
+        ("Перехідний період за середніми у вікнах",
+         "analysis/src/experiments/experiments.py", ["windowed", "transient"]),
+        ("Базова серія, автокореляція і частки за кількістю повернень",
+         "analysis/src/experiments/experiments.py", ["base_runs", "_acf", "cycle_shares"]),
+        (r"Перевірка гіпотези про закон розподілу за критерієм $\chi^2$",
+         "analysis/src/experiments/experiments.py", ["chi2_test", "_merge"]),
+        ("Серія прогонів, дисперсійний аналіз і різниця на однакових зернах",
+         "analysis/src/experiments/experiments.py", ["series", "anova", "difference"]),
+        ("Перебір розміщень буферів з відсіюванням",
+         "analysis/src/experiments/experiments.py", ["placements", "screen", "shortlist"]),
+        ("Складові середнього часу перебування",
+         "analysis/src/experiments/experiments.py", ["decomposition"]),
     ],
 }  # fmt: skip
 
@@ -41,7 +55,8 @@ def extract(path: Path, names: list[str]) -> str:
     for name in names:
         node = nodes[name]
         first = min([node.lineno] + [d.lineno for d in getattr(node, "decorator_list", [])])
-        parts.append("\n".join(lines[first - 1 : node.end_lineno]))
+        fragment = "\n".join(lines[first - 1 : node.end_lineno])
+        parts.append(fragment.replace("  # fmt: skip", ""))
     return "\n\n\n".join(parts) + "\n"
 
 
