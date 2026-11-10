@@ -24,7 +24,7 @@ CASES = [
     ("λ = 0,2", 5, [0] * 5, 0.2, 1.0),
 ]
 T = 60000.0
-REPS = 3
+REPS = 20
 
 
 def petriobj(path: Path) -> list[dict]:
@@ -72,8 +72,13 @@ def main() -> None:
         build(n, b, lam, t_ob).write(path)
         runs = pd.DataFrame([metrics(r, n, lam) for r in petriobj(path)])
         rows.append({"case": name, "model": "petriobj", **runs.mean().to_dict()})
-        d = des_run(lam, t_ob, n=n, b=b, T=T, warm=T / 10, seed=7)
-        rows.append({"case": name, "model": "des", **{k: d[k] for k in ("Q", "W", "R", "K")}})
+        des = pd.DataFrame(
+            [
+                des_run(lam, t_ob, n=n, b=b, T=T + T / 10, warm=T / 10, seed=s)
+                for s in range(1, REPS + 1)
+            ]
+        )
+        rows.append({"case": name, "model": "des", **des[["Q", "W", "R", "K"]].mean().to_dict()})
         print(pd.DataFrame(rows[-2:]).to_string(index=False), flush=True)
     pd.DataFrame(rows).to_csv(OUT / "check.csv", index=False)
 
