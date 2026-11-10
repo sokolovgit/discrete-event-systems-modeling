@@ -15,6 +15,9 @@
 | **[reference/petri-formalization.md](reference/petri-formalization.md)** | **практикум 5**: формалізація мережею Петрі – типові фрагменти, конфлікти, інформаційні дуги, шаблони до задач |
 | **[source-errors.md](source-errors.md)** | помилки у слайдах — щоб не відтворити їх у роботі |
 | **[coursework/README.md](coursework/README.md)** | **курсова робота**: 64 завдання, рівні складності, вибір формалізму, дедлайн |
+| **[coursework/lecturer-requirements.md](coursework/lecturer-requirements.md)** | **що лекторка вимагає усно** (з записів лекцій) + бали силабусу 2026 + чек-лист B17 |
+| **[exam.md](exam.md)** | **МКР, екзамен, СКР**: оцінювання, «що точно буде», як не втрачати бали, 42 питання → де готуватися |
+| **[lectures/README.md](lectures/README.md)** | 25 записів лекцій 2023–2026: витяги з таймкодами + сирі транскрипти |
 
 ## Курсова робота
 
@@ -25,6 +28,7 @@
 | [coursework/variants-b.md](coursework/variants-b.md) | повні тексти B1–B25 (оцінка ≤ 94)                           |
 | [coursework/variants-a.md](coursework/variants-a.md) | повні тексти A1–A31 (оцінка ≤ 100)                          |
 | [coursework/variants.json](coursework/variants.json) | ті самі 64 завдання машиночитно                             |
+| [coursework/lecturer-requirements.md](coursework/lecturer-requirements.md) | усні вимоги лекторки за розділами записки, верифікація, експерименти, захист |
 
 ## Довідники
 
@@ -34,6 +38,7 @@
 | [reference/petriobj-library.md](reference/petriobj-library.md) | API бібліотеки `PetriObj` — **для практикуму 7** |
 | [reference/petrisim-api.md](reference/petrisim-api.md) | клас `PetriSim` детально |
 | [reference/information-arc.md](reference/information-arc.md) | інформаційна дуга: означення, правила, застосування |
+| [reference/spn-notation.md](reference/spn-notation.md) | **нотація діаграм стохастичної мережі Петрі** — як малювати позиції, дуги, переходи (d, «r, b») за посібником до курсової; розбіжності зі слайдами |
 | [reference/factorial-experiment.md](reference/factorial-experiment.md) | факторний експеримент + таблиці Кочрена і Стьюдента |
 | [reference/qn-benchmark.md](reference/qn-benchmark.md) | **еталонна мережа СМО з аналітичним розв'язком** — для перевірки власної реалізації |
 | [reference/qs-universal-algorithm.md](reference/qs-universal-algorithm.md) | **універсальний алгоритм імітації мережі МО** — практикум 3: маршрути, блокування, типи вимог, статистика, генератор Ерланга |
@@ -81,6 +86,16 @@
 > Теми **1.3 і 1.4** — виняток: їхні презентації складаються з тексту й лістингів,
 > а не з формул і діаграм, тому текстовий шар у них **чистий**. Конспекти звірені
 > із зображеннями лише там, де на слайді формула або схема.
+
+## Записи лекцій
+
+[`lectures/`](lectures/README.md) — що лекторка сказала **усно**, по файлу на запис (2023–2026):
+вимоги до курсової, «буде на екзамені», усні виправлення слайдів, пояснення, яких немає на слайдах.
+Таймкоди ведуть у сирі ASR-транскрипти [`lectures/transcripts/`](lectures/transcripts/).
+Зведення — [coursework/lecturer-requirements.md](coursework/lecturer-requirements.md) і [exam.md](exam.md).
+
+> Транскрипти — автоматичне розпізнавання мови; витяги звірені з транскриптом, не з відео.
+> Записи 2023–2025 — минулі потоки, організаційні правила звіряти із силабусом 2026.
 
 ## Формат сторінки
 
