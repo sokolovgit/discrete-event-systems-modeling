@@ -8,6 +8,8 @@ class Place:
         self.typed = typed
         self.consumers: tuple[Transition, ...] = ()
         self._parts: deque[Part] | None = deque(parts) if typed else None
+        if tokens < 0:
+            raise ValueError(f"від'ємне маркування позиції {name}: {tokens}")
         self.count = len(self._parts) if self._parts is not None else tokens
 
     @property
@@ -20,6 +22,8 @@ class Place:
         self.count += 1
 
     def take(self) -> Part | None:
+        if self.count == 0:
+            raise ValueError(f"маркування позиції {self.name} стало б від'ємним")
         self.count -= 1
         return self._parts.popleft() if self._parts is not None else None
 
@@ -62,10 +66,30 @@ class Transition:
         self.releases_part = carries_part and not any(p.typed for p in self.outputs)
 
     def enabled(self) -> bool:
-        for p in self.inputs:  # noqa: SIM110
+        for p in self.inputs:
             if p.count == 0:
                 return False
         return True
 
     def __repr__(self) -> str:
         return f"Transition({self.name!r})"
+
+
+class Net:
+    __slots__ = ("_places", "_transitions", "places", "transitions")
+
+    def __init__(self, places: Sequence[Place], transitions: Sequence[Transition]) -> None:
+        self.places = tuple(places)
+        self.transitions = tuple(transitions)
+        self._places = {p.name: p for p in self.places}
+        self._transitions = {tr.name: tr for tr in self.transitions}
+        for i, tr in enumerate(self.transitions):
+            tr.index = i
+        for p in self.places:
+            p.consumers = tuple(tr for tr in self.transitions if p in tr.inputs)
+
+    def place(self, name: str) -> Place:
+        return self._places[name]
+
+    def transition(self, name: str) -> Transition:
+        return self._transitions[name]

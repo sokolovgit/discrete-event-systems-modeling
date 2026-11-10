@@ -1,3 +1,16 @@
+SIMULTANEITY = 1e-9
+
+
+_Event: TypeAlias = tuple[float, int, Transition, Part | None]
+
+
+_by_index = attrgetter("index")
+
+
+def _by_entry(event: _Event) -> int:
+    return event[1]
+
+
 def _by_priority(transitions: Iterable[Transition]) -> list[list[Transition]]:
     groups: dict[int, list[Transition]] = {}
     for tr in sorted(transitions, key=_by_index):
@@ -76,6 +89,8 @@ class Simulator:
             if taken is not None:
                 part = taken
         delay = tr.delay.sample(part, self.rng)
+        if delay < 0:
+            raise ValueError(f"від'ємна затримка переходу {tr.name}: {delay}")
         self._seq += 1
         heapq.heappush(self._calendar, (self.t + delay, self._seq, tr, part))
         tr.active += 1

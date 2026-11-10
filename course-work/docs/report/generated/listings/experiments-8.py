@@ -1,32 +1,12 @@
-def placements(total: int = TOTAL_BUFFER, n: int = 5) -> list[tuple[int, ...]]:
-    result = []
-    for cuts in combinations(range(total + n - 1), n - 1):
-        bounds = (-1, *cuts, total + n - 1)
-        result.append(tuple(bounds[i + 1] - bounds[i] - 1 for i in range(n)))
-    return result
-
-
-def screen() -> pd.DataFrame:
-    tasks = [
-        Run(ConveyorParams(buffers=b), SEED + k, WARMUP, DURATION)
-        for b in placements()
-        for k in range(SCREEN_RUNS)
-    ]
-    results = run_all(tasks)
-    return pd.DataFrame(
-        {"buffers": ",".join(map(str, run.params.buffers)), "seed": run.seed,
-         "W": r.sojourn_mean, "R": r.returns_mean, "Q": r.throughput}
-        for run, r in zip(tasks, results, strict=True)
-    )
-
-
-def shortlist(screened: pd.DataFrame) -> pd.DataFrame:
-    table = screened.pivot(index="seed", columns="buffers", values="W")
-    best = table.mean().idxmin()
-    d = table.sub(table[best], axis=0)
-    summary = pd.DataFrame(
-        {"W": table.mean(), "d": d.mean(), "se": d.std(ddof=1) / np.sqrt(len(table))}
-    )
-    limit = stats.t.ppf(1 - SCREEN_ALPHA, len(table) - 1)
-    summary["kept"] = summary.d <= limit * summary.se
-    return summary.sort_values("W")
+def decomposition(dev: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    for (n, b), g in dev.groupby(["n", "b"]):
+        params = ConveyorParams.uniform(int(n), int(b))
+        if overloaded(params):
+            continue
+        wait = sum(g[f"queue_mean_{i}"] for i in range(1, params.n + 1)) / params.lam
+        back = g.returns_mean * params.t_ret
+        rows.append({"n": n, "b": b, "W": g.sojourn_mean.mean(), "wait": wait.mean(),
+                     "back": back.mean(),
+                     "move": (g.sojourn_mean - params.t_ob - back - wait).mean()})
+    return pd.DataFrame(rows)

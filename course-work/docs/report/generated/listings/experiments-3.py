@@ -1,19 +1,16 @@
-def _trajectory(task: tuple[str, int]) -> pd.DataFrame:
-    name, seed = task
-    params = PILOT[name]
-    until = OVER_UNTIL if overloaded(params) else PILOT_UNTIL
-    model = build(params)
-    log = Released()
-    Simulator(model.net, seed=seed, observers=[log]).run(until)
-    t, w = np.array(log.t), np.cumsum(log.w)
-    grid = np.arange(PILOT_STEP, until + PILOT_STEP / 2, PILOT_STEP)
-    k = np.searchsorted(t, grid, side="right")
-    return pd.DataFrame({"config": name, "seed": seed, "t": grid, "W": w[k - 1] / k, "Q": k / grid})
+def windowed(traj: pd.DataFrame, response: str) -> pd.Series:
+    frames = []
+    for _, g in traj.sort_values("t").groupby("seed"):
+        g = g[g.t % WINDOW == 0]
+        k = np.concatenate([[0.0], (g.Q * g.t).to_numpy()])
+        total = np.concatenate([[0.0], (g.W * g.Q * g.t).to_numpy()])
+        values = np.diff(total) / np.diff(k) if response == "W" else np.diff(k) / WINDOW
+        frames.append(pd.Series(values, index=g.t.to_numpy() - WINDOW))
+    return pd.concat(frames, axis=1).mean(axis=1)
 
 
-def duration(traj: pd.DataFrame, response: str) -> float:
-    table = traj.pivot(index="t", columns="seed", values=response)
-    eps = EPS_REL * table.iloc[-1].mean()
-    spread = table.max(axis=1) - table.min(axis=1)
-    late = spread[::-1].cummax()[::-1] < eps
-    return float(late.idxmax()) if late.any() else float("nan")
+def transient(means: pd.Series) -> float:
+    steady = means[means.index >= means.index.max() / 2].mean()
+    early = means[means.index < OVER_UNTIL]
+    inside = ((early - steady).abs() < EPS_REL * steady)[::-1].cummin()[::-1]
+    return float(inside.idxmax()) if inside.any() else float("nan")

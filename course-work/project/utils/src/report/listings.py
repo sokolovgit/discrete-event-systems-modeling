@@ -1,26 +1,38 @@
 import ast
+import re
 from pathlib import Path
 
 from report.paths import GENERATED, PROJECT
 
 OUT = GENERATED / "listings"
+_PRAGMA = re.compile(r"  # (fmt: skip|noqa[^\n]*)$", re.MULTILINE)
 
 APPENDICES = {
     "simulation": [
         ("Просування часу і зміна стану мережі за алгоритмами 3.1 і 3.2",
-         "engine/src/spn/simulator.py", ["_by_priority", "Simulator"]),
-        ("Позиція і перехід мережі Петрі",
-         "engine/src/spn/net.py", ["Place", "Transition"]),
+         "engine/src/spn/simulator.py",
+         ["SIMULTANEITY", "_Event", "_by_index", "_by_entry", "_by_priority", "Simulator"]),
+        ("Позиція, перехід і мережа Петрі",
+         "engine/src/spn/net.py", ["Place", "Transition", "Net"]),
+        ("Маркер-деталь і джерело деталей",
+         "engine/src/spn/part.py", ["Part", "PartSource"]),
+        ("Затримки переходів",
+         "engine/src/spn/delay.py",
+         ["exponential", "Delay", "Constant", "Exponential", "FromPart"]),
+        ("Спостерігач подій і протокол подій",
+         "engine/src/spn/observers.py", ["Observer", "TraceRecord", "Tracer"]),
+        ("Параметри конвеєра",
+         "model/src/conveyor/params.py", ["ConveyorParams"]),
         ("Генерація деталей і побудова мережі конвеєра",
-         "model/src/conveyor/net.py", ["NewPart", "build"]),
+         "model/src/conveyor/net.py", ["NewPart", "ConveyorNet", "build"]),
         ("Збір статистики вихідних змінних",
-         "model/src/conveyor/stats.py", ["ConveyorStats"]),
+         "model/src/conveyor/stats.py", ["ConveyorResult", "ConveyorStats"]),
+        ("Прогін і серія прогонів",
+         "model/src/conveyor/run.py", ["simulate", "Run", "replications", "run_all", "_execute"]),
     ],
     "experiments": [
         ("Варіанти верифікації та перевірка результатів",
          "analysis/src/verification/verify.py", ["Variant", "VARIANTS", "check"]),
-        ("Незалежна подієва модель конвеєра",
-         "analysis/src/verification/des.py", ["run"]),
         ("Тривалість експерименту за пробними траєкторіями",
          "analysis/src/experiments/experiments.py", ["_trajectory", "duration"]),
         ("Перехідний період за середніми у вікнах",
@@ -44,6 +56,8 @@ def _name(node: ast.stmt) -> str | None:
         return node.name
     if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name):
         return node.targets[0].id
+    if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+        return node.target.id
     return None
 
 
@@ -56,12 +70,14 @@ def extract(path: Path, names: list[str]) -> str:
         node = nodes[name]
         first = min([node.lineno] + [d.lineno for d in getattr(node, "decorator_list", [])])
         fragment = "\n".join(lines[first - 1 : node.end_lineno])
-        parts.append(fragment.replace("  # fmt: skip", ""))
+        parts.append(_PRAGMA.sub("", fragment))
     return "\n\n\n".join(parts) + "\n"
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    for old in OUT.glob("*.py"):
+        old.unlink()
     for appendix, fragments in APPENDICES.items():
         tex = ["% Згенеровано report.listings — не редагувати вручну."]
         for k, (title, file, names) in enumerate(fragments, 1):

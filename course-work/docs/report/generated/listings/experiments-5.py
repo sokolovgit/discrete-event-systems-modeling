@@ -1,23 +1,26 @@
-def base_runs() -> tuple[pd.DataFrame, np.ndarray, pd.Series]:
-    results = run_all(
-        replications(
-            BASE, runs=RUNS, warmup=WARMUP, duration=DURATION, seed=SEED, keep_sojourn=True
-        )
-    )
-    frame = pd.DataFrame([r.row() for r in results])
-    sample = np.concatenate([np.array(r.sojourn)[SAMPLE_STEP - 1 :: SAMPLE_STEP] for r in results])
-    acf = pd.Series(
-        {lag: np.mean([_acf(np.array(r.sojourn), lag) for r in results]) for lag in LAGS}
-    )
-    return frame, sample, acf
+def chi2_test(sample: np.ndarray, law: str) -> dict:
+    dist, fixed = LAWS[law]
+    params = dist.fit(sample, **fixed)
+    counts, edges = np.histogram(sample, bins=BINS, range=(sample.min(), sample.max()))
+    cdf = dist.cdf(edges, *params)
+    cdf[0], cdf[-1] = 0.0, 1.0
+    observed, expected = _merge(counts, np.diff(cdf) * len(sample))
+    free = len(params) - len(fixed)
+    df = len(observed) - 1 - free
+    chi2 = float(((observed - expected) ** 2 / expected).sum())
+    critical = float(stats.chi2.ppf(1 - ALPHA, df))
+    return {"law": law, "params": params, "bins": len(observed), "df": df, "chi2": chi2,
+            "critical": critical, "accepted": chi2 <= critical}
 
 
-def _acf(w: np.ndarray, lag: int) -> float:
-    d = w - w.mean()
-    return float((d[:-lag] * d[lag:]).mean() / (d * d).mean())
-
-
-def cycle_shares(sample: np.ndarray, params: ConveyorParams = BASE, groups: int = 4) -> pd.Series:
-    cycle = (params.n - 1) * params.t_move + params.t_ret
-    index = np.minimum(sample // cycle, groups).astype(int)
-    return pd.Series(np.bincount(index, minlength=groups + 1) / len(sample))
+def _merge(observed: np.ndarray, expected: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    obs, exp = list(map(float, observed)), list(expected)
+    while len(obs) > 1:
+        sparse = [i for i in range(len(obs)) if obs[i] < MIN_COUNT or exp[i] < MIN_COUNT]
+        if not sparse:
+            break
+        i = sparse[0]
+        j = i + 1 if i + 1 < len(obs) else i - 1
+        obs[min(i, j)] += obs.pop(max(i, j))
+        exp[min(i, j)] += exp.pop(max(i, j))
+    return np.array(obs), np.array(exp)

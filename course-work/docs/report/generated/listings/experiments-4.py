@@ -1,16 +1,29 @@
-def windowed(traj: pd.DataFrame, response: str) -> pd.Series:
-    frames = []
-    for _, g in traj.sort_values("t").groupby("seed"):
-        g = g[g.t % WINDOW == 0]
-        k = np.concatenate([[0.0], (g.Q * g.t).to_numpy()])
-        total = np.concatenate([[0.0], (g.W * g.Q * g.t).to_numpy()])
-        values = np.diff(total) / np.diff(k) if response == "W" else np.diff(k) / WINDOW
-        frames.append(pd.Series(values, index=g.t.to_numpy() - WINDOW))
-    return pd.concat(frames, axis=1).mean(axis=1)
+def base_runs() -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
+    results = run_all(
+        replications(
+            BASE, runs=RUNS, warmup=WARMUP, duration=DURATION, seed=SEED, keep_sojourn=True
+        )
+    )
+    frame = pd.DataFrame([r.row() for r in results])
+    picked = slice(SAMPLE_STEP - 1, None, SAMPLE_STEP)
+    sample = pd.concat(
+        pd.DataFrame({"run": k, "W": np.array(r.sojourn)[picked], "D": _shift(r)[picked]})
+        for k, r in enumerate(results)
+    )
+    acf = pd.Series(
+        {lag: np.mean([_acf(np.array(r.sojourn), lag) for r in results]) for lag in LAGS}
+    )
+    shifts = pd.Series(np.concatenate([_shift(r) for r in results[: RUNS // 2]]))
+    weights = shifts.value_counts(normalize=True).sort_index()
+    return frame, sample, acf, weights
 
 
-def transient(means: pd.Series) -> float:
-    steady = means[means.index >= means.index.max() / 2].mean()
-    early = means[means.index < OVER_UNTIL]
-    inside = ((early - steady).abs() < EPS_REL * steady)[::-1].cummin()[::-1]
-    return float(inside.idxmax()) if inside.any() else float("nan")
+def _acf(w: np.ndarray, lag: int) -> float:
+    d = w - w.mean()
+    return float((d[:-lag] * d[lag:]).mean() / (d * d).mean())
+
+
+def cycle_shares(sample: np.ndarray, params: ConveyorParams = BASE, groups: int = 4) -> pd.Series:
+    cycle = (params.n - 1) * params.t_move + params.t_ret
+    index = np.minimum(sample // cycle, groups).astype(int)
+    return pd.Series(np.bincount(index, minlength=groups + 1) / len(sample))
