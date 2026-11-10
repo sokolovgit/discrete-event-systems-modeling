@@ -97,6 +97,8 @@ class Simulator:
             if taken is not None:
                 part = taken
         delay = tr.delay.sample(part, self.rng)
+        if delay < 0:
+            raise ValueError(f"від'ємна затримка переходу {tr.name}: {delay}")
         self._seq += 1
         heapq.heappush(self._calendar, (self.t + delay, self._seq, tr, part))
         tr.active += 1

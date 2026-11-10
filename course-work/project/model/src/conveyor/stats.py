@@ -21,11 +21,12 @@ class ConveyorResult:
     returns_mean: float
     in_system_mean: float
     sojourn: tuple[float, ...] = ()
+    tau: tuple[float, ...] = ()
 
     def row(self) -> dict[str, float]:
         row: dict[str, float] = {}
         for name, value in asdict(self).items():
-            if name == "sojourn":
+            if name in ("sojourn", "tau"):
                 continue
             if isinstance(value, tuple):
                 start = 0 if name == "busy_share" else 1
@@ -54,6 +55,7 @@ class ConveyorStats(Observer):
         self._w_sum = 0.0
         self._w_sq_sum = 0.0
         self._sojourn: list[float] = []
+        self._tau: list[float] = []
 
     def advance(self, t0: float, t1: float) -> None:
         lo = max(t0, self._warmup)
@@ -87,6 +89,7 @@ class ConveyorStats(Observer):
         self._w_sq_sum += w * w
         if self._keep:
             self._sojourn.append(w)
+            self._tau.append(part.tau)
 
     def result(self) -> ConveyorResult:
         t, n = self._observed, self._completed
@@ -109,4 +112,5 @@ class ConveyorStats(Observer):
             returns_mean=self._returns / n if n else math.nan,
             in_system_mean=self._in_system_area / t,
             sojourn=tuple(self._sojourn),
+            tau=tuple(self._tau),
         )

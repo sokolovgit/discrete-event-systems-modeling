@@ -134,6 +134,7 @@ def test_sojourn_samples_kept_on_request() -> None:
         lambda: ConveyorParams(lam=0.0),
         lambda: ConveyorParams(t_ob=-1.0),
         lambda: ConveyorParams(t_ret=-5.0),
+        lambda: ConveyorParams(service="uniform"),
     ],
 )
 def test_invalid_params_rejected(make: Callable[[], ConveyorParams]) -> None:
@@ -159,3 +160,10 @@ def test_large_configuration_keeps_invariants_and_parts() -> None:
     Simulator(model.net, seed=12, observers=[checker, log]).run(2_000.0)
     assert checker.intervals > 20_000
     assert len(log.created) == log.left + parts_in_system(model)
+
+
+def test_deterministic_service_light_load_gives_exact_sojourn() -> None:
+    r = simulate(ConveyorParams(lam=0.05, service="det"), warmup=100.0, duration=5_000.0, seed=1)
+    assert r.sojourn_mean == pytest.approx(1.0)
+    assert r.sojourn_std == pytest.approx(0.0, abs=1e-9)
+    assert r.returns_mean == 0

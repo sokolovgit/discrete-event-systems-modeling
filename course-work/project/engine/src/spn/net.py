@@ -15,6 +15,8 @@ class Place:
         self.typed = typed
         self.consumers: tuple[Transition, ...] = ()
         self._parts: deque[Part] | None = deque(parts) if typed else None
+        if tokens < 0:
+            raise ValueError(f"від'ємне маркування позиції {name}: {tokens}")
         self.count = len(self._parts) if self._parts is not None else tokens
 
     @property
@@ -27,6 +29,8 @@ class Place:
         self.count += 1
 
     def take(self) -> Part | None:
+        if self.count == 0:
+            raise ValueError(f"маркування позиції {self.name} стало б від'ємним")
         self.count -= 1
         return self._parts.popleft() if self._parts is not None else None
 

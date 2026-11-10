@@ -11,9 +11,11 @@ PRIORITY_ACCEPT = 1
 @dataclass(frozen=True, slots=True)
 class NewPart:
     t_ob: float
+    deterministic: bool = False
 
     def __call__(self, t: float, rng: Random) -> Part:
-        return Part(t_in=t, tau=exponential(self.t_ob, rng))
+        tau = self.t_ob if self.deterministic else exponential(self.t_ob, rng)
+        return Part(t_in=t, tau=tau)
 
 
 @dataclass(frozen=True, slots=True)
@@ -45,7 +47,11 @@ def build(params: ConveyorParams) -> ConveyorNet:
     returns = Place("R")
 
     arrive = Transition(
-        "Надходження", [gen], [gen, belt[0]], Constant(1 / params.lam), source=NewPart(params.t_ob)
+        "Надходження",
+        [gen],
+        [gen, belt[0]],
+        Constant(1 / params.lam),
+        source=NewPart(params.t_ob, params.service == "det"),
     )
     to_belt = Transition("На стрічку", [belt[0]], [belt[1]], Constant(0.0))
     accept = tuple(

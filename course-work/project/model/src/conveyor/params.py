@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Literal
 
 
 @dataclass(frozen=True, slots=True)
@@ -8,6 +9,7 @@ class ConveyorParams:
     t_ob: float = 1.0
     t_move: float = 1.0
     t_ret: float = 5.0
+    service: Literal["exp", "det"] = "exp"
 
     def __post_init__(self) -> None:
         if (
@@ -16,6 +18,7 @@ class ConveyorParams:
             or self.lam <= 0
             or self.t_ob <= 0
             or min(self.t_move, self.t_ret) < 0
+            or self.service not in ("exp", "det")
         ):
             raise ValueError(f"некоректні параметри конвеєра: {self}")
 
@@ -24,5 +27,5 @@ class ConveyorParams:
         return len(self.buffers)
 
     @classmethod
-    def uniform(cls, n: int, buffer: int = 0, **kwargs: float) -> "ConveyorParams":
+    def uniform(cls, n: int, buffer: int = 0, **kwargs: float | str) -> "ConveyorParams":
         return cls(buffers=(buffer,) * n, **kwargs)

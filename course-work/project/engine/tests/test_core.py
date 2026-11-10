@@ -192,3 +192,17 @@ def test_parts_leaving_together_keep_their_order(seed: int) -> None:
     move = Transition("move", [a], [b], Constant(1.0))
     Simulator(Net([a, b], [move]), seed=seed).run(2.0)
     assert b.parts == tuple(parts)
+
+
+def test_negative_marking_rejected() -> None:
+    with pytest.raises(ValueError):
+        Place("P", -1)
+    with pytest.raises(ValueError):
+        Place("P").take()
+
+
+def test_negative_delay_stops_simulation() -> None:
+    a, b = Place("A", typed=True, parts=[Part(t_in=0.0, tau=-1.0)]), Place("B", typed=True)
+    move = Transition("move", [a], [b], FromPart())
+    with pytest.raises(ValueError):
+        Simulator(Net([a, b], [move]), seed=1).run(1.0)
