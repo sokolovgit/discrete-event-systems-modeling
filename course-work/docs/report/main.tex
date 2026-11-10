@@ -40,15 +40,18 @@
   course        = {IV},
   gender        = {m},
   student       = {Соколов Олександр Вячеславович},
-  advisor       = {асистент Коринецький Д.~С.},
+  advisor       = {асистент Коринецький Дмитро Сергійович},
   year          = {2026},
 }
 % Поля курсової -- 20 мм з усіх боків (посібник ModSimKR, розд. 4.5), а не 30 мм зліва, як у дипломі.
 \geometry{left=20mm}
+\setlength{\headwidth}{\textwidth}
+% Посібник (с. 96): переноси слів не використовуються.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
 % Комірки таблиць -- по лівому краю і без переносів посеред слова.
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{#1}}
-% Переноси подвоєних приголосних, які мовний модуль розбиває неправильно.
-\hyphenation{зна-чен-ня-ми зна-чен-ня мо-дел-лю ма-сив-ні}
 % Числа для анотації -- з попереднього прогону цього ж документа.
 \kpiloadstats{self}{build/main.kpistats}
 
