@@ -14,6 +14,8 @@ ORDER = [
     ("ref-factorial", "kb/reference/factorial-experiment.md"),
     ("ref-benchmark", "kb/reference/qn-benchmark.md"),
     ("coursework", "kb/coursework/README.md"),
+    ("coursework-oral", "kb/coursework/lecturer-requirements.md"),
+    ("exam", "kb/exam.md"),
     ("errors", "kb/source-errors.md"),
 ]
 ASSEMBLED = {p: a for a, p in ORDER}
@@ -26,6 +28,9 @@ def fix_links(s, srcdir):
 
     def repl(m):
         text, url = m.group(1), m.group(2)
+        angled = url.startswith("<") and url.endswith(">")
+        if angled:
+            url = url[1:-1]
         base, _, frag = url.partition("#")
         if url.startswith(("http", "#")):
             return m.group(0)
@@ -33,7 +38,8 @@ def fix_links(s, srcdir):
         if root in ASSEMBLED:  # крос-посилання між зібраними файлами
             return f"[{text}](#{ASSEMBLED[root]})"
         if root.startswith("kb/"):  # файл на диску: kb.html лежить у kb/build/
-            return f"[{text}](../{root[3:]}{'#' + frag if frag else ''})"
+            target = f"../{root[3:]}{'#' + frag if frag else ''}"
+            return f"[{text}](<{target}>)" if angled else f"[{text}]({target})"
         return m.group(0)
 
     return re.sub(r"\[([^\]]*)\]\(([^)]+)\)", repl, s)
