@@ -14,7 +14,6 @@ from verification.publish import BLUE, INK, ORANGE, _style
 
 from experiments.experiments import (
     BASE,
-    BINS,
     DEVICES,
     DURATION,
     EPS_REL,
@@ -41,6 +40,9 @@ from experiments.experiments import (
     difference,
     duration,
     final,
+    mixture_cdf,
+    mixture_test,
+    normal_test,
     overloaded,
     placements,
     screen,
@@ -54,6 +56,7 @@ from experiments.experiments import (
 OUT = RESULTS / "experiments"
 SOURCE = "experiments.publish"
 GREEN = "#2e9e5b"
+HIST_UNTIL = 50.0
 WORDS = {5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
 CONFIG_TEX = {
     "базові значення": "базові значення",
@@ -161,14 +164,20 @@ def _pk_table(frame: pd.DataFrame) -> str:
     )
 
 
-def _chi2_table(tests: list[dict]) -> str:
+def _verdict(r: dict) -> str:
+    return "не відхиляється" if r["accepted"] else "відхиляється"
+
+
+def _chi2_table(tests: list[dict], mix: dict) -> str:
     rows = []
     for r in tests:
         dist = LAWS[r["law"]][0]
         mean, std = dist.mean(*r["params"]), dist.std(*r["params"])
         rows.append([r["law"], num(mean, 2), num(std, 2), str(r["bins"]), str(r["df"]),
-                     num(r["chi2"], 1), num(r["critical"], 1),
-                     "не відхиляється" if r["accepted"] else "відхиляється"])  # fmt: skip
+                     num(r["chi2"], 1), num(r["critical"], 1), _verdict(r)])  # fmt: skip
+    rows.append([r"суміш~\eqref{eq:mixture-exp}", num(mix["mean"], 2), num(mix["std"], 2),
+                 str(mix["bins"]), str(mix["df"]), num(mix["chi2"], 1), num(mix["critical"], 1),
+                 _verdict(mix)])  # fmt: skip
     return table(
         "|L{3.8cm}|L{2.1cm}|L{1.8cm}|L{0.7cm}|L{0.7cm}|L{1.3cm}|L{1.3cm}|L{2.7cm}|",
         r"Перевірка гіпотез про закон розподілу часу перебування за критерієм $\chi^2$",
@@ -200,19 +209,55 @@ def _plot_pilot(traj: pd.DataFrame, found: dict[str, float]) -> None:
     plt.close(fig)
 
 
-def _plot_hist(sample: np.ndarray, tests: list[dict]) -> None:
-    fig, ax = plt.subplots(figsize=(6.0, 2.8))
-    ax.hist(sample, bins=BINS, range=(sample.min(), sample.max()), density=True,
+def _plot_hist(sample: np.ndarray, tests: list[dict], weights: pd.Series) -> None:
+    fig, ax = plt.subplots(figsize=(6.3, 3.0))
+    ax.hist(sample, bins=np.arange(0.0, HIST_UNTIL + 1.0), density=True,
             color="#c9d8ef", edgecolor="white", label="вибірка")  # fmt: skip
-    x = np.linspace(0.01, sample.max(), 400)
-    for r, color in zip(tests, (BLUE, ORANGE, GREEN), strict=True):
-        ax.plot(x, LAWS[r["law"]][0].pdf(x, *r["params"]), color=color, linewidth=2, label=r["law"])
+    x = np.linspace(0.01, HIST_UNTIL, 2_000)
+    for r, color in zip(tests, (BLUE, ORANGE, INK), strict=True):
+        ax.plot(x, LAWS[r["law"]][0].pdf(x, *r["params"]), color=color, linewidth=1.5,
+                label=r["law"])  # fmt: skip
+    mixture = np.gradient(mixture_cdf(x, weights), x)
+    ax.plot(x, mixture, color=GREEN, linewidth=1.2, label="суміш")
+    ax.set_xlim(0, HIST_UNTIL)
     ax.set_xlabel("Час перебування, хв", fontsize=12, color=INK)
     ax.set_ylabel("Щільність, 1/хв", fontsize=12, color=INK)
     ax.legend(fontsize=11, frameon=False)
     _style(ax)
     fig.tight_layout()
     fig.savefig(MEDIA / "exp-hist.pdf")
+    plt.close(fig)
+
+
+def _u_normal_table(tests: list[dict]) -> str:
+    rows = [[f"$U_{i}$", num(r["mean"], 3), num(r["std"], 4), str(r["bins"]), str(r["df"]),
+             num(r["chi2"], 1), num(r["critical"], 1), _verdict(r)]
+            for i, r in enumerate(tests, start=1)]  # fmt: skip
+    return table(
+        "|L{2.3cm}|L{2.1cm}|L{2.1cm}|L{0.7cm}|L{0.7cm}|L{1.3cm}|L{1.3cm}|L{4.0cm}|",
+        r"Перевірка нормальності завантаження пристроїв за прогонами за критерієм $\chi^2$",
+        "tab:exp-u-normal",
+        ["Величина", "Середнє", r"$\sigma$", "$S$", r"$\nu$", r"$\chi^2$",
+         r"$\chi^2_{0{,}05}$", "Гіпотеза"],
+        rows,
+        source=SOURCE,
+    )  # fmt: skip
+
+
+def _plot_u_hist(frame: pd.DataFrame, tests: list[dict]) -> None:
+    fig, axes = plt.subplots(1, 5, figsize=(6.3, 2.2))
+    for i, (ax, r) in enumerate(zip(axes, tests, strict=True), start=1):
+        u = frame[f"utilization_{i}"]
+        ax.hist(u, bins=8, density=True, color="#c9d8ef", edgecolor="white")
+        x = np.linspace(u.min(), u.max(), 200)
+        ax.plot(x, stats.norm.pdf(x, r["mean"], r["std"]), color=BLUE, linewidth=1.5)
+        ax.set_title(f"$U_{i}$", fontsize=12, color=INK)
+        _style(ax)
+        ax.tick_params(labelsize=9)
+        ax.xaxis.set_major_locator(plt.MaxNLocator(2))
+    axes[0].set_ylabel("Щільність", fontsize=11, color=INK)
+    fig.tight_layout()
+    fig.savefig(MEDIA / "exp-u-hist.pdf")
     plt.close(fig)
 
 
@@ -423,17 +468,19 @@ def _signed(x: float, digits: int) -> str:
     return ("−" if x < 0 and text.strip("0,") else "+") + text if text.strip("0,") else text
 
 
-def _base_cached() -> tuple[pd.DataFrame, np.ndarray, pd.Series]:
-    paths = [OUT / f"{n}.csv" for n in ("base", "sample", "acf")]
+def _base_cached() -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
+    paths = [OUT / f"{n}.csv" for n in ("base", "sample", "acf", "weights")]
     if all(p.exists() for p in paths) and not FRESH:
         acf = pd.read_csv(paths[2]).set_index("lag").acf
-        return pd.read_csv(paths[0]), pd.read_csv(paths[1]).W.to_numpy(), acf
-    frame, sample, acf = base_runs()
+        weights = pd.read_csv(paths[3]).set_index("D").p
+        return pd.read_csv(paths[0]), pd.read_csv(paths[1]), acf, weights
+    frame, sample, acf, weights = base_runs()
     OUT.mkdir(parents=True, exist_ok=True)
     frame.to_csv(paths[0], index=False)
-    pd.Series(sample, name="W").to_csv(paths[1], index=False)
+    sample.to_csv(paths[1], index=False)
     acf.rename("acf").to_csv(paths[2], index_label="lag")
-    return frame, sample, acf
+    weights.rename("p").to_csv(paths[3], index_label="D")
+    return frame, sample, acf, weights
 
 
 def main() -> None:
@@ -442,8 +489,11 @@ def main() -> None:
 
     traj = _cached("pilot", trajectories)
     pilot_tex, found = _pilot_table(traj)
-    frame, sample, acf = _base_cached()
+    frame, samples, acf, weights = _base_cached()
+    sample = samples.W.to_numpy()
     tests = [chi2_test(sample, law) for law in LAWS]
+    mix = mixture_test(samples[samples.run >= RUNS // 2].W.to_numpy(), weights)
+    u_tests = [normal_test(frame[f"utilization_{i}"].to_numpy()) for i in range(1, 6)]
 
     base = _with_buffer_sum(frame)
     buf = _with_buffer_sum(_cached("buffers1", lambda: series(ConveyorParams.uniform(5, 1))))
@@ -505,6 +555,8 @@ def main() -> None:
         "expStep": _int(SAMPLE_STEP),
         "expStepMin": _int(SAMPLE_STEP / BASE.lam),
         "expSample": _int(len(sample)),
+        "expMixSample": _int(mix["size"]),
+        "expMixHalf": str(RUNS // 2),
         "expAcfOne": num(acf.iloc[0], 3),
         "expAcfH": num(acf[100], 3),
         "expAcfF": num(acf[400], 3),
@@ -571,7 +623,8 @@ def main() -> None:
     _write("exp-pilot", pilot_tex)
     _write("exp-base", _base_table(frame))
     _write("exp-pk", _pk_table(frame))
-    _write("exp-chi2", _chi2_table(tests))
+    _write("exp-chi2", _chi2_table(tests, mix))
+    _write("exp-u-normal", _u_normal_table(u_tests))
     _write("exp-buf1", _buffers_table(base, buf))
     _write(
         "exp-anova-buf1",
@@ -592,7 +645,8 @@ def main() -> None:
     )
     _plot_pilot(traj, found)
     _plot_transient(traj)
-    _plot_hist(sample, tests)
+    _plot_hist(sample, tests, weights)
+    _plot_u_hist(frame, u_tests)
     _plot_screen(short)
     _plot_devices(dev_summary)
     summary.to_csv(OUT / "final-summary.csv", index=False)

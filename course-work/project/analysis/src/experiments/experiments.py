@@ -4,7 +4,7 @@ from itertools import combinations
 
 import numpy as np
 import pandas as pd
-from conveyor import ConveyorParams, Run, build, replications, run_all
+from conveyor import ConveyorParams, ConveyorResult, Run, build, replications, run_all
 from scipy import stats
 from spn import Observer, Part, Simulator
 
@@ -90,18 +90,28 @@ def transient(means: pd.Series) -> float:
     return float(inside.idxmax()) if inside.any() else float("nan")
 
 
-def base_runs() -> tuple[pd.DataFrame, np.ndarray, pd.Series]:
+def base_runs() -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
     results = run_all(
         replications(
             BASE, runs=RUNS, warmup=WARMUP, duration=DURATION, seed=SEED, keep_sojourn=True
         )
     )
     frame = pd.DataFrame([r.row() for r in results])
-    sample = np.concatenate([np.array(r.sojourn)[SAMPLE_STEP - 1 :: SAMPLE_STEP] for r in results])
+    picked = slice(SAMPLE_STEP - 1, None, SAMPLE_STEP)
+    sample = pd.concat(
+        pd.DataFrame({"run": k, "W": np.array(r.sojourn)[picked], "D": _shift(r)[picked]})
+        for k, r in enumerate(results)
+    )
     acf = pd.Series(
         {lag: np.mean([_acf(np.array(r.sojourn), lag) for r in results]) for lag in LAGS}
     )
-    return frame, sample, acf
+    shifts = pd.Series(np.concatenate([_shift(r) for r in results[: RUNS // 2]]))
+    weights = shifts.value_counts(normalize=True).sort_index()
+    return frame, sample, acf, weights
+
+
+def _shift(result: ConveyorResult) -> np.ndarray:
+    return np.rint(np.array(result.sojourn) - np.array(result.tau)).astype(int)
 
 
 def cycle_shares(sample: np.ndarray, params: ConveyorParams = BASE, groups: int = 4) -> pd.Series:
@@ -127,6 +137,41 @@ def chi2_test(sample: np.ndarray, law: str) -> dict:
     chi2 = float(((observed - expected) ** 2 / expected).sum())
     critical = float(stats.chi2.ppf(1 - ALPHA, df))
     return {"law": law, "params": params, "bins": len(observed), "df": df, "chi2": chi2,
+            "critical": critical, "accepted": chi2 <= critical}  # fmt: skip
+
+
+def mixture_cdf(w: np.ndarray, weights: pd.Series, t_ob: float = BASE.t_ob) -> np.ndarray:
+    d = weights.index.to_numpy(dtype=float)
+    lag = np.clip(np.asarray(w, dtype=float)[:, None] - d[None, :], 0.0, None)
+    return (1.0 - np.exp(-lag / t_ob)) @ weights.to_numpy()
+
+
+def mixture_test(sample: np.ndarray, weights: pd.Series) -> dict:
+    edges = np.arange(0.0, np.ceil(sample.max()) + 1.0)
+    counts, _ = np.histogram(sample, bins=edges)
+    cdf = mixture_cdf(edges, weights)
+    cdf[-1] = 1.0
+    observed, expected = _merge(counts, np.diff(cdf) * len(sample))
+    df = len(observed) - 1
+    chi2 = float(((observed - expected) ** 2 / expected).sum())
+    critical = float(stats.chi2.ppf(1 - ALPHA, df))
+    d = weights.index.to_numpy(dtype=float)
+    mean = float(d @ weights.to_numpy()) + BASE.t_ob
+    var = float(((d - mean + BASE.t_ob) ** 2) @ weights.to_numpy()) + BASE.t_ob**2
+    return {"law": "суміш", "mean": mean, "std": var**0.5, "bins": len(observed), "df": df,
+            "chi2": chi2, "critical": critical, "accepted": chi2 <= critical,
+            "size": len(sample)}  # fmt: skip
+
+
+def normal_test(values: np.ndarray, bins: int = 8) -> dict:
+    mean, std = float(values.mean()), float(values.std(ddof=1))
+    edges = stats.norm.ppf(np.linspace(0.0, 1.0, bins + 1), mean, std)
+    counts = np.histogram(values, bins=np.r_[-np.inf, edges[1:-1], np.inf])[0]
+    observed, expected = _merge(counts, np.full(bins, len(values) / bins))
+    df = len(observed) - 1 - 2
+    chi2 = float(((observed - expected) ** 2 / expected).sum())
+    critical = float(stats.chi2.ppf(1 - ALPHA, df))
+    return {"mean": mean, "std": std, "bins": len(observed), "df": df, "chi2": chi2,
             "critical": critical, "accepted": chi2 <= critical}  # fmt: skip
 
 
