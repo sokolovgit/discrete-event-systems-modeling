@@ -4,22 +4,22 @@ from spn import Constant, Exponential, FromPart, Transition
 
 from petrinet import pnml
 
-X_A, X_ACC, X_Q, X_PROC, X_N = 150, 260, 370, 480, 590
-X_RET = 60
-ROW0, ROW = 260, 170
+X_A, ROW, Y1 = 420, 150, 170
+X_ZIG, X_ACC, X_Q, X_PROC, X_N = X_A + 145, X_A + 270, X_A + 390, X_A + 510, X_A + 630
+X_RET, Y_RET = X_A - 260, Y1 + 2 * ROW
 
 
 def _row(i: int) -> float:
-    return ROW0 + ROW * (i - 1)
+    return Y1 + ROW * (i - 1)
 
 
 def _place_xy(name: str) -> tuple[float, float]:
     kind, i = name[0], int(name[1:]) if name[1:] else 0
     match kind:
         case "G":
-            return X_RET, 70
+            return X_A - 380, Y1 - 90
         case "A":
-            return (X_A, 140) if i == 0 else (X_A, _row(i))
+            return (X_A - 190, Y1 - 90) if i == 0 else (X_A, _row(i))
         case "B":
             return X_Q, _row(i)
         case "E":
@@ -29,18 +29,18 @@ def _place_xy(name: str) -> tuple[float, float]:
         case "N":
             return X_N, _row(i)
         case "R":
-            return X_A - 50, ROW0 + ROW / 2
+            return X_RET - 110, Y_RET
     raise ValueError(f"невідома позиція {name}")
 
 
 def _transition_xy(tr: Transition) -> tuple[float, float]:
     name = tr.name
     if name == "Надходження":
-        return X_A, 70
+        return X_A - 280, Y1 - 90
     if name == "На стрічку":
-        return X_A, 200
+        return X_A - 90, Y1 - 90
     if name == "Повернення":
-        return X_RET, ROW0 + ROW / 2
+        return X_RET, Y_RET
     kind, rest = name.split(" ", 1)
     i = int(rest.split("→")[0])
     match kind:
@@ -49,7 +49,7 @@ def _transition_xy(tr: Transition) -> tuple[float, float]:
         case "Обробка":
             return X_PROC, _row(i)
         case "Переїзд":
-            return X_A, _row(i) + 85
+            return X_ZIG, _row(i) + ROW / 2
     raise ValueError(f"невідомий перехід {name}")
 
 

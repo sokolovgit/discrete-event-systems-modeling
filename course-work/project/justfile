@@ -51,6 +51,10 @@ net-figure:
 uml:
     uv run --package b17-utils python -m report.uml
 
+# Знімок вікна PetriObjModelPaint з мережею базової моделі після прогону (додаток Б)
+petriobj-shot: pnml
+    java -cp "{{JAR}}" petriobj/src/AppShot.java utils/out/conveyor_n5.pnml 20000 run ../docs/report/media/screen-petriobj.png 0.85 960
+
 # PNML мережі для редактора PetriObjModelPaint: just pnml 5 1,1,1,1,1
 pnml N="5" B="":
     uv run --package b17-utils python -m petrinet.layout {{N}} {{B}}
