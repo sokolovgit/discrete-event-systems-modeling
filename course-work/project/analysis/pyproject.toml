@@ -2,7 +2,7 @@
 name = "b17-analysis"
 version = "0.1.0"
 description = "Курсова B17: верифікація моделі та експериментальне дослідження"
-requires-python = ">=3.11"
+requires-python = "==3.14.*"
 dependencies = [
     "numpy>=1.26",
     "scipy>=1.13",

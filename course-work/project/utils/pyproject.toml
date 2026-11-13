@@ -2,7 +2,7 @@
 name = "b17-utils"
 version = "0.1.0"
 description = "Курсова B17: PNML для PetriObjModelPaint, рисунок мережі, таблиці для записки"
-requires-python = ">=3.11"
+requires-python = "==3.14.*"
 dependencies = ["spn-engine", "b17-conveyor"]
 
 [tool.uv.sources]
