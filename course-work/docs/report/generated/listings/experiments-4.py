@@ -5,6 +5,8 @@ def base_runs() -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
         )
     )
     frame = pd.DataFrame([r.row() for r in results])
+    frame["sojourn_min"] = [min(r.sojourn) for r in results]
+    frame["sojourn_max"] = [max(r.sojourn) for r in results]
     picked = slice(SAMPLE_STEP - 1, None, SAMPLE_STEP)
     sample = pd.concat(
         pd.DataFrame({"run": k, "W": np.array(r.sojourn)[picked], "D": _shift(r)[picked]})

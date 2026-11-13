@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from conveyor import ConveyorParams, build
 from matplotlib.ticker import FuncFormatter
-from report.latex import num, table
+from report.latex import macro, num, table
 from report.paths import GENERATED, MEDIA, RESULTS
 from spn import Simulator, Tracer
 
@@ -315,7 +315,7 @@ def main() -> int:
     GENERATED.mkdir(parents=True, exist_ok=True)
     (GENERATED / "verify-numbers.tex").write_text(
         f"% Згенеровано {SOURCE} — не редагувати вручну.\n"
-        + "".join(f"\\newcommand\\{k}{{{v}}}\n" for k, v in numbers.items())
+        + "".join(f"\\newcommand\\{k}{{{macro(v)}}}\n" for k, v in numbers.items())
     )
     (GENERATED / "verify-variants.tex").write_text(_variants_table(means, spread))
     (GENERATED / "verify-utilization.tex").write_text(_utilization_table(means))

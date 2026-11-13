@@ -1,6 +1,5 @@
-def _trajectory(task: tuple[str, int]) -> pd.DataFrame:
-    name, seed = task
-    params = PILOT[name]
+def _trajectory(task: tuple[str, ConveyorParams, int]) -> pd.DataFrame:
+    name, params, seed = task
     until = OVER_UNTIL if overloaded(params) else PILOT_UNTIL
     model = build(params)
     log = Released()

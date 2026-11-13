@@ -1,4 +1,3 @@
-import re
 import sys
 from collections.abc import Callable
 
@@ -7,13 +6,14 @@ import numpy as np
 import pandas as pd
 from conveyor import ConveyorParams
 from matplotlib.ticker import FuncFormatter
-from report.latex import num, table
+from report.latex import macro, num, table
 from report.paths import GENERATED, MEDIA, RESULTS
 from scipy import stats
 from verification.publish import BLUE, INK, ORANGE, _style
 
 from experiments.experiments import (
     BASE,
+    CAPACITY_LAM,
     DEVICES,
     DURATION,
     EPS_REL,
@@ -33,6 +33,7 @@ from experiments.experiments import (
     WINDOW,
     anova,
     base_runs,
+    capacity,
     chi2_test,
     cycle_shares,
     decomposition,
@@ -86,10 +87,6 @@ def _write(name: str, tex: str) -> None:
 
 def _int(x: float) -> str:
     return f"{round(x):,}".replace(",", r"\,") if x >= 10_000 else str(round(x))
-
-
-def _macro(value: str) -> str:
-    return re.sub(r"(?<!\\),(?=\d)", "{,}", value)
 
 
 THOUSANDS = FuncFormatter(
@@ -245,17 +242,21 @@ def _u_normal_table(tests: list[dict]) -> str:
 
 
 def _plot_u_hist(frame: pd.DataFrame, tests: list[dict]) -> None:
-    fig, axes = plt.subplots(1, 5, figsize=(6.3, 2.2))
-    for i, (ax, r) in enumerate(zip(axes, tests, strict=True), start=1):
+    fig, grid = plt.subplots(2, 3, figsize=(6.3, 3.5))
+    axes = grid.ravel()
+    for i, (ax, r) in enumerate(zip(axes, tests, strict=False), start=1):
         u = frame[f"utilization_{i}"]
-        ax.hist(u, bins=8, density=True, color="#c9d8ef", edgecolor="white")
-        x = np.linspace(u.min(), u.max(), 200)
+        edges = stats.norm.ppf(np.linspace(0.0, 1.0, 9), r["mean"], r["std"])
+        edges[0], edges[-1] = min(edges[1], u.min()), max(edges[-2], u.max())
+        ax.hist(u, bins=edges, density=True, color="#c9d8ef", edgecolor="white")
+        x = np.linspace(edges[0], edges[-1], 200)
         ax.plot(x, stats.norm.pdf(x, r["mean"], r["std"]), color=BLUE, linewidth=1.5)
-        ax.set_title(f"$U_{i}$", fontsize=12, color=INK)
+        ax.set_xlabel(f"$U_{i}$, частка часу", fontsize=11, color=INK)
+        ax.set_ylabel("Щільність", fontsize=11, color=INK)
         _style(ax)
         ax.tick_params(labelsize=9)
-        ax.xaxis.set_major_locator(plt.MaxNLocator(2))
-    axes[0].set_ylabel("Щільність", fontsize=11, color=INK)
+        ax.xaxis.set_major_locator(plt.MaxNLocator(3))
+    axes[-1].axis("off")
     fig.tight_layout()
     fig.savefig(MEDIA / "exp-u-hist.pdf")
     plt.close(fig)
@@ -349,22 +350,22 @@ def _final_summary(finals: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values("W").reset_index(drop=True)
 
 
-def _final_table(summary: pd.DataFrame, short: pd.DataFrame) -> str:
+def _final_table(summary: pd.DataFrame, short: pd.DataFrame, cap: pd.DataFrame) -> str:
     rows = []
     rank = {b: i for i, b in enumerate(short.index, start=1)}
     for _, r in summary.iterrows():
         stage = "залишено" if short.kept[r.buffers] else "відкинуто"
         rows.append([_placement(r.buffers), str(rank[r.buffers]), num(r.W, 3),
                      "--" if r.best else num(r.d, 3), "--" if r.best else num(r.eps, 3),
-                     num(r.R, 3), stage])  # fmt: skip
+                     num(r.R, 3), num(cap.Q[r.buffers], 3), stage])  # fmt: skip
     return table(
-        "|L{2.9cm}|L{2.1cm}|L{1.6cm}|L{1.8cm}|L{1.7cm}|L{1.5cm}|L{2.3cm}|",
+        "|L{2.5cm}|L{1.9cm}|L{1.5cm}|L{1.6cm}|L{1.5cm}|L{1.2cm}|L{1.9cm}|L{2.1cm}|",
         r"Десять найкращих за першим етапом розміщень буферів, упорядковані за $\overline{W}$ "
         "за другим етапом",
         "tab:exp-final",
         [r"$(b_1, \ldots, b_5)$", "Місце за першим етапом", r"$\overline{W}$, хв",
          r"$\overline{\Delta W}$, хв", r"$\varepsilon_{\Delta}$, хв", r"$\overline{R}$",
-         "Перший етап"],
+         rf"$Q$ за $\lambda = {CAPACITY_LAM:.0f}$, дет./хв", "Перший етап"],
         rows,
         source=SOURCE,
     )  # fmt: skip
@@ -510,6 +511,12 @@ def main() -> None:
     pair = finals.pivot(index="seed", columns="buffers", values="sojourn_mean")
     pair_d = pair[second.buffers] - pair[best.buffers]
     pair_t = pair_d.mean() / (pair_d.std(ddof=1) / np.sqrt(len(pair_d)))
+    by_w = list(summary.buffers)
+    cap = _cached("capacity", lambda: capacity(["0,0,0,0,0", *summary.buffers]))
+    cap = cap.set_index("buffers")
+    buffered = {b: sum(int(x) > 0 for x in b.split(",")) for b in by_w}
+    cap_groups = pd.Series({b: cap.Q[b] for b in by_w}).groupby(buffered).mean()
+    cap_rank = sorted(by_w, key=lambda b: -cap.Q[b])
     screen_rank = {b: i for i, b in enumerate(short.index, start=1)}
     moved = [b for i, b in enumerate(summary.buffers, start=1) if screen_rank[b] != i]
     rank = short.reset_index().reset_index().set_index("buffers")["index"] + 1
@@ -591,6 +598,22 @@ def main() -> None:
         "expNearestLimit": num(limit * short[~short.kept].se.iloc[0], 3),
         "expBest": _placement(best.buffers),
         "expBestW": num(best.W, 3),
+        "expCapLam": f"{CAPACITY_LAM:.0f}",
+        "expWMin": num(frame.sojourn_min.min(), 2),
+        "expWMax": num(frame.sojourn_max.max(), 1),
+        "expCapBase": num(cap.Q["0,0,0,0,0"], 2),
+        "expCapBaseEps": num(cap.eps["0,0,0,0,0"], 3),
+        "expCapBest": num(cap.Q[best.buffers], 2),
+        "expCapMax": _placement(cap_rank[0]),
+        "expCapMaxQ": num(cap.Q[cap_rank[0]], 2),
+        "expCapEpsMax": num(cap.eps[by_w].max(), 3),
+        "expCapFive": num(cap_groups[5], 2),
+        "expCapFour": num(cap_groups[4], 2),
+        "expCapThree": num(cap_groups[3], 2),
+        "expCapMaxDW": num(summary.set_index("buffers").W[cap_rank[0]] - best.W, 2),
+        "expCapMaxDWPct": num(
+            100 * (summary.set_index("buffers").W[cap_rank[0]] - best.W) / best.W, 0
+        ),
         "expSecondD": num(second.d, 3),
         "expSecondEps": num(second.eps, 3),
         "expSecondPct": num(100 * second.d / best.W, 1),
@@ -618,7 +641,7 @@ def main() -> None:
 
     (GENERATED / "exp-numbers.tex").write_text(
         f"% Згенеровано {SOURCE} — не редагувати вручну.\n"
-        + "".join(f"\\newcommand\\{k}{{{_macro(v)}}}\n" for k, v in numbers.items())
+        + "".join(f"\\newcommand\\{k}{{{macro(v)}}}\n" for k, v in numbers.items())
     )
     _write("exp-pilot", pilot_tex)
     _write("exp-base", _base_table(frame))
@@ -634,7 +657,7 @@ def main() -> None:
             "tab:exp-anova-buf1",
         ),
     )
-    _write("exp-final", _final_table(summary, short))
+    _write("exp-final", _final_table(summary, short, cap))
     _write("exp-devices", _devices_table(dev_summary))
     _write("exp-decomp", decomp_tex)
     _write(

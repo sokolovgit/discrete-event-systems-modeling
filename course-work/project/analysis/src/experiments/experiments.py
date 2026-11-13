@@ -1,4 +1,4 @@
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations
 
@@ -11,7 +11,7 @@ from spn import Observer, Part, Simulator
 WARMUP, DURATION, OVER_DURATION, RUNS, SEED = 1_000.0, 20_000.0, 4_000.0, 80, 1
 EPS_REL, PILOT_SEEDS, PILOT_UNTIL, OVER_UNTIL, PILOT_STEP = 0.10, 5, 60_000.0, 5_000.0, 250.0
 SCREEN_RUNS, SCREEN_ALPHA, FINAL_TOP, TOTAL_BUFFER, DEVICES = 10, 0.001, 10, 10, range(3, 9)
-FINAL_SEED, WINDOW = SEED + SCREEN_RUNS, 500.0
+FINAL_SEED, WINDOW, CAPACITY_LAM = SEED + SCREEN_RUNS, 500.0, 6.0
 SAMPLE_STEP, LAGS, BINS, MIN_COUNT, ALPHA = 1_600, (1, 100, 400, 800, 1_600, 3_200), 20, 5, 0.05
 
 BASE = ConveyorParams()
@@ -45,9 +45,8 @@ def overloaded(params: ConveyorParams) -> bool:
     return params.lam * params.t_ob >= params.n
 
 
-def _trajectory(task: tuple[str, int]) -> pd.DataFrame:
-    name, seed = task
-    params = PILOT[name]
+def _trajectory(task: tuple[str, ConveyorParams, int]) -> pd.DataFrame:
+    name, params, seed = task
     until = OVER_UNTIL if overloaded(params) else PILOT_UNTIL
     model = build(params)
     log = Released()
@@ -58,8 +57,10 @@ def _trajectory(task: tuple[str, int]) -> pd.DataFrame:
     return pd.DataFrame({"config": name, "seed": seed, "t": grid, "W": w[k - 1] / k, "Q": k / grid})
 
 
-def trajectories() -> pd.DataFrame:
-    tasks = [(name, SEED + s) for name in PILOT for s in range(PILOT_SEEDS)]
+def trajectories(configs: Mapping[str, ConveyorParams] = PILOT) -> pd.DataFrame:
+    tasks = [
+        (name, params, SEED + s) for name, params in configs.items() for s in range(PILOT_SEEDS)
+    ]
     with ProcessPoolExecutor() as pool:
         return pd.concat(pool.map(_trajectory, tasks), ignore_index=True)
 
@@ -97,6 +98,8 @@ def base_runs() -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
         )
     )
     frame = pd.DataFrame([r.row() for r in results])
+    frame["sojourn_min"] = [min(r.sojourn) for r in results]
+    frame["sojourn_max"] = [max(r.sojourn) for r in results]
     picked = slice(SAMPLE_STEP - 1, None, SAMPLE_STEP)
     sample = pd.concat(
         pd.DataFrame({"run": k, "W": np.array(r.sojourn)[picked], "D": _shift(r)[picked]})
@@ -254,6 +257,15 @@ def final(kept: Sequence[str]) -> pd.DataFrame:
         frame.insert(0, "buffers", buffers)
         frames.append(frame)
     return pd.concat(frames, ignore_index=True)
+
+
+def capacity(placements: Sequence[str]) -> pd.DataFrame:
+    rows = []
+    for buffers in placements:
+        params = ConveyorParams(buffers=tuple(int(b) for b in buffers.split(",")), lam=CAPACITY_LAM)
+        q = series(params, seed=FINAL_SEED).throughput
+        rows.append({"buffers": buffers, "Q": q.mean(), "eps": q.std(ddof=1) / 2})
+    return pd.DataFrame(rows)
 
 
 def devices() -> pd.DataFrame:

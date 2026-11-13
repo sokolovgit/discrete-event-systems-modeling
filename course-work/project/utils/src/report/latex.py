@@ -6,6 +6,10 @@ KEEP_LINES, FIRST_ROWS = 20, 3
 CHAR_CM, PAD_CM, CAPTION_CHARS = 0.24, 0.3, 60
 
 
+def macro(value: str) -> str:
+    return re.sub(r"(?<!\\),(?=\d)", "{,}", value)
+
+
 def num(x: float, digits: int = 3) -> str:
     return "--" if math.isnan(x) else f"{x:.{digits}f}".replace(".", ",")
 

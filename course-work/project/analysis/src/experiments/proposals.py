@@ -1,10 +1,22 @@
+import math
+
 import numpy as np
 import pandas as pd
 from conveyor import ConveyorParams, replications, run_all
-from report.latex import num, table
+from report.latex import macro, num, table
 
-from experiments.experiments import DURATION, RUNS, SEED, WARMUP, difference
-from experiments.publish import GENERATED, OUT, _cached, _macro, _write
+from experiments.experiments import (
+    DURATION,
+    RUNS,
+    SEED,
+    WARMUP,
+    difference,
+    duration,
+    trajectories,
+    transient,
+    windowed,
+)
+from experiments.publish import GENERATED, OUT, _cached, _write
 
 SOURCE = "experiments.proposals"
 
@@ -22,10 +34,32 @@ ORDINALS = {1: "першого", 2: "другого", 3: "третього", 4: 
 TITLES = {"Base": "Базовий", "One": "П1", "Two": "П2", "Three": "П3", "Four": "П4"}
 
 
-def _series(name: str, load: str) -> pd.DataFrame:
-    params = VARIANTS[name]
-    params = ConveyorParams(buffers=params.buffers, lam=LOADS[load])
-    results = run_all(replications(params, runs=RUNS, warmup=WARMUP, duration=DURATION, seed=SEED,
+def _params(name: str, load: str) -> ConveyorParams:
+    return ConveyorParams(buffers=VARIANTS[name].buffers, lam=LOADS[load])
+
+
+def conditions() -> pd.DataFrame:
+    configs = {f"{v} {load}": _params(v, load) for load in LOADS for v in VARIANTS}
+    traj = trajectories(configs)
+    rows = []
+    for name in configs:
+        t = traj[traj.config == name]
+        variant, load = name.split()
+        rows.append({"variant": variant, "load": load, "T": duration(t, "W"),
+                     "warm": transient(windowed(t, "W"))})  # fmt: skip
+    return pd.DataFrame(rows)
+
+
+def settings(cond: pd.DataFrame, load: str) -> tuple[float, float]:
+    c = cond[cond.load == load]
+    warmup = max(WARMUP, 2 * c.warm.max())
+    observe = max(DURATION, math.ceil((c["T"].max() - warmup) / 1000) * 1000)
+    return warmup, observe
+
+
+def _series(name: str, load: str, warmup: float, observe: float) -> pd.DataFrame:
+    params = _params(name, load)
+    results = run_all(replications(params, runs=RUNS, warmup=warmup, duration=observe, seed=SEED,
                                    keep_sojourn=True))  # fmt: skip
     rows = []
     for k, r in enumerate(results):
@@ -43,15 +77,17 @@ def _series(name: str, load: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def proposals() -> pd.DataFrame:
-    return pd.concat([_series(v, x) for x in LOADS for v in VARIANTS], ignore_index=True)
+def proposals(cond: pd.DataFrame) -> pd.DataFrame:
+    return pd.concat(
+        [_series(v, x, *settings(cond, x)) for x in LOADS for v in VARIANTS], ignore_index=True
+    )
 
 
 def _table(frame: pd.DataFrame) -> str:
     mean = frame.groupby(["load", "variant"]).mean(numeric_only=True)
     rows = []
     for load, lam in LOADS.items():
-        lam_tex = _macro(num(lam, 1))
+        lam_tex = macro(num(lam, 1))
         rows.append(
             [rf"\multicolumn{{{len(VARIANTS) + 1}}}{{|l|}}{{$\lambda = {lam_tex}$~дет./хв}}"]
         )
@@ -133,13 +169,31 @@ def _context() -> dict[str, str]:
             "propUniformW": num(dev[(5, 1)], 2), "propSevenW": num(dev[(7, 0)], 2)}  # fmt: skip
 
 
+def _conditions_numbers(cond: pd.DataFrame) -> dict[str, str]:
+    numbers = {}
+    for load in LOADS:
+        warmup, observe = settings(cond, load)
+        c = cond[cond.load == load]
+        longest = c.loc[c.warm.idxmax()]
+        numbers |= {f"propWarmup{load}": _int(warmup), f"propObserve{load}": _int(observe),
+                    f"propRun{load}": _int(warmup + observe), f"propT{load}": _int(c["T"].max()),
+                    f"propTrans{load}": _int(longest.warm),
+                    f"propTransWho{load}": TITLES[longest.variant]}  # fmt: skip
+    return numbers
+
+
+def _int(x: float) -> str:
+    return f"{int(x):,}".replace(",", r"\,")
+
+
 def main() -> None:
-    frame = _cached("proposals", proposals)
+    cond = _cached("prop-conditions", conditions)
+    frame = _cached("proposals", lambda: proposals(cond))
     _write("prop-table", _table(frame))
-    numbers = _numbers(frame)
+    numbers = _numbers(frame) | _conditions_numbers(cond)
     (GENERATED / "prop-numbers.tex").write_text(
         "% Згенеровано experiments.proposals — не редагувати вручну.\n"
-        + "".join(f"\\newcommand\\{k}{{{_macro(v)}}}\n" for k, v in numbers.items())
+        + "".join(f"\\newcommand\\{k}{{{macro(v)}}}\n" for k, v in numbers.items())
     )
     print(numbers)
 
