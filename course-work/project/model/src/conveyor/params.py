@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Literal
+from typing import Any, Literal
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,5 +27,5 @@ class ConveyorParams:
         return len(self.buffers)
 
     @classmethod
-    def uniform(cls, n: int, buffer: int = 0, **kwargs: float | str) -> "ConveyorParams":
+    def uniform(cls, n: int, buffer: int = 0, **kwargs: Any) -> "ConveyorParams":
         return cls(buffers=(buffer,) * n, **kwargs)

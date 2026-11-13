@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from typing import Any, cast
 
 import pytest
 from conveyor import ConveyorParams, build, simulate
@@ -134,7 +135,7 @@ def test_sojourn_samples_kept_on_request() -> None:
         lambda: ConveyorParams(lam=0.0),
         lambda: ConveyorParams(t_ob=-1.0),
         lambda: ConveyorParams(t_ret=-5.0),
-        lambda: ConveyorParams(service="uniform"),
+        lambda: ConveyorParams(service=cast(Any, "uniform")),
     ],
 )
 def test_invalid_params_rejected(make: Callable[[], ConveyorParams]) -> None:

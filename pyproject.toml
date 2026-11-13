@@ -20,3 +20,7 @@ members = ["labs/*/project", "course-work/*/engine", "course-work/*/model", "cou
 # Спільний venv workspace. Без цього тайпчекер, запущений із теки практикуму,
 # не знаходить numpy/scipy і сипле хибними unresolved-import.
 python = ".venv"
+
+[tool.ty.src]
+# Лістинги додатків курсової — вирізані з модулів фрагменти, а не самостійний код.
+exclude = ["**/generated/listings"]

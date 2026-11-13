@@ -85,7 +85,7 @@ def windowed(traj: pd.DataFrame, response: str) -> pd.Series:
 
 
 def transient(means: pd.Series) -> float:
-    steady = means[means.index >= means.index.max() / 2].mean()
+    steady = means[means.index >= means.index.to_numpy().max() / 2].mean()
     early = means[means.index < OVER_UNTIL]
     inside = ((early - steady).abs() < EPS_REL * steady)[::-1].cummin()[::-1]
     return float(inside.idxmax()) if inside.any() else float("nan")
@@ -281,7 +281,8 @@ def devices() -> pd.DataFrame:
 
 def decomposition(dev: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    for (n, b), g in dev.groupby(["n", "b"]):
+    for n, b in dev[["n", "b"]].drop_duplicates().sort_values(["n", "b"]).itertuples(index=False):
+        g = dev[(dev.n == n) & (dev.b == b)]
         params = ConveyorParams.uniform(int(n), int(b))
         if overloaded(params):
             continue

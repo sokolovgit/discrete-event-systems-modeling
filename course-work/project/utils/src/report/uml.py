@@ -1,5 +1,6 @@
 import subprocess
 import sys
+from collections.abc import Sequence
 from html import escape
 from pathlib import Path
 
@@ -78,7 +79,7 @@ class Diagram:
     def edge(
         self,
         kind: str,
-        pts: list[tuple[float, float]],
+        pts: Sequence[tuple[float, float]],
         label: str = "",
         at: tuple[float, float] | None = None,
     ) -> None:

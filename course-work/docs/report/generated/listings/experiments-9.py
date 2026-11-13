@@ -1,6 +1,7 @@
 def decomposition(dev: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    for (n, b), g in dev.groupby(["n", "b"]):
+    for n, b in dev[["n", "b"]].drop_duplicates().sort_values(["n", "b"]).itertuples(index=False):
+        g = dev[(dev.n == n) & (dev.b == b)]
         params = ConveyorParams.uniform(int(n), int(b))
         if overloaded(params):
             continue

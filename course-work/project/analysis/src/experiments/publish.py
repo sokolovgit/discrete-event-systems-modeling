@@ -208,7 +208,7 @@ def _plot_pilot(traj: pd.DataFrame, found: dict[str, float]) -> None:
 
 def _plot_hist(sample: np.ndarray, tests: list[dict], weights: pd.Series) -> None:
     fig, ax = plt.subplots(figsize=(6.3, 3.0))
-    ax.hist(sample, bins=np.arange(0.0, HIST_UNTIL + 1.0), density=True,
+    ax.hist(sample, bins=np.arange(0.0, HIST_UNTIL + 1.0).tolist(), density=True,
             color="#c9d8ef", edgecolor="white", label="вибірка")  # fmt: skip
     x = np.linspace(0.01, HIST_UNTIL, 2_000)
     for r, color in zip(tests, (BLUE, ORANGE, INK), strict=True):
@@ -267,7 +267,7 @@ def _plot_transient(traj: pd.DataFrame) -> None:
     panels = (("базові значення", "W", r"$\overline{W}$, хв"), ("n = 3", "Q", r"$Q$, дет./хв"))
     for ax, (name, resp, label) in zip(axes, panels, strict=True):
         means = windowed(traj[traj.config == name], resp)
-        steady = means[means.index >= means.index.max() / 2].mean()
+        steady = means[means.index >= means.index.to_numpy().max() / 2].mean()
         early = means[means.index < OVER_UNTIL]
         ax.axhspan(steady * (1 - EPS_REL), steady * (1 + EPS_REL), color="#e8eef8")
         ax.axhline(steady, color=INK, linewidth=1, linestyle=":")

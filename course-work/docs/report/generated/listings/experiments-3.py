@@ -10,7 +10,7 @@ def windowed(traj: pd.DataFrame, response: str) -> pd.Series:
 
 
 def transient(means: pd.Series) -> float:
-    steady = means[means.index >= means.index.max() / 2].mean()
+    steady = means[means.index >= means.index.to_numpy().max() / 2].mean()
     early = means[means.index < OVER_UNTIL]
     inside = ((early - steady).abs() < EPS_REL * steady)[::-1].cummin()[::-1]
     return float(inside.idxmax()) if inside.any() else float("nan")

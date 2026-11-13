@@ -68,15 +68,15 @@ t_e \le t + \delta, \qquad \delta = 10^{-9}~\text{хв}.
 \Require net with initial marking $M$, seed, modeling time $T_{\text{мод}}$
 \Ensure output variables $Y$
 \State $t := 0$, calendar $C$ is empty
-\State enter tokens into enabled transitions by lines 7--12 of algorithm \ref{alg:state}, all places being changed
+\State enter tokens into enabled transitions by lines 7--12 of algorithm~\ref{alg:state}, all places being changed
 \While{$C$ is not empty \textbf{and} the nearest exit moment $\le T_{\text{мод}} + \delta$}
   \State $t_{\text{next}} :=$ the nearest exit moment in $C$
   \State update statistics of $Y$ on $[t;\, t_{\text{next}})$
   \State $t := t_{\text{next}}$
-  \State call state transformation $E(S, t)$ by algorithm \ref{alg:state}
+  \State call state transformation $E(S, t)$ by algorithm~\ref{alg:state}
 \EndWhile
 \State update statistics of $Y$ on $[t;\, T_{\text{мод}})$
-\State calculate $Y$ by formulas \eqref{eq:q}--\eqref{eq:w}, \eqref{eq:r}
+\State calculate $Y$ by formulas~\eqref{eq:q}--\eqref{eq:w},~\eqref{eq:r}
 \end{algorithmic}
 \end{algorithm}
 
@@ -137,9 +137,9 @@ $Z_T$ -- кількість зайнятих каналів переходу.
 \begin{algorithmic}[1]
 \Require state of the net $S$, current time $t$
 \Ensure next state $S$
-\State take from $C$ all exits with moment $\le t + \delta$ \eqref{eq:delta}, in the order of entry
+\State take from $C$ all exits with moment $\le t + \delta$~\eqref{eq:delta}, in the order of entry
 \ForAll{taken exits of transitions $T$ with part $d$}
-  \State \textbf{if} $T$ creates parts \textbf{then} create $d$ with $t_{\text{вх}} = t$ and $\tau$ by \eqref{eq:exp}
+  \State \textbf{if} $T$ creates parts \textbf{then} create $d$ with $t_{\text{вх}} = t$ and $\tau$ by~\eqref{eq:exp}
   \State put a token (and $d$, if the place holds parts) into each output place of $T$ and mark it changed
   \State \textbf{if} $d$ leaves the net \textbf{then} record $W := t - t_{\text{вх}}$
   \State $Z_T := Z_T - 1$
@@ -262,7 +262,7 @@ $t_{\text{вх}}$, $\tau$ & Part.t\_in, Part.tau & момент надходже
 -- & Place.consumers & переходи, для яких позиція вхідна \\ \hline
 -- & Simulator.rng, Simulator.\_order & генератори затримок і деталей та вибору серед конфліктних переходів \\ \hline
 $\Delta t_j$ & dt у ConveyorStats.advance & тривалість інтервалу незмінного стану після перехідного періоду \\ \hline
-$\sum M_{F_i,j} \Delta t_j$, $\sum M_{B_i,j} \Delta t_j$ & \_free\_area, \_queue\_area & суми для $U_i = 1 - \frac{1}{T}\sum M_{F_i,j} \Delta t_j$ і $\overline{B}_i$ (формули~\eqref{eq:u}, \eqref{eq:b}) \\ \hline
+$\sum M_{F_i,j} \Delta t_j$, $\sum M_{B_i,j} \Delta t_j$ & \_free\_area, \_queue\_area & суми для $U_i = 1 - \frac{1}{T}\sum M_{F_i,j} \Delta t_j$ і $\overline{B}_i$ (формули~\eqref{eq:u},~\eqref{eq:b}) \\ \hline
 $\sum K_j \Delta t_j$, $\sum K_j^2 \Delta t_j$ & \_busy\_area, \_busy\_sq\_area & суми для $\overline{K}$ і $\sigma_K$ (формула~\eqref{eq:k}) \\ \hline
 $\sum_{j:\,K_j = k} \Delta t_j$ & \_busy\_time & сума для $P_k$ (формула~\eqref{eq:pk}) \\ \hline
 $\sum L_j \Delta t_j$ & \_in\_system\_area & сума для $\overline{L}$ (формула~\eqref{eq:little}) \\ \hline
@@ -392,7 +392,7 @@ $b_i = 0$. Середні за прогонами значення вихідн�
   затримки мережі сталі, і її поведінку можна розрахувати вручну: деталі, що надходять
   з інтервалом 0,25~хв, по черзі приймають пристрої 1, 2, 3 і 4, кожен з яких звільняється
   саме тоді, коли під'їжджає його наступна деталь, а п'ятий пристрій не працює; повернень
-  немає, $U_1 = \ldots = U_4 = 1$, час перебування деталей дорівнює 1, 2, 3 і 4~хв, тож
+  немає, $U_1 = \cdots = U_4 = 1$, час перебування деталей дорівнює 1, 2, 3 і 4~хв, тож
   $\overline{W} = 2{,}5$~хв, $\sigma_W = \sqrt{1{,}25} \approx 1{,}118$~хв, $s_{\overline{W}} = 0$;
   результати прогонів збігаються з розрахунком точно;
 \item буфер на одну деталь дає змогу прийняти деталь, коли пристрій зайнятий: перші

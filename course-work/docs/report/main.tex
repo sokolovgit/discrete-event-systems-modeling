@@ -50,6 +50,8 @@
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
 \emergencystretch=3em
+% Без переносів розтягнуті рядки неминучі; Underfull лише засмічував би лог.
+\hbadness=10000
 % Комірки таблиць -- по лівому краю і без переносів посеред слова.
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{#1}}
 % Числа для анотації -- з попереднього прогону цього ж документа.
