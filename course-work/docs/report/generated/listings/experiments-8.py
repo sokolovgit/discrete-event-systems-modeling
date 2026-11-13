@@ -30,12 +30,3 @@ def shortlist(screened: pd.DataFrame) -> pd.DataFrame:
     limit = stats.t.ppf(1 - SCREEN_ALPHA, len(table) - 1)
     summary["kept"] = summary.d <= limit * summary.se
     return summary.sort_values("W")
-
-
-def capacity(placements: Sequence[str]) -> pd.DataFrame:
-    rows = []
-    for buffers in placements:
-        params = ConveyorParams(buffers=tuple(int(b) for b in buffers.split(",")), lam=CAPACITY_LAM)
-        q = series(params, seed=FINAL_SEED).throughput
-        rows.append({"buffers": buffers, "Q": q.mean(), "eps": q.std(ddof=1) / 2})
-    return pd.DataFrame(rows)

@@ -11,7 +11,7 @@ from spn import Observer, Part, Simulator
 WARMUP, DURATION, OVER_DURATION, RUNS, SEED = 1_000.0, 20_000.0, 4_000.0, 80, 1
 EPS_REL, PILOT_SEEDS, PILOT_UNTIL, OVER_UNTIL, PILOT_STEP = 0.10, 5, 60_000.0, 5_000.0, 250.0
 SCREEN_RUNS, SCREEN_ALPHA, FINAL_TOP, TOTAL_BUFFER, DEVICES = 10, 0.001, 10, 10, range(3, 9)
-FINAL_SEED, WINDOW, CAPACITY_LAM = SEED + SCREEN_RUNS, 500.0, 6.0
+FINAL_SEED, WINDOW = SEED + SCREEN_RUNS, 500.0
 SAMPLE_STEP, LAGS, BINS, MIN_COUNT, ALPHA = 1_600, (1, 100, 400, 800, 1_600, 3_200), 20, 5, 0.05
 
 BASE = ConveyorParams()
@@ -257,15 +257,6 @@ def final(kept: Sequence[str]) -> pd.DataFrame:
         frame.insert(0, "buffers", buffers)
         frames.append(frame)
     return pd.concat(frames, ignore_index=True)
-
-
-def capacity(placements: Sequence[str]) -> pd.DataFrame:
-    rows = []
-    for buffers in placements:
-        params = ConveyorParams(buffers=tuple(int(b) for b in buffers.split(",")), lam=CAPACITY_LAM)
-        q = series(params, seed=FINAL_SEED).throughput
-        rows.append({"buffers": buffers, "Q": q.mean(), "eps": q.std(ddof=1) / 2})
-    return pd.DataFrame(rows)
 
 
 def devices() -> pd.DataFrame:

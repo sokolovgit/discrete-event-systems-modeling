@@ -13,7 +13,6 @@ from verification.publish import BLUE, INK, ORANGE, _style
 
 from experiments.experiments import (
     BASE,
-    CAPACITY_LAM,
     DEVICES,
     DURATION,
     EPS_REL,
@@ -33,7 +32,6 @@ from experiments.experiments import (
     WINDOW,
     anova,
     base_runs,
-    capacity,
     chi2_test,
     cycle_shares,
     decomposition,
@@ -350,22 +348,22 @@ def _final_summary(finals: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values("W").reset_index(drop=True)
 
 
-def _final_table(summary: pd.DataFrame, short: pd.DataFrame, cap: pd.DataFrame) -> str:
+def _final_table(summary: pd.DataFrame, short: pd.DataFrame) -> str:
     rows = []
     rank = {b: i for i, b in enumerate(short.index, start=1)}
     for _, r in summary.iterrows():
         stage = "залишено" if short.kept[r.buffers] else "відкинуто"
         rows.append([_placement(r.buffers), str(rank[r.buffers]), num(r.W, 3),
                      "--" if r.best else num(r.d, 3), "--" if r.best else num(r.eps, 3),
-                     num(r.R, 3), num(cap.Q[r.buffers], 3), stage])  # fmt: skip
+                     num(r.R, 3), stage])  # fmt: skip
     return table(
-        "|L{2.5cm}|L{1.9cm}|L{1.5cm}|L{1.6cm}|L{1.5cm}|L{1.2cm}|L{1.9cm}|L{2.1cm}|",
+        "|L{2.8cm}|L{2.2cm}|L{1.7cm}|L{1.8cm}|L{1.7cm}|L{1.5cm}|L{2.5cm}|",
         r"Десять найкращих за першим етапом розміщень буферів, упорядковані за $\overline{W}$ "
         "за другим етапом",
         "tab:exp-final",
         [r"$(b_1, \ldots, b_5)$", "Місце за першим етапом", r"$\overline{W}$, хв",
          r"$\overline{\Delta W}$, хв", r"$\varepsilon_{\Delta}$, хв", r"$\overline{R}$",
-         rf"$Q$ за $\lambda = {CAPACITY_LAM:.0f}$, дет./хв", "Перший етап"],
+         "Перший етап"],
         rows,
         source=SOURCE,
     )  # fmt: skip
@@ -511,12 +509,6 @@ def main() -> None:
     pair = finals.pivot(index="seed", columns="buffers", values="sojourn_mean")
     pair_d = pair[second.buffers] - pair[best.buffers]
     pair_t = pair_d.mean() / (pair_d.std(ddof=1) / np.sqrt(len(pair_d)))
-    by_w = list(summary.buffers)
-    cap = _cached("capacity", lambda: capacity(["0,0,0,0,0", *summary.buffers]))
-    cap = cap.set_index("buffers")
-    buffered = {b: sum(int(x) > 0 for x in b.split(",")) for b in by_w}
-    cap_groups = pd.Series({b: cap.Q[b] for b in by_w}).groupby(buffered).mean()
-    cap_rank = sorted(by_w, key=lambda b: -cap.Q[b])
     screen_rank = {b: i for i, b in enumerate(short.index, start=1)}
     moved = [b for i, b in enumerate(summary.buffers, start=1) if screen_rank[b] != i]
     rank = short.reset_index().reset_index().set_index("buffers")["index"] + 1
@@ -598,22 +590,8 @@ def main() -> None:
         "expNearestLimit": num(limit * short[~short.kept].se.iloc[0], 3),
         "expBest": _placement(best.buffers),
         "expBestW": num(best.W, 3),
-        "expCapLam": f"{CAPACITY_LAM:.0f}",
         "expWMin": num(frame.sojourn_min.min(), 2),
         "expWMax": num(frame.sojourn_max.max(), 1),
-        "expCapBase": num(cap.Q["0,0,0,0,0"], 2),
-        "expCapBaseEps": num(cap.eps["0,0,0,0,0"], 3),
-        "expCapBest": num(cap.Q[best.buffers], 2),
-        "expCapMax": _placement(cap_rank[0]),
-        "expCapMaxQ": num(cap.Q[cap_rank[0]], 2),
-        "expCapEpsMax": num(cap.eps[by_w].max(), 3),
-        "expCapFive": num(cap_groups[5], 2),
-        "expCapFour": num(cap_groups[4], 2),
-        "expCapThree": num(cap_groups[3], 2),
-        "expCapMaxDW": num(summary.set_index("buffers").W[cap_rank[0]] - best.W, 2),
-        "expCapMaxDWPct": num(
-            100 * (summary.set_index("buffers").W[cap_rank[0]] - best.W) / best.W, 0
-        ),
         "expSecondD": num(second.d, 3),
         "expSecondEps": num(second.eps, 3),
         "expSecondPct": num(100 * second.d / best.W, 1),
@@ -657,7 +635,7 @@ def main() -> None:
             "tab:exp-anova-buf1",
         ),
     )
-    _write("exp-final", _final_table(summary, short, cap))
+    _write("exp-final", _final_table(summary, short))
     _write("exp-devices", _devices_table(dev_summary))
     _write("exp-decomp", decomp_tex)
     _write(

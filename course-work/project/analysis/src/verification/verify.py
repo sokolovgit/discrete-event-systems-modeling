@@ -14,6 +14,7 @@ WARMUP, DURATION, RUNS, SEED = 1_000.0, 20_000.0, 5, 1
 LONG_DURATION = 130_000.0
 LAMBDAS = (0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5)
 SERIES_LAMBDAS, SERIES_UNTIL, SERIES_BIN = (4.0, 6.0), 2_000.0, 25.0
+EDGE_LAMBDAS, EDGE_DURATIONS = (4.85, 4.9), (20_000.0, 80_000.0)
 
 Check = Callable[[pd.Series, pd.Series], bool]
 
@@ -203,6 +204,11 @@ def simulate() -> tuple[pd.DataFrame, pd.DataFrame]:
         groups[f"l{i}"] = replications(
             ConveyorParams(lam=lam), runs=RUNS, warmup=WARMUP, duration=DURATION, seed=SEED
         )
+    for i, lam in enumerate(EDGE_LAMBDAS):
+        for j, duration in enumerate(EDGE_DURATIONS):
+            groups[f"e{i}{j}"] = replications(
+                ConveyorParams(lam=lam), runs=RUNS, warmup=WARMUP, duration=duration, seed=SEED
+            )
     groups["long"] = replications(BASE, runs=1, warmup=WARMUP, duration=LONG_DURATION, seed=SEED)
     groups["o"] = replications(
         ConveyorParams(lam=SERIES_LAMBDAS[1]),
