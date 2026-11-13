@@ -183,7 +183,7 @@ def _conditions_numbers(cond: pd.DataFrame) -> dict[str, str]:
 
 
 def _int(x: float) -> str:
-    return f"{int(x):,}".replace(",", r"\,")
+    return f"{int(x):,}".replace(",", r"\,") if x >= 10_000 else str(int(x))
 
 
 def main() -> None:

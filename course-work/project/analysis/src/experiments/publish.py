@@ -170,7 +170,7 @@ def _chi2_table(tests: list[dict], mix: dict) -> str:
         mean, std = dist.mean(*r["params"]), dist.std(*r["params"])
         rows.append([r["law"], num(mean, 2), num(std, 2), str(r["bins"]), str(r["df"]),
                      num(r["chi2"], 1), num(r["critical"], 1), _verdict(r)])  # fmt: skip
-    rows.append([r"суміш~\eqref{eq:mixture-exp}", num(mix["mean"], 2), num(mix["std"], 2),
+    rows.append(["суміш зсунутих експонент", num(mix["mean"], 2), num(mix["std"], 2),
                  str(mix["bins"]), str(mix["df"]), num(mix["chi2"], 1), num(mix["critical"], 1),
                  _verdict(mix)])  # fmt: skip
     return table(
@@ -321,7 +321,15 @@ def _anova_table(rows: list[tuple[str, dict]], caption: str, label: str) -> str:
         "|L{4.4cm}|L{0.8cm}|L{2.1cm}|L{2.1cm}|L{1.6cm}|L{1.4cm}|L{2.2cm}|",
         caption,
         label,
-        ["Відгук і фактор", "$q$", "$D_f$", "$D_r$", "$F$", r"$F_{0{,}05}$", "Вплив"],
+        [
+            "Відгук (одиниця) і фактор",
+            "$q$",
+            r"$D_f$, од.$^2$",
+            r"$D_r$, од.$^2$",
+            "$F$",
+            r"$F_{0{,}05}$",
+            "Вплив",
+        ],
         body,
         source=SOURCE,
     )
@@ -523,12 +531,14 @@ def main() -> None:
         over = [n for n in DEVICES if n not in stable]
         dev_anova.append(
             (
-                rf"$\overline{{W}}$, $n = {stable[0]}, \ldots, {stable[-1]}$, $b_i = {b}$",
+                rf"$\overline{{W}}$ (хв), $n = {stable[0]}, \ldots, {stable[-1]}$, $b_i = {b}$",
                 anova([part[part.n == n].sojourn_mean.to_numpy() for n in stable]),
             )
         )
         q_groups = [part[part.n == n].throughput.to_numpy() for n in over]
-        dev_anova.append((rf"$Q$, $n = {over[0]}, {over[-1]}$, $b_i = {b}$", anova(q_groups)))
+        dev_anova.append(
+            (rf"$Q$ (дет./хв), $n = {over[0]}, {over[-1]}$, $b_i = {b}$", anova(q_groups))
+        )
 
     decomp_tex, dev_diffs = _decomposition_table(dev)
     base_traj = traj[traj.config == "базові значення"]
@@ -630,7 +640,7 @@ def main() -> None:
     _write(
         "exp-anova-buf1",
         _anova_table(
-            [(r"$\overline{W}$, наявність буферів", buf_anova)],
+            [(r"$\overline{W}$ (хв), наявність буферів", buf_anova)],
             "Дисперсійний аналіз впливу буферів на одну деталь",
             "tab:exp-anova-buf1",
         ),
