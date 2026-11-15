@@ -2,16 +2,9 @@
 % і посібником ModSimKR (додатки А--В), оформлення -- ДСТУ 3008:2015.
 \documentclass[coursework]{kpi-thesis}
 \usepackage{kpi-titles}
-\usepackage{needspace}
-% Нумерований перелік «1)» (посібник, с. 99); клас за методичкою диплома ставить «а)».
-\setlist*[enumerate,1]{label=\arabic*)}
-% Псевдокод: ключові слова англійською, як в алгоритмах посібника; підпис -- як у таблиць.
-\usepackage{algorithm}
-\usepackage[noend]{algpseudocode}
-\floatname{algorithm}{Алгоритм}
-\floatplacement{algorithm}{H}
-\numberwithin{algorithm}{section}
-\captionsetup*[algorithm]{labelsep=kpidash, justification=raggedright, singlelinecheck=false}
+% Посібник курсової ModSimKR: поля 20 мм з усіх боків (розд. 4.5), без переносів слів (с. 96),
+% перелік «1)» (с. 99). Псевдокод -- ключовими словами англійською, як в алгоритмах посібника.
+\kpisetup{left-margin=20mm, hyphenation=false, enumerate=arabic, algorithms}
 \algrenewcommand\algorithmicrequire{\textbf{Input:}}
 \algrenewcommand\algorithmicensure{\textbf{Output:}}
 \algrenewcommand\alglinenumber[1]{\small #1}
@@ -21,7 +14,6 @@
 \lstdefinestyle{fragment}{style=kpicode, language=Python,
   basicstyle=\setstretch{1}\ttfamily\fontsize{12}{14}\selectfont}
 % Лістинги додатків -- fvextra: listings під XeLaTeX переставляє розділові знаки біля кирилиці.
-\usepackage{fvextra}
 \NewDocumentCommand\codefragment{m m m}{%
   \par{\raggedright #1 (файл \detokenize{#2}):\par}
   \VerbatimInput[fontsize=\setstretch{1}\fontsize{10}{11.5}\selectfont,
@@ -43,17 +35,6 @@
   advisor       = {асистент Коринецький Дмитро Сергійович},
   year          = {2026},
 }
-% Поля курсової -- 20 мм з усіх боків (посібник ModSimKR, розд. 4.5), а не 30 мм зліва, як у дипломі.
-\geometry{left=20mm}
-\setlength{\headwidth}{\textwidth}
-% Посібник (с. 96): переноси слів не використовуються.
-\hyphenpenalty=10000
-\exhyphenpenalty=10000
-\emergencystretch=3em
-% Без переносів розтягнуті рядки неминучі; Underfull лише засмічував би лог.
-\hbadness=10000
-% Комірки таблиць -- по лівому краю і без переносів посеред слова.
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}p{#1}}
 % Числа для анотації -- з попереднього прогону цього ж документа.
 \kpiloadstats{self}{build/main.kpistats}
 
