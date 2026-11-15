@@ -14,3 +14,8 @@ def transient(means: pd.Series) -> float:
     early = means[means.index < OVER_UNTIL]
     inside = ((early - steady).abs() < EPS_REL * steady)[::-1].cummin()[::-1]
     return float(inside.idxmax()) if inside.any() else float("nan")
+
+
+def late_start() -> pd.DataFrame:
+    runs = replications(BASE, runs=RUNS, warmup=LONG_WARMUP, duration=DURATION, seed=SEED)
+    return pd.DataFrame([r.row() for r in run_all(runs)])

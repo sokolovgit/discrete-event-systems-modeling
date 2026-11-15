@@ -69,7 +69,7 @@ def t_label(name: str) -> tuple[str, str, str, str]:
     if name.startswith("Обробка"):
         return (
             f"Обробка {idx(int(i))}",
-            f"<i>τ</i> ~ exp({dec(BASE.t_ob)})",
+            f"exp({dec(BASE.t_ob)})",
             "aboveleft",
             "under_right",
         )

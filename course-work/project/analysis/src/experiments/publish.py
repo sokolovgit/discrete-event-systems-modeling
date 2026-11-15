@@ -13,12 +13,16 @@ from verification.publish import BLUE, INK, ORANGE, _style
 
 from experiments.experiments import (
     BASE,
+    BUSY_DT,
+    BUSY_EVERY,
+    BUSY_LAGS,
     DEVICES,
     DURATION,
     EPS_REL,
     FINAL_SEED,
     FINAL_TOP,
     LAWS,
+    LONG_WARMUP,
     OVER_DURATION,
     OVER_UNTIL,
     PILOT,
@@ -32,6 +36,8 @@ from experiments.experiments import (
     WINDOW,
     anova,
     base_runs,
+    binomial_test,
+    busy_runs,
     chi2_test,
     cycle_shares,
     decomposition,
@@ -39,6 +45,7 @@ from experiments.experiments import (
     difference,
     duration,
     final,
+    late_start,
     mixture_cdf,
     mixture_test,
     normal_test,
@@ -490,6 +497,21 @@ def _base_cached() -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
     return frame, sample, acf, weights
 
 
+def _busy_cached() -> tuple[np.ndarray, pd.Series]:
+    paths = [OUT / f"{n}.csv" for n in ("busy", "busy-acf")]
+    if all(p.exists() for p in paths) and not FRESH:
+        return pd.read_csv(paths[0]).K.to_numpy(), pd.read_csv(paths[1]).set_index("lag").acf
+    sample, acf = busy_runs()
+    OUT.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame({"K": sample}).to_csv(paths[0], index=False)
+    acf.rename("acf").to_csv(paths[1], index_label="lag")
+    return sample, acf
+
+
+def _manual_ratio(results: list[dict]) -> float:
+    return min(r["f"] * (r["q"] - 1) / (r["q"] * r["p"] - 1) / r["critical"] for r in results)
+
+
 def main() -> None:
     plt.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "stix"})
     GENERATED.mkdir(parents=True, exist_ok=True)
@@ -501,6 +523,10 @@ def main() -> None:
     tests = [chi2_test(sample, law) for law in LAWS]
     mix = mixture_test(samples[samples.run >= RUNS // 2].W.to_numpy(), weights)
     u_tests = [normal_test(frame[f"utilization_{i}"].to_numpy()) for i in range(1, 6)]
+    busy_sample, busy_acf = _busy_cached()
+    busy = binomial_test(busy_sample, BASE.n)
+    late = _cached("late-start", late_start)
+    late_d, late_eps = difference(late.sojourn_mean, frame.sojourn_mean)
 
     base = _with_buffer_sum(frame)
     buf = _with_buffer_sum(_cached("buffers1", lambda: series(ConveyorParams.uniform(5, 1))))
@@ -541,6 +567,7 @@ def main() -> None:
         )
 
     decomp_tex, dev_diffs = _decomposition_table(dev)
+    manual_ratio = _manual_ratio([buf_anova, *(r for _, r in dev_anova)])
     base_traj = traj[traj.config == "базові значення"]
     end = base_traj[base_traj.t == base_traj.t.max()].W
     warm = {name: transient(windowed(traj[traj.config == name],
@@ -565,6 +592,25 @@ def main() -> None:
         "expStepMin": _int(SAMPLE_STEP / BASE.lam),
         "expSample": _int(len(sample)),
         "expMixSample": _int(mix["size"]),
+        "expMixParams": str(len(weights)),
+        "expBusyDt": num(BUSY_DT, 2),
+        "expBusyStep": num(BUSY_DT * BUSY_EVERY, 1),
+        "expBusyAcfOne": num(busy_acf.iloc[0], 2),
+        "expBusyAcfCycle": num(busy_acf.iloc[BUSY_LAGS.index(17)], 2),
+        "expBusyAcfStep": num(abs(busy_acf.iloc[-1]), 2),
+        "expBusySize": _int(busy["size"]),
+        "expBusyP": num(busy["p"], 3),
+        "expBusyDf": str(busy["df"]),
+        "expBusyChiSq": num(busy["chi2"], 0),
+        "expBusyCrit": num(busy["critical"], 1),
+        "expBusyVerdict": _verdict(busy),
+        "expLateWarmup": _int(LONG_WARMUP),
+        "expLateD": num(late_d, 3),
+        "expLateEps": num(late_eps, 3),
+        "expUOneMin": num(frame.utilization_1.min(), 3),
+        "expUOneMax": num(frame.utilization_1.max(), 3),
+        "expUFiveMin": num(frame.utilization_5.min(), 3),
+        "expUFiveMax": num(frame.utilization_5.max(), 3),
         "expMixHalf": str(RUNS // 2),
         "expAcfOne": num(acf.iloc[0], 3),
         "expAcfH": num(acf[100], 3),
@@ -602,6 +648,7 @@ def main() -> None:
         "expBestW": num(best.W, 3),
         "expWMin": num(frame.sojourn_min.min(), 2),
         "expWMax": num(frame.sojourn_max.max(), 1),
+        "expAnovaManual": str(int(manual_ratio)),
         "expSecondD": num(second.d, 3),
         "expSecondEps": num(second.eps, 3),
         "expSecondPct": num(100 * second.d / best.W, 1),

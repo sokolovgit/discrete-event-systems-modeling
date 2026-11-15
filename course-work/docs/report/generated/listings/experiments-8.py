@@ -1,32 +1,22 @@
-def placements(total: int = TOTAL_BUFFER, n: int = 5) -> list[tuple[int, ...]]:
-    result = []
-    for cuts in combinations(range(total + n - 1), n - 1):
-        bounds = (-1, *cuts, total + n - 1)
-        result.append(tuple(bounds[i + 1] - bounds[i] - 1 for i in range(n)))
-    return result
+def series(params: ConveyorParams, runs: int = RUNS, seed: int = SEED) -> pd.DataFrame:
+    duration = OVER_DURATION if overloaded(params) else DURATION
+    results = run_all(replications(params, runs=runs, warmup=WARMUP, duration=duration, seed=seed))
+    frame = pd.DataFrame([r.row() for r in results])
+    frame.insert(0, "seed", range(seed, seed + runs))
+    return frame
 
 
-def screen() -> pd.DataFrame:
-    tasks = [
-        Run(ConveyorParams(buffers=b), SEED + k, WARMUP, DURATION)
-        for b in placements()
-        for k in range(SCREEN_RUNS)
-    ]
-    results = run_all(tasks)
-    return pd.DataFrame(
-        {"buffers": ",".join(map(str, run.params.buffers)), "seed": run.seed,
-         "W": r.sojourn_mean, "R": r.returns_mean, "Q": r.throughput}
-        for run, r in zip(tasks, results, strict=True)
-    )
+def anova(groups: Sequence[np.ndarray]) -> dict:
+    y = np.array(groups)
+    q, p = y.shape
+    means = y.mean(axis=1)
+    d_f = p * ((means - means.mean()) ** 2).sum() / (q - 1)
+    d_r = ((y - means[:, None]) ** 2).sum() / (q * (p - 1))
+    critical = float(stats.f.ppf(1 - ALPHA, q - 1, q * (p - 1)))
+    return {"q": q, "p": p, "d_f": d_f, "d_r": d_r, "f": d_f / d_r, "critical": critical,
+            "significant": d_f / d_r > critical}
 
 
-def shortlist(screened: pd.DataFrame) -> pd.DataFrame:
-    table = screened.pivot(index="seed", columns="buffers", values="W")
-    best = table.mean().idxmin()
-    d = table.sub(table[best], axis=0)
-    summary = pd.DataFrame(
-        {"W": table.mean(), "d": d.mean(), "se": d.std(ddof=1) / np.sqrt(len(table))}
-    )
-    limit = stats.t.ppf(1 - SCREEN_ALPHA, len(table) - 1)
-    summary["kept"] = summary.d <= limit * summary.se
-    return summary.sort_values("W")
+def difference(a: pd.Series, b: pd.Series) -> tuple[float, float]:
+    d = a.to_numpy() - b.to_numpy()
+    return float(d.mean()), float(d.std(ddof=1) / 2)

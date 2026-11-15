@@ -1,49 +1,13 @@
-VARIANTS = {
-    "Base": ConveyorParams(),
-    "One": ConveyorParams(buffers=(0, 1, 1, 1, 7)),
-    "Two": ConveyorParams.uniform(6),
-    "Three": ConveyorParams(buffers=(0, 1, 1, 1, 2)),
-    "Four": ConveyorParams(buffers=(0, 1, 1, 1, 1, 1)),
-}
-
-
-LOADS = {"A": 4.0, "B": 4.5}
-
-
-def conditions() -> pd.DataFrame:
-    configs = {f"{v} {load}": _params(v, load) for load in LOADS for v in VARIANTS}
-    traj = trajectories(configs)
+def decomposition(dev: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    for name in configs:
-        t = traj[traj.config == name]
-        variant, load = name.split()
-        rows.append({"variant": variant, "load": load, "T": duration(t, "W"),
-                     "warm": transient(windowed(t, "W"))})
-    return pd.DataFrame(rows)
-
-
-def settings(cond: pd.DataFrame, load: str) -> tuple[float, float]:
-    c = cond[cond.load == load]
-    warmup = max(WARMUP, 2 * c.warm.max())
-    observe = max(DURATION, math.ceil((c["T"].max() - warmup) / 1000) * 1000)
-    return warmup, observe
-
-
-def _series(name: str, load: str, warmup: float, observe: float) -> pd.DataFrame:
-    params = _params(name, load)
-    results = run_all(replications(params, runs=RUNS, warmup=warmup, duration=observe, seed=SEED,
-                                   keep_sojourn=True))
-    rows = []
-    for k, r in enumerate(results):
-        row = r.row()
-        n = params.n
-        rows.append({"variant": name, "load": load, "seed": SEED + k, "n": n,
-                     "places": sum(params.buffers), "Q": row["throughput"],
-                     "W": row["sojourn_mean"], "W95": float(np.quantile(r.sojourn, QUANTILE)),
-                     "R": row["returns_mean"],
-                     "U": max(row[f"utilization_{i}"] for i in range(1, n + 1)),
-                     "U1": row["utilization_1"],
-                     "Ulast": row[f"utilization_{n}"],
-                     "Uarg": max(range(1, n + 1), key=lambda i: row[f"utilization_{i}"]),
-                     "B": sum(row[f"queue_mean_{i}"] for i in range(1, n + 1))})
+    for n, b in dev[["n", "b"]].drop_duplicates().sort_values(["n", "b"]).itertuples(index=False):
+        g = dev[(dev.n == n) & (dev.b == b)]
+        params = ConveyorParams.uniform(int(n), int(b))
+        if overloaded(params):
+            continue
+        wait = sum(g[f"queue_mean_{i}"] for i in range(1, params.n + 1)) / params.lam
+        back = g.returns_mean * params.t_ret
+        rows.append({"n": n, "b": b, "W": g.sojourn_mean.mean(), "wait": wait.mean(),
+                     "back": back.mean(),
+                     "move": (g.sojourn_mean - params.t_ob - back - wait).mean()})
     return pd.DataFrame(rows)
