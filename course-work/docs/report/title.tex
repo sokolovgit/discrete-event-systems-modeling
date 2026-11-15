@@ -1,0 +1,53 @@
+% Титульна сторінка за зразком посібника ModSimKR (додаток А): дві колонки, керівник ліворуч,
+% виконавець праворуч. Загальний \kpiCourseworkTitle кафедри має іншу будову.
+\makeatletter
+\begingroup
+\newgeometry{left=20mm,right=20mm,top=20mm,bottom=20mm}%
+\thispagestyle{empty}%
+\setstretch{1.15}%
+\begin{center}
+\includegraphics[width=103mm]{kpi-emblem.png}
+
+\vspace{0.4cm}
+МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ
+
+НАЦІОНАЛЬНИЙ ТЕХНІЧНИЙ УНІВЕРСИТЕТ УКРАЇНИ
+
+«КИЇВСЬКИЙ ПОЛІТЕХНІЧНИЙ ІНСТИТУТ імені ІГОРЯ СІКОРСЬКОГО»
+
+\MakeUppercase{\kpi@g{department}}
+
+\vspace{2cm}
+Курсова робота з освітнього компонента
+
+«\kpi@g{discipline}»
+
+\vspace{0.5cm}
+Тема: \textbf{\kpi@g{title}}
+\end{center}
+
+\vspace{2cm}
+\noindent
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.45\textwidth}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}@{}}
+\textbf{Керівник:} && \textbf{Виконавець:} \\
+\kpi@g{advisor} && \kpi@g{student} \\[0.3cm]
+«Допущено до захисту» && \kpiStudentWord\ групи \kpi@g{group} \\
+&& залікова книжка № \sigline{2.5cm} \\
+\sigline{6cm} && \sigline{6cm} \\
+«\sigline{0.8cm}» \sigline{3cm} 20\sigline{0.6cm} р.
+  && «\sigline{0.8cm}» \sigline{3cm} 20\sigline{0.6cm} р. \\[0.6cm]
+Захищено з оцінкою && \\
+\sigline{6cm} && \\[0.3cm]
+Члени комісії: && \\
+\sigline{6cm} && Олександр СТЕЛЬМАХ \\
+\sigline{6cm} && Дмитро КОРИНЕЦЬКИЙ \\
+\end{tabular}
+
+\vfill
+\begin{center}
+\textbf{Київ -- \kpi@g{year}}
+\end{center}
+\restoregeometry
+\endgroup
+\clearpage
+\makeatother

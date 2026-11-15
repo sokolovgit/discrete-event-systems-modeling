@@ -1,0 +1,29 @@
+KPI := '/Users/qwertannov/Documents/projects/kpi-thesis'
+# Ім'я PDF для здачі
+OUT := 'Соколов_Олександр_ІП-33_курсова'
+
+export PATH := '/Library/TeX/texbin:' + env('PATH')
+
+default:
+    @just --list
+
+# Зібрати build/main.pdf
+build:
+    latexmk -silent main.tex
+
+# Зібрати й скопіювати в build/OUT.pdf
+all: build
+    cp build/main.pdf "build/{{OUT}}.pdf"
+    @echo "-> build/{{OUT}}.pdf"
+
+# Перезбирати при кожному збереженні
+watch:
+    latexmk -pvc main.tex
+
+# Перевірки нормоконтролю
+check:
+    python3 -I "{{KPI}}/scripts/check.py" .
+
+# Прибрати проміжні файли
+clean:
+    rm -rf build

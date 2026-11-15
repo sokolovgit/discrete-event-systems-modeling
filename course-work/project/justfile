@@ -1,0 +1,64 @@
+# Курсова B17: модель конвеєра (мережа Петрі), перевірки, рисунки для записки.
+# Рушій, аналіз і графіки — Python; PetriObj (Java) — лише незалежна звірка.
+# PetriObjModelPaint (рушій Стеценко) — лише для незалежної перевірки мережі.
+
+MEDIA := justfile_directory() / '../docs/report/media'
+JAR := env('PETRIOBJ_JAR', env('HOME') / 'sdk/petriobjmodelpaint/petri-swing-ui-2.3.0-macos/petri-swing-ui-macos.jar')
+
+_default:
+    @just --list
+
+# Посилання на jar PetriObj для jdtls (Zed) у petriobj/lib
+setup:
+    mkdir -p petriobj/lib
+    ln -sf "{{JAR}}" petriobj/lib/petriobj.jar
+
+# Тести рушія і моделі
+test *ARGS:
+    uv run --package spn-engine pytest engine {{ARGS}}
+    uv run --package b17-conveyor pytest model {{ARGS}}
+
+# Серія прогонів: just run --buffers 1,1,1,1,1 --runs 20 --csv analysis/results/b1.csv
+run *ARGS:
+    uv run --package b17-conveyor python -m conveyor run {{ARGS}}
+
+# Протокол подій: just trace --until 15
+trace *ARGS:
+    uv run --package b17-conveyor python -m conveyor trace {{ARGS}}
+
+# Верифікація: таблиці й протокол подій для записки (docs/report/generated/)
+verify:
+    uv run --package b17-analysis python -m verification.publish
+
+# Експериментальне дослідження: таблиці й графіки розділу 4 (docs/report/generated/)
+experiments: && listings
+    uv run --package b17-analysis python -m experiments.publish
+
+# Пробний запуск пропозицій розділу 5
+proposals:
+    uv run --package b17-analysis python -m experiments.proposals
+
+# Мережа розділу 2 проти рушія PetriObjModelPaint і прямої подієвої моделі
+check-net:
+    uv run --package b17-analysis python -m verification.petriobj
+
+# Рисунок мережі для записки (draw.io → PDF)
+net-figure:
+    uv run --package b17-utils python -m petrinet.diagram {{MEDIA}}/petri-net.drawio pdf
+    pdftocairo -pdf {{MEDIA}}/petri-net.pdf {{MEDIA}}/petri-net.tmp.pdf && mv {{MEDIA}}/petri-net.tmp.pdf {{MEDIA}}/petri-net.pdf
+
+# Діаграми класів рушія і моделі для розділу 3 (draw.io → PDF)
+uml:
+    uv run --package b17-utils python -m report.uml
+
+# Знімок вікна PetriObjModelPaint з мережею базової моделі після прогону (додаток Б)
+petriobj-shot: pnml
+    java -cp "{{JAR}}" petriobj/src/AppShot.java utils/out/conveyor_n5.pnml 20000 run ../docs/report/media/screen-petriobj.png 0.85 960
+
+# PNML мережі для редактора PetriObjModelPaint: just pnml 5 1,1,1,1,1
+pnml N="5" B="":
+    uv run --package b17-utils python -m petrinet.layout {{N}} {{B}}
+
+# Фрагменти коду для додатків записки (docs/report/generated/listings/)
+listings:
+    uv run --package b17-utils python -m report.listings

@@ -1,0 +1,61 @@
+% Курсова з «Моделювання систем»: склад і порядок -- за Вказівками до курсової роботи
+% і посібником ModSimKR (додатки А--В), оформлення -- ДСТУ 3008:2015.
+\documentclass[coursework]{kpi-thesis}
+\usepackage{kpi-titles}
+% Посібник курсової ModSimKR: поля 20 мм з усіх боків (розд. 4.5), без переносів слів (с. 96),
+% перелік «1)» (с. 99). Псевдокод -- ключовими словами англійською, як в алгоритмах посібника.
+\kpisetup{left-margin=20mm, hyphenation=false, enumerate=arabic, algorithms}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\algrenewcommand\alglinenumber[1]{\small #1}
+\AtBeginEnvironment{algorithmic}{\setstretch{1.1}}
+% Фрагменти коду в тексті -- 12 пт (посібник, с. 97), лістинги в додатках -- 8 пт.
+% \setstretch першим: він повторно вмикає поточний розмір шрифту і скасував би \fontsize.
+\lstdefinestyle{fragment}{style=kpicode, language=Python,
+  basicstyle=\setstretch{1}\ttfamily\fontsize{12}{14}\selectfont}
+% Лістинги додатків -- fvextra: listings під XeLaTeX переставляє розділові знаки біля кирилиці.
+\NewDocumentCommand\codefragment{m m m}{%
+  \par{\raggedright #1 (файл \detokenize{#2}):\par}
+  \VerbatimInput[fontsize=\setstretch{1}\fontsize{10}{11.5}\selectfont,
+    breaklines=true, breakanywhere=true]{generated/#3}}
+% Числа з прогонів верифікації (just verify).
+\input{generated/verify-numbers}
+% Числа з прогонів експериментів (just experiments).
+\input{generated/exp-numbers}
+% Числа пробного запуску пропозицій (just proposals).
+\input{generated/prop-numbers}
+\kpiset{
+  title         = {Імітаційна модель конвеєрної системи з п'ятьма обслуговуючими пристроями
+                   на основі формального опису стохастичною мережею Петрі},
+  discipline    = {Моделювання систем. Курсова робота},
+  group         = {ІП-33},
+  course        = {IV},
+  gender        = {m},
+  student       = {Соколов Олександр Вячеславович},
+  advisor       = {асистент Коринецький Дмитро Сергійович},
+  year          = {2026},
+}
+% Числа для анотації -- з попереднього прогону цього ж документа.
+\kpiloadstats{self}{build/main.kpistats}
+
+\begin{document}
+\input{title}
+\mainmatter
+\input{chapters/00-task}
+\input{chapters/00-annotation}
+\tableofcontents
+
+\input{chapters/00-intro}
+\input{chapters/01-conceptual}
+\input{chapters/02-formal}
+\input{chapters/03-implementation}
+\input{chapters/04-experiments}
+\input{chapters/05-interpretation}
+\input{chapters/99-conclusions}
+\input{chapters/sources}
+
+\appendices
+\input{chapters/A-simulation}
+\input{chapters/B-results}
+\input{chapters/C-experiments}
+\end{document}
