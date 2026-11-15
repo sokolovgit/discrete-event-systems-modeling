@@ -1,0 +1,30 @@
+\appendix{Результати запуску моделі й протокол подій}\label{app:trace}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\textwidth]{screen-run.png}
+\caption{Результат серії з п'яти прогонів базової моделі (перехідний період 1000~хв, час спостереження 20\,000~хв)}
+\label{fig:screen-run}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\textwidth]{screen-tests.png}
+\caption{Результат виконання автоматичних тестів}
+\label{fig:screen-tests}
+\end{figure}
+
+\input{generated/verify-utilization}
+
+\input{generated/verify-buffers}
+
+\input{generated/verify-runs}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{screen-petriobj.png}
+\caption{Мережа базової моделі в PetriObjModelPaint після прогону тривалістю 20\,000~хв}
+\label{fig:screen-petriobj}
+\end{figure}
+
+\input{generated/trace}
