@@ -13,5 +13,7 @@
 
 Команди — у `justfile` (`just test`, `just run`, `just trace`, `just verify`, `just experiments`, `just check-net`, `just net-figure`, `just uml`, `just listings`, `just pnml`).
 
-⚠️ У тексті записки має бути **посилання на репозиторій з кодом** — вимога посібника (с. 8);
-цей репозиторій приватний, див. `../TODO.md`.
+Посилання на код у записці (вимога посібника, с. 8) веде на публічний репозиторій
+https://github.com/sokolovgit/conveyor-petri-net-simulation — знімок лише академічної частини:
+`engine/`, `model/`, верифікація, `experiments.py` і `petrinet` (layout, pnml) усередині `analysis/`,
+без генерації записки, утиліт і результатів. Після змін цього коду знімок оновлюється вручну.
