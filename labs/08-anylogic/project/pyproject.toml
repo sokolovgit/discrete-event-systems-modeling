@@ -1,0 +1,9 @@
+[project]
+name = "lab08-anylogic"
+version = "1.0.0"
+description = "Практикум 8: моделі конвеєра в AnyLogic (генератор .alp)"
+requires-python = ">=3.11"
+dependencies = ["pillow>=10"]
+
+[tool.uv]
+package = false

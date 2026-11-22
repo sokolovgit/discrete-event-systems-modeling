@@ -1,0 +1,49 @@
+# Комп'ютерний практикум 8 — моделі конвеєра в AnyLogic 8.9 PLE (замість Arena).
+# Моделі .alp генеруються з src/, відкриваються й запускаються в AnyLogic;
+# результати прогонів модель сама пише в out/*.csv.
+
+_default:
+    @just --list
+
+# Згенерувати обидві моделі (--idle: стара перевірка «пристрій вільний» для порівняння)
+models *FLAGS:
+    @uv run python src/conveyor.py {{FLAGS}}
+
+# Відкрити модель в AnyLogic: just open flat | just open hier
+open NAME: models
+    open -a "AnyLogic 8 PLE" "$PWD/models/conveyor_{{NAME}}/conveyor_{{NAME}}.alp"
+
+# Підсумки прогонів: середнє і півширина 95 % ДІ
+results:
+    @for f in out/*_summary.csv; do echo "== $f"; column -s, -t < "$f"; done
+
+# Скопіювати знімки у звіт
+sync-report:
+    #!/usr/bin/env python3
+    import pathlib, re, shutil
+    report = pathlib.Path("../docs/report/report.md").read_text(encoding="utf-8")
+    used = set(re.findall(r"assets/(p[\w]+\.png)", report))
+    assets = pathlib.Path("../docs/report/assets")
+    for f in assets.glob("p*.png"):
+        if f.name not in used:
+            f.unlink()
+    for name in sorted(used):
+        shutil.copy(pathlib.Path("out/shots") / name, assets / name)
+    print(f"рисунків у звіті: {len(used)}")
+
+SKILL := env('HOME') / '.claude/skills/kpi-lab-report'
+REPORT := '../docs/report/report.md'
+
+# Чернетка звіту
+report NAME='report.docx': sync-report
+    python3 {{SKILL}}/scripts/build_report.py {{REPORT}} {{NAME}}
+
+# Звіт + «Продовження таблиці N» за версткою Word, одразу PDF (macOS + Word)
+final NAME: sync-report
+    python3 {{SKILL}}/scripts/build_report.py {{REPORT}} {{NAME}}
+    python3 {{SKILL}}/scripts/continue_tables.py "../docs/report/{{NAME}}"
+    python3 {{SKILL}}/scripts/export_pdf.py "../docs/report/{{NAME}}"
+
+# Знімки-підказки з позначками для docs/defense.md
+guide:
+    @uv run python src/guide.py

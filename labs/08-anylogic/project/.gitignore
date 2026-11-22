@@ -1,0 +1,9 @@
+# AnyLogic: автозбереження і локальний classpath
+models/**/*.autosave
+models/**/*.original.alp
+out/anylogic.cp
+models/conveyor_plain/
+
+# сирі знімки вікон; позначені копії – у docs/report/assets і docs/defense
+out/shots/
+out/guide/

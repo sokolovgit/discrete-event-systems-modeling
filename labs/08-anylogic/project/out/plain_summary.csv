@@ -1,0 +1,11 @@
+metric,mean,half_width
+time_in_system,9.63926,0.11111
+load1,0.88478,0.00023
+load2,0.85498,0.00045
+load3,0.81396,0.00067
+load4,0.75856,0.00116
+load5,0.68978,0.00176
+busy,4.00206,0.00371
+returns_per_part,0.75124,0.01215
+processed_per_min,4.00001,0.00020
+waited_share,0.00000,0.00000
