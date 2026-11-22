@@ -20,6 +20,7 @@ members = [
     "lab05-petri-formalization",
     "lab06-petri-sim",
     "lab07-petri-objects",
+    "lab08-anylogic",
     "spn-engine",
 ]
 
@@ -322,6 +323,17 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "matplotlib", specifier = ">=3.8" }]
+
+[[package]]
+name = "lab08-anylogic"
+version = "1.0.0"
+source = { virtual = "labs/08-anylogic/project" }
+dependencies = [
+    { name = "pillow" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pillow", specifier = ">=10" }]
 
 [[package]]
 name = "matplotlib"
