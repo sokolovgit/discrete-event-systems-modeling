@@ -11,17 +11,22 @@ from spn import Simulator, Tracer
 
 from verification.petriobj import CASES as CHECK_CASES
 from verification.petriobj import OUT as CHECK_OUT
+from verification.simultaneity import LAMBDAS as SIM_LAMBDAS
+from verification.simultaneity import baseline, study
 from verification.speed import measure
 from verification.verify import (
     BASE,
     CHECK_RUNS,
+    DURATION,
     EDGE_DURATIONS,
     EDGE_LAMBDAS,
     LAMBDAS,
     LONG_DURATION,
+    RUNS,
     SERIES_LAMBDAS,
     SERIES_UNTIL,
     VARIANTS,
+    WARMUP,
     check,
     simulate,
 )
@@ -62,13 +67,46 @@ def _steady(groups: pd.Index) -> list[str]:
     return [f"v{i}" for i, v in enumerate(VARIANTS) if not v.overloaded and f"v{i}" in groups]
 
 
+def _dec(x: float) -> str:
+    return f"{x:g}".replace(".", "{,}")
+
+
+def _buffers_tex(b: tuple[int, ...]) -> str:
+    if len(set(b)) == 1:
+        return str(b[0])
+    return "(" + ",".join(map(str, b)) + ")"
+
+
+def _inputs(params: ConveyorParams) -> list[str]:
+    cells = {
+        "lam": _dec(params.lam),
+        "t_ob": _dec(params.t_ob),
+        "service": params.service,
+        "n": str(params.n),
+        "buffers": _buffers_tex(params.buffers),
+        "t_move": _dec(params.t_move),
+        "t_ret": _dec(params.t_ret),
+    }
+    base_n = BASE.n
+    changed = {
+        "lam": params.lam != BASE.lam,
+        "t_ob": params.t_ob != BASE.t_ob,
+        "service": params.service != BASE.service,
+        "n": params.n != base_n,
+        "buffers": params.n == base_n and params.buffers != BASE.buffers,
+        "t_move": params.t_move != BASE.t_move,
+        "t_ret": params.t_ret != BASE.t_ret,
+    }
+    return [rf"\textbf{{{v}}}" if changed[k] else v for k, v in cells.items()]
+
+
 def _variants_table(means: pd.DataFrame, spread: pd.Series) -> str:
     rows = []
-    for i, tex in enumerate(VARIANT_TEX):
-        s, over = means.loc[f"v{i}"], VARIANTS[i].overloaded
+    for i, v in enumerate(VARIANTS):
+        s = means.loc[f"v{i}"]
         tail = (
             [DASH] * 4
-            if over
+            if v.overloaded
             else [
                 num(s.sojourn_mean, 2),
                 num(spread[f"v{i}"], 2),
@@ -76,16 +114,26 @@ def _variants_table(means: pd.DataFrame, spread: pd.Series) -> str:
                 num(s.returns_mean),
             ]
         )
-        rows.append([str(i + 1), tex, num(s.throughput), num(s.busy_mean), *tail])  # fmt: skip
-    return table(
-        "|L{0.7cm}|L{3.6cm}|L{1.9cm}|L{1.5cm}|L{1.6cm}|L{1.8cm}|L{1.6cm}|L{1.5cm}|",
-        "Результати верифікації варіюванням вхідних змінних і параметрів",
+        rows.append([str(i + 1), *_inputs(v.params), num(s.throughput), num(s.busy_mean), *tail])
+    tex = table(
+        "|L{0.45cm}|L{0.75cm}|L{0.75cm}|L{0.9cm}|L{0.35cm}|L{1.65cm}|L{0.7cm}|L{0.7cm}|"
+        "L{1.0cm}|L{0.95cm}|L{1.05cm}|L{0.85cm}|L{0.95cm}|L{0.95cm}|",
+        "Результати верифікації варіюванням вхідних змінних і параметрів "
+        f"({RUNS} прогонів по {_thousands(WARMUP + DURATION)}~хв: відкидання перших "
+        f"{_thousands(WARMUP)}~хв, час спостереження {_thousands(DURATION)}~хв; "
+        r"$\lambda$ -- дет./хв, $Q$ -- дет./хв, часи -- хв; змінене значення виділено жирним)",
         "tab:verify",
-        ["№", "Змінена величина", r"$Q$, дет./хв", r"$\overline{K}$", r"$\overline{W}$, хв",
-         r"$s_{\overline{W}}$, хв", r"$\sigma_W$, хв", r"$\overline{R}$"],
+        ["№", r"$\lambda$", r"$t_{\text{об}}$", "закон", "$n$", "$b_i$", r"$t_{\text{пер}}$",
+         r"$t_{\text{пов}}$", "$Q$", r"$\overline{K}$", r"$\overline{W}$", r"$s_{\overline{W}}$",
+         r"$\sigma_W$", r"$\overline{R}$"],
         rows,
         source=SOURCE,
     )  # fmt: skip
+    return "{\\footnotesize\\setlength\\tabcolsep{2pt}\n" + tex + "}\n"
+
+
+def _thousands(x: float) -> str:
+    return f"{x:,.0f}".replace(",", r"\," if x >= 10_000 else "")
 
 
 def _utilization_table(means: pd.DataFrame) -> str:
@@ -161,7 +209,7 @@ def _independent_table(means: pd.DataFrame) -> str:
     rows = []
     for i, (name, *_) in enumerate(CHECK_CASES):
         po, des, own = check.loc[(name, "petriobj")], check.loc[(name, "des")], means.loc[f"c{i}"]
-        rows.append([CASE_TEX[name], num(po.W, 2), num(des.W, 2), num(own.sojourn_mean, 2),
+        rows.append([CASE_TEX[name], num(po.W), num(des.W), num(own.sojourn_mean),
                      num(po.R), num(des.R), num(own.returns_mean)])  # fmt: skip
     return table(
         "|L{3.4cm}|L{1.9cm}|L{1.9cm}|L{1.9cm}|L{1.9cm}|L{1.9cm}|L{1.9cm}|",
@@ -192,9 +240,9 @@ def _comparison_numbers(means: pd.DataFrame, spread: pd.Series) -> dict[str, str
 
 def _trace() -> tuple[str, tuple[float, float]]:
     model = build(BASE)
-    belt = model.belt[1:]
-    tracer = Tracer((model.net.place("A0"), *belt, *model.free, model.returns))
-    Simulator(model.net, seed=TRACE_SEED, observers=[tracer]).run(60.0)
+    belt = model.belt
+    tracer = Tracer((*belt, *model.free, model.returns))
+    Simulator(model, seed=TRACE_SEED, observers=[tracer]).run(60.0)
     back = next(r.t for r in tracer.records if r.transition == "Повернення" and r.kind == "вихід")
     lo, n = back - TRACE_SPAN, len(belt)
 
@@ -203,18 +251,18 @@ def _trace() -> tuple[str, tuple[float, float]]:
 
     rows = [
         [num(r.t, 3), r.kind, r.transition.replace("→", r"$\to$"),
-         num(r.part.t_in, 2) if r.part is not None else "",
-         digits(r.marking[: n + 1]), digits(r.marking[n + 1 : 2 * n + 1]), str(r.marking[-1])]
+         num(r.moment, 3) if r.kind == "вхід" else "",
+         digits(r.marking[:n]), digits(r.marking[n : 2 * n]), str(r.marking[-1])]
         for r in tracer.records
         if lo <= r.t <= back + 1e-9
     ]  # fmt: skip
     tex = table(
-        "|L{1.5cm}|L{1.4cm}|L{3cm}|L{2.3cm}|L{2.9cm}|L{2.5cm}|L{1cm}|",
+        "|L{1.4cm}|L{1.3cm}|L{3.0cm}|L{2.0cm}|L{2.5cm}|L{2.5cm}|L{0.9cm}|",
         rf"Фрагмент протоколу подій базової моделі від {num(lo, 2)} до {num(back, 2)} хв "
         "(маркування після події)",
         "tab:trace",
-        ["$t$, хв", "Подія", "Перехід", r"$t_{\text{вх}}$ деталі, хв",
-         r"$A_0 \ldots A_5$", r"$F_1 \ldots F_5$", "$R$"],
+        ["$t$, хв", "Подія", "Перехід", "Момент виходу, хв", r"$A_1 \ldots A_5$",
+         r"$F_1 \ldots F_5$", "$R$"],
         rows,
         source=SOURCE,
     )  # fmt: skip
@@ -241,7 +289,7 @@ def _plot_series(series: pd.DataFrame) -> None:
         ax.plot(s.t, s.L, color=color, linewidth=2)
         ax.set_title(rf"$\lambda = {num(lam, 0)}$ дет./хв", fontsize=12, color=INK)
         ax.set_xlabel("Час моделювання, хв", fontsize=12, color=INK)
-        ax.set_ylabel("Кількість деталей у системі", fontsize=12, color=INK)
+        ax.set_ylabel("Кількість деталей у системі, дет.", fontsize=12, color=INK)
         ax.set_xlim(0, SERIES_UNTIL)
         ax.set_ylim(0, None)
         _style(ax)
@@ -283,6 +331,10 @@ def main() -> int:
     over = means.loc[_v("n = 4")]
     print("замір прискорення…", flush=True)
     fast5, fast8 = measure(BASE), measure(ConveyorParams.uniform(8))
+    print("перевірка допуску одночасності…", flush=True)
+    sim = [study(lam) for lam in SIM_LAMBDAS]
+    rounding = max(r["rounding_max"] for r in sim)
+    mantissa, exponent = f"{rounding:.1e}".split("e")
 
     numbers = {
         "verifyLittle": num(100 * little, 2),
@@ -316,6 +368,12 @@ def main() -> int:
         "verifySpeedAdapted": num(fast5["adapted"], 1),
         "verifySpeedRatio": num(fast5["ratio"], 1),
         "verifySpeedRatioEight": num(fast8["ratio"], 1),
+        "verifySimRounding": f"{mantissa.replace('.', ',')} \\cdot 10^{{{int(exponent)}}}",
+        "verifySimMargin": num(1e-9 / rounding, 0),
+        "verifySimMerged": str(max(r["merged_distinct"] for r in sim)),
+        "verifySimCloseExact": f"{min(r['close_exact'] for r in sim):,}".replace(",", r"\,"),
+        "verifySimCloseTol": str(max(r["close_tolerance"] for r in sim)),
+        "verifySimCloseBinary": str(baseline()),
     }
     print(numbers)
 

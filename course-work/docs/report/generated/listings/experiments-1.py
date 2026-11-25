@@ -148,10 +148,10 @@ def check(runs: pd.DataFrame, series: pd.DataFrame) -> tuple[int, float]:
     steady = [f"v{i}" for i, v in enumerate(VARIANTS) if not v.overloaded]
     variant_runs = runs[runs.group.isin(steady)]
     little = (
-        (variant_runs.in_system_mean - variant_runs.throughput * variant_runs.sojourn_mean).abs()
-        / variant_runs.in_system_mean
+        (variant_runs.sojourn_sample_mean - variant_runs.sojourn_mean).abs()
+        / variant_runs.sojourn_mean
     ).max()
-    print(f"формула Літтла: найбільше відносне відхилення {little:.2e}")
+    print(f"середнє значень W проти накопиченої суми: найбільше відносне відхилення {little:.2e}")
     print(
         "розкид W між прогонами, найбільший відносний: "
         f"{(spread / means.sojourn_mean)[steady].max():.3f}"

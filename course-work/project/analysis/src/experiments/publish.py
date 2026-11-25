@@ -112,7 +112,12 @@ def _pilot_table(traj: pd.DataFrame) -> tuple[str, dict[str, float]]:
         resp = "Q" if over else "W"
         warm = transient(windowed(t, resp))
         t_q = duration(t, "Q")
-        warm_tex = r"$<$~" + _int(WINDOW) if warm == 0 else _int(warm)
+        if np.isnan(warm):
+            warm_tex = "--"
+        elif warm == 0:
+            warm_tex = r"$<$~" + _int(WINDOW)
+        else:
+            warm_tex = _int(warm)
         t_q_tex = r"$\le$~" + _int(t_q) if t_q <= t.t.min() else _int(t_q)
         rows.append([CONFIG_TEX[name], w, warm_tex, t_w, num(last.Q.mean()), t_q_tex])
     tex = table(
@@ -145,8 +150,8 @@ def _base_table(frame: pd.DataFrame) -> str:
             [title, num(frame[col].mean(), digits), num(s, digits + 1), num(s / 2, digits + 1)]
         )
     return table(
-        "|L{7.9cm}|L{2.2cm}|L{2.2cm}|L{2.2cm}|",
-        "Статистичні характеристики базової моделі",
+        "|L{8.7cm}|L{1.9cm}|L{1.9cm}|L{1.9cm}|",
+        f"Статистичні характеристики базової моделі ({_conditions()})",
         "tab:exp-base",
         ["Характеристика", "Середнє", r"$s$", r"$\varepsilon = s/2$"],
         rows,
@@ -222,9 +227,9 @@ def _plot_hist(sample: np.ndarray, tests: list[dict], weights: pd.Series) -> Non
     mixture = np.gradient(mixture_cdf(x, weights), x)
     ax.plot(x, mixture, color=GREEN, linewidth=1.2, label="суміш")
     ax.set_xlim(0, HIST_UNTIL)
+    ax.legend(fontsize=11, frameon=False, loc="upper right")
     ax.set_xlabel("Час перебування, хв", fontsize=12, color=INK)
     ax.set_ylabel("Щільність, 1/хв", fontsize=12, color=INK)
-    ax.legend(fontsize=11, frameon=False)
     _style(ax)
     fig.tight_layout()
     fig.savefig(MEDIA / "exp-hist.pdf")
@@ -311,8 +316,8 @@ def _buffers_table(base: pd.DataFrame, buf: pd.DataFrame) -> str:
             change = "−" + change
         rows.append([title, "--" if abs(a) < 1e-9 else num(a, digits), num(b, digits), change])
     return table(
-        "|L{8.1cm}|L{2.3cm}|L{2.3cm}|L{2.3cm}|",
-        "Характеристики конвеєра без буферів і з буферами на одну деталь",
+        "|L{8.8cm}|L{2.0cm}|L{2.0cm}|L{2.0cm}|",
+        f"Характеристики конвеєра без буферів і з буферами на одну деталь ({_conditions()})",
         "tab:exp-buf1",
         ["Характеристика", "Без буферів", r"$b_i = 1$", r"Зміна, \%"],
         rows,
@@ -320,8 +325,21 @@ def _buffers_table(base: pd.DataFrame, buf: pd.DataFrame) -> str:
     )
 
 
+def _sig(x: float) -> str:
+    digits = 1 if abs(x) >= 100 else 2 if abs(x) >= 10 else 3 if abs(x) >= 1 else 4
+    return num(x, digits)
+
+
+def _conditions(over: bool = False) -> str:
+    duration = OVER_DURATION if over else DURATION
+    return (
+        f"{RUNS} прогонів, відкидання перших {_int(WARMUP)}~хв, "
+        f"час спостереження {_int(duration)}~хв"
+    )
+
+
 def _anova_table(rows: list[tuple[str, dict]], caption: str, label: str) -> str:
-    body = [[name, str(r["q"]), num(r["d_f"], 4), num(r["d_r"], 4), num(r["f"], 1),
+    body = [[name, str(r["q"]), _sig(r["d_f"]), _sig(r["d_r"]), num(r["f"], 1),
              num(r["critical"], 2), "суттєвий" if r["significant"] else "несуттєвий"]
             for name, r in rows]  # fmt: skip
     return table(
@@ -374,7 +392,7 @@ def _final_table(summary: pd.DataFrame, short: pd.DataFrame) -> str:
     return table(
         "|L{2.8cm}|L{2.2cm}|L{1.7cm}|L{1.8cm}|L{1.7cm}|L{1.5cm}|L{2.5cm}|",
         r"Десять найкращих за першим етапом розміщень буферів, упорядковані за $\overline{W}$ "
-        "за другим етапом",
+        f"за другим етапом ({_conditions()})",
         "tab:exp-final",
         [r"$(b_1, \ldots, b_5)$", "Місце за першим етапом", r"$\overline{W}$, хв",
          r"$\overline{\Delta W}$, хв", r"$\varepsilon_{\Delta}$, хв", r"$\overline{R}$",
@@ -393,8 +411,8 @@ def _plot_screen(short: pd.DataFrame) -> None:
     order = {b: i for i, b in enumerate(short.index, start=1)}
     for buffers, dx, dy in (
         ("0,1,1,1,7", 60, 1.4),
-        ("2,2,2,2,2", -40, 1.6),
-        ("0,0,0,0,10", 40, 1.5),
+        ("2,2,2,2,2", -110, 2.4),
+        ("0,0,0,0,10", 90, 1.0),
     ):
         x, y = order[buffers], short.W[buffers]
         ax.annotate(_label(buffers), (x, y), (x + dx, y + dy), fontsize=11, color=INK,
@@ -423,7 +441,8 @@ def _devices_table(summary: pd.DataFrame) -> str:
         rows.append([str(n), *cells])
     return table(
         "|L{1.4cm}|L{3.3cm}|L{3.3cm}|L{3.3cm}|L{3.3cm}|",
-        "Продуктивність конвеєра залежно від кількості пристроїв",
+        "Продуктивність конвеєра залежно від кількості пристроїв "
+        f"({_conditions()}; для $n = 3$ і $n = 4$ час спостереження {_int(OVER_DURATION)}~хв)",
         "tab:exp-devices",
         ["$n$", r"$Q$ без буферів, дет./хв", r"$\overline{W}$ без буферів, хв",
          r"$Q$ за $b_i = 1$, дет./хв", r"$\overline{W}$ за $b_i = 1$, хв"],
@@ -557,7 +576,8 @@ def main() -> None:
         over = [n for n in DEVICES if n not in stable]
         dev_anova.append(
             (
-                rf"$\overline{{W}}$ (хв), $n = {stable[0]}, \ldots, {stable[-1]}$, $b_i = {b}$",
+                rf"$\overline{{W}}$ (хв), \mbox{{$n = {stable[0]}, \ldots, {stable[-1]}$}}, "
+                rf"$b_i = {b}$",
                 anova([part[part.n == n].sojourn_mean.to_numpy() for n in stable]),
             )
         )
@@ -625,6 +645,10 @@ def main() -> None:
         "expPkLow": num(100 * sum(frame[f"busy_share_{k}"].mean() for k in range(3)), 1),
         "expAcfStep": num(acf[SAMPLE_STEP], 3),
         "expEpsW": num(frame.sojourn_mean.std() / 2, 2),
+        "expBaseW": num(frame.sojourn_mean.mean(), 2),
+        "expBaseSigmaW": num(frame.sojourn_std.mean(), 2),
+        "expBaseUOne": num(frame.utilization_1.mean(), 3),
+        "expBaseUFive": num(frame.utilization_5.mean(), 3),
         **{
             f"expShare{c}": num(100 * v, 1)
             for c, v in zip("ABCDE", cycle_shares(sample), strict=True)
@@ -649,11 +673,11 @@ def main() -> None:
         "expWMin": num(frame.sojourn_min.min(), 2),
         "expWMax": num(frame.sojourn_max.max(), 1),
         "expAnovaManual": str(int(manual_ratio)),
+        "expSecond": _placement(second.buffers),
         "expSecondD": num(second.d, 3),
         "expSecondEps": num(second.eps, 3),
         "expSecondPct": num(100 * second.d / best.W, 1),
         "expSecondT": num(pair_t, 1),
-        "expUniformRatio": num(short.d["2,2,2,2,2"] / second.d, 0),
         "expMoved": str(len(moved)),
         "expMovedA": _placement(moved[0]) if moved else "",
         "expMovedB": _placement(moved[1]) if len(moved) > 1 else "",

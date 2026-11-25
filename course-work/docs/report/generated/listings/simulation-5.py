@@ -1,50 +1,27 @@
-class Observer:
-    def advance(self, t0: float, t1: float) -> None:
-        pass
-
-    def entered(self, transition: Transition, part: Part | None, t: float) -> None:
-        pass
-
-    def exited(self, transition: Transition, part: Part | None, t: float) -> None:
-        pass
-
-    def released(self, part: Part, t: float) -> None:
-        pass
-
-
 @dataclass(frozen=True, slots=True)
-class TraceRecord:
-    t: float
-    kind: Literal["вхід", "вихід"]
-    transition: str
-    part: Part | None
-    marking: tuple[int, ...]
+class ConveyorParams:
+    buffers: tuple[int, ...] = (0, 0, 0, 0, 0)
+    lam: float = 4.0
+    t_ob: float = 1.0
+    t_move: float = 1.0
+    t_ret: float = 5.0
+    service: Literal["exp", "det"] = "exp"
 
+    def __post_init__(self) -> None:
+        if (
+            not self.buffers
+            or min(self.buffers) < 0
+            or self.lam <= 0
+            or self.t_ob <= 0
+            or min(self.t_move, self.t_ret) < 0
+            or self.service not in ("exp", "det")
+        ):
+            raise ValueError(f"некоректні параметри конвеєра: {self}")
 
-class Tracer(Observer):
-    def __init__(self, places: Sequence[Place], *, until: float = float("inf")) -> None:
-        self.places = tuple(places)
-        self._until = until
-        self.records: list[TraceRecord] = []
+    @property
+    def n(self) -> int:
+        return len(self.buffers)
 
-    def entered(self, transition: Transition, part: Part | None, t: float) -> None:
-        self._log("вхід", transition, part, t)
-
-    def exited(self, transition: Transition, part: Part | None, t: float) -> None:
-        self._log("вихід", transition, part, t)
-
-    def _log(
-        self, kind: Literal["вхід", "вихід"], transition: Transition, part: Part | None, t: float
-    ) -> None:
-        if t <= self._until:
-            marking = tuple(p.count for p in self.places)
-            self.records.append(TraceRecord(t, kind, transition.name, part, marking))
-
-    def lines(self) -> list[str]:
-        names = [p.name for p in self.places]
-        out = []
-        for r in self.records:
-            who = f"деталь t_вх={r.part.t_in:g}" if r.part is not None else ""
-            marking = " ".join(f"{n}={c}" for n, c in zip(names, r.marking, strict=True))
-            out.append(f"{r.t:10.3f}  {r.kind:<5}  {r.transition:<20} {who:<18} {marking}")
-        return out
+    @classmethod
+    def uniform(cls, n: int, buffer: int = 0, **kwargs: Any) -> "ConveyorParams":
+        return cls(buffers=(buffer,) * n, **kwargs)

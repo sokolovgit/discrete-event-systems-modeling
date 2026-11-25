@@ -135,113 +135,117 @@ class Diagram:
 
 def engine() -> Diagram:
     d = Diagram()
-    d.box("Simulator", 10, 20, 250,
-          ["+t: float", "+rng: Random", "-_order: Random",
-           "-_calendar: (float, int, Transition, Part)[*]", "-_seq: int"],
-          ["+run(until: float)", "-_advance(t: float)", "-_exit_due(): Place[*]",
-           "-_exit(tr, part)", "-_enter_all(candidates)", "-_enter(tr)"])  # fmt: skip
-    d.box("Net", 380, 20, 240, None, ["+place(name): Place", "+transition(name): Transition"])
-    d.box("Observer", 10, 300, 250, None,
-          ["+advance(t0, t1)", "+entered(tr, part, t)", "+exited(tr, part, t)",
-           "+released(part, t)"])  # fmt: skip
-    d.box("Tracer", 10, 450, 250, ["+places: Place[*]"], ["+lines()"])
-    d.box("TraceRecord", 10, 590, 250, ["+t: float", "+kind: str", "+transition: str",
-                                        "+part: Part", "+marking: int[*]"])  # fmt: skip
-    d.box("Place", 290, 300, 180,
-          ["+name: str", "+count: int", "+typed: bool", "+/consumers: Transition[*]",
-           "-_parts: Part[*]"],
-          ["+put(part)", "+take(): Part"])  # fmt: skip
-    d.box("Transition", 560, 300, 180,
-          ["+name: str", "+priority: int", "+active: int", "+releases_part: bool"],
-          ["+enabled(): bool"])  # fmt: skip
-    d.box("PartSource", 290, 510, 180, None, ["+__call__(t, rng): Part"], stereo="interface")
-    d.box("Delay", 600, 510, 190, None, ["+sample(part, rng): float"], stereo="interface")
-    d.box("Part", 290, 650, 150, ["+t_in: float", "+tau: float"])
-    d.box("Constant", 460, 650, 100, ["+value: float"])
-    d.box("Exponential", 575, 650, 105, ["+mean: float"])
-    d.box("FromPart", 695, 650, 95)
+    d.box("Simulator", 10, 20, 270,
+          ["+t: float", "+seed: int", "+tolerance: float", "-_streams: str → Random",
+           "-_order: Random", "-_nearest: (float, int, Transition)[*]"],
+          ["+run(until: float)", "+nearest(): float", "+transform()", "+stream(name): Random",
+           "-_collect(t: float)", "-_exit(): Place[*]", "-_enter(candidates)",
+           "-_fire(tr)"])  # fmt: skip
+    d.box("Net", 400, 20, 260, None,
+          ["+place(name): Place", "+transition(name): Transition",
+           "+consumers(places): Transition[*]"])  # fmt: skip
+    d.box(
+        "Observer",
+        10,
+        330,
+        270,
+        None,
+        ["+advance(t0, t1)", "+entered(tr, t, moment)", "+exited(tr, t, moment)"],
+    )
+    d.box("Tracer", 10, 470, 270, ["+places: Place[*]"], ["+lines()"])
+    d.box(
+        "TraceRecord",
+        10,
+        610,
+        270,
+        ["+t: float", "+kind: str", "+transition: str", "+marking: int[*]"],
+    )
+    d.box("Place", 320, 330, 160, ["+name: str", "+count: int"], ["+put(k: int)", "+take(k: int)"])
+    d.box(
+        "Transition",
+        590,
+        330,
+        190,
+        ["+name: str", "+priority: int", "+exits: float[*]"],
+        ["+enabled(): bool"],
+    )
+    d.box("Delay", 600, 520, 180, ["+stream: str"], ["+sample(rng): float"], stereo="interface")
+    d.box("Constant", 540, 670, 110, ["+value: float"])
+    d.box("Exponential", 670, 670, 110, ["+mean: float"])
 
-    d.edge("assoc", [(d.right("Simulator"), 60), (d.left("Net"), 60)], "+net", at=(300, 40))
+    d.edge("assoc", [(d.right("Simulator"), 60), (d.left("Net"), 60)], "+net", at=(320, 40))
     d.edge("assoc", [(135, d.bottom("Simulator")), (135, d.top("Observer"))],
            "-_observers 0..*", at=(140, d.top("Observer") - 24))  # fmt: skip
     d.edge("gen", [(135, d.top("Tracer")), (135, d.bottom("Observer"))])
     d.edge("comp", [(135, d.bottom("Tracer")), (135, d.top("TraceRecord"))], "+records 0..*",
            at=(140, d.top("TraceRecord") - 24))  # fmt: skip
-    d.edge("aggr", [(425, d.bottom("Net")), (425, d.top("Place"))], "+places 1..*",
-           at=(430, d.top("Place") - 24))  # fmt: skip
-    d.edge("aggr", [(590, d.bottom("Net")), (590, d.top("Transition"))], "+transitions 1..*",
-           at=(595, d.top("Transition") - 24))  # fmt: skip
-    d.edge("assoc", [(d.left("Transition"), 345), (d.right("Place"), 345)], "+inputs 1..*",
-           at=(475, 325))  # fmt: skip
-    d.edge("assoc", [(d.left("Transition"), 390), (d.right("Place"), 390)], "+outputs 1..*",
-           at=(475, 370))  # fmt: skip
+    d.edge("aggr", [(440, d.bottom("Net")), (440, d.top("Place"))], "+places 1..*",
+           at=(445, d.top("Place") - 24))  # fmt: skip
+    d.edge("aggr", [(620, d.bottom("Net")), (620, d.top("Transition"))], "+transitions 1..*",
+           at=(625, d.top("Transition") - 24))  # fmt: skip
+    d.edge("assoc", [(d.left("Transition"), 370), (d.right("Place"), 370)],
+           "+inputs 1..*, k", at=(484, 350))  # fmt: skip
+    d.edge("assoc", [(d.left("Transition"), 415), (d.right("Place"), 415)],
+           "+outputs 1..*, k", at=(484, 395))  # fmt: skip
     d.edge("assoc", [(690, d.bottom("Transition")), (690, d.top("Delay"))], "+delay",
            at=(695, d.top("Delay") - 24))  # fmt: skip
-    src_y = d.top("PartSource") + 40
-    d.edge("assoc", [(575, d.bottom("Transition")), (575, src_y), (d.right("PartSource"), src_y)],
-           "+source 0..1", at=(478, src_y - 22))  # fmt: skip
-    d.edge("dep", [(365, d.bottom("PartSource")), (365, d.top("Part"))], "«create»",
-           at=(370, d.top("Part") - 24))  # fmt: skip
     trunk = d.bottom("Delay") + 25
-    for name in ("Constant", "Exponential", "FromPart"):
+    for name in ("Constant", "Exponential"):
         cx = (d.left(name) + d.right(name)) / 2
-        d.edge("real", [(cx, d.top(name)), (cx, trunk), (695, trunk), (695, d.bottom("Delay"))])
+        d.edge("real", [(cx, d.top(name)), (cx, trunk), (690, trunk), (690, d.bottom("Delay"))])
     return d
 
 
 def model() -> Diagram:
     d = Diagram()
     d.frame("spn", 10, 0, 800, 80)
-    d.box("PartSource", 145, 30, 110, stub=True)
     d.box("Net", 270, 30, 120, stub=True)
     d.box("Observer", 520, 30, 160, stub=True)
     d.box("Simulator", 700, 30, 100, stub=True)
     d.box("ConveyorParams", 30, 120, 190,
-          ["+buffers: int[1..*]", "+lam, t_ob: float", "+t_move, t_ret: float", "+/n: int"],
+          ["+buffers: int[1..*]", "+lam, t_ob: float", "+t_move, t_ret: float", "+service: str",
+           "+/n: int"],
           ["§+uniform(n, buffer): ConveyorParams"])  # fmt: skip
     d.box("ConveyorNet", 250, 120, 230,
           ["+params: ConveyorParams", "+belt, queues, slots: Place[*]",
-           "+free, done: Place[*]", "+returns: Place", "+arrive, to_belt, back: Transition",
+           "+free, done: Place[*]", "+gen, returns: Place", "+arrive, back: Transition",
            "+accept, process, moves: Transition[*]"])  # fmt: skip
-    d.box("ConveyorStats", 500, 120, 210, ["-_m: ConveyorNet", "-_warmup: float"],
-          ["+advance(t0, t1)", "+exited(tr, part, t)", "+released(part, t)",
+    d.box("ConveyorStats", 500, 120, 260,
+          ["-_m: ConveyorNet", "-_warmup: float", "-_route: Transition → (Place, Place)",
+           "-_arrived: Place → float[*]", "-_carried: (Transition, float) → (float, float)[*]"],
+          ["+advance(t0, t1)", "+entered(tr, t, moment)", "+exited(tr, t, moment)",
            "+result(): ConveyorResult"])  # fmt: skip
-    d.box("Run", 30, 380, 190, ["+seed: int", "+warmup: float", "+duration: float"])
-    d.box("conveyor", 270, 380, 210, None,
+    d.box("Run", 30, 400, 190, ["+seed: int", "+warmup: float", "+duration: float"])
+    d.box("conveyor", 270, 400, 210, None,
           ["+build(params): ConveyorNet", "+simulate(params, ...)", "+replications(params, ...)",
            "+run_all(runs, workers)"], stereo="utility", static=True)  # fmt: skip
-    d.box("ConveyorResult", 500, 380, 210,
-          ["+throughput: float", "+utilization: float[1..*]", "+busy_mean, busy_std: float",
-           "+busy_share: float[1..*]", "+queue_mean: float[1..*]",
-           "+sojourn_mean, sojourn_std: float", "+returns_mean: float",
-           "+in_system_mean: float"],
+    d.box("ConveyorResult", 500, 400, 260,
+          ["+observed: float", "+completed: int", "+throughput: float", "+utilization: float[1..*]",
+           "+busy_mean, busy_std: float", "+busy_share: float[1..*]", "+queue_mean: float[1..*]",
+           "+sojourn_mean, sojourn_sample_mean: float", "+sojourn_std: float",
+           "+returns_mean, in_system_mean: float", "+sojourn, before_service: float[*]"],
           ["+row(): dict"])  # fmt: skip
-    d.box("NewPart", 30, 590, 190, ["+t_ob: float"], ["+__call__(t, rng): Part"])
 
-    d.edge("assoc", [(330, d.top("ConveyorNet")), (330, d.bottom("Net"))], "+net",
-           at=(335, 88))  # fmt: skip
+    d.edge("gen", [(330, d.top("ConveyorNet")), (330, d.bottom("Net"))])
     d.edge("gen", [(600, d.top("ConveyorStats")), (600, d.bottom("Observer"))])
     d.edge("assoc", [(125, d.top("Run")), (125, d.bottom("ConveyorParams"))], "+params",
            at=(130, d.bottom("ConveyorParams") + 4))  # fmt: skip
-    d.edge("dep", [(d.left("conveyor"), 420), (d.right("Run"), 420)], "«create»",
-           at=(223, 400))  # fmt: skip
+    d.edge("dep", [(d.left("conveyor"), 440), (d.right("Run"), 440)], "«create»",
+           at=(223, 420))  # fmt: skip
     d.edge("dep", [(365, d.top("conveyor")), (365, d.bottom("ConveyorNet"))], "«create»")
     stats_in: list[tuple[float, float]] = [
         (455, d.top("conveyor")),
-        (455, 345),
-        (540, 345),
+        (455, 365),
+        (540, 365),
         (540, d.bottom("ConveyorStats")),
     ]
     d.edge("dep", stats_in, "«create»")
-    d.edge("dep", [(d.right("conveyor"), 450), (d.left("ConveyorResult"), 450)])
-    d.edge("dep", [(640, d.bottom("ConveyorStats")), (640, d.top("ConveyorResult"))], "«create»")
-    d.edge("dep", [(300, d.bottom("conveyor")), (300, 620), (d.right("NewPart"), 620)], "«create»")
+    d.edge("dep", [(d.right("conveyor"), 470), (d.left("ConveyorResult"), 470)])
+    d.edge("dep", [(680, d.bottom("ConveyorStats")), (680, d.top("ConveyorResult"))], "«create»")
     sim_out = d.bottom("ConveyorResult") + 40
-    sim_path = [(430, d.bottom("conveyor")), (430, sim_out), (750, sim_out),
-                (750, d.bottom("Simulator"))]  # fmt: skip
-    d.edge("dep", sim_path, "«create»", at=(755, d.bottom("Simulator") + 4))
-    d.edge("real", [(d.left("NewPart"), 630), (15, 630), (15, 68), (200, 68),
-                    (200, d.bottom("PartSource"))])  # fmt: skip
+    sim_path = [(430, d.bottom("conveyor")), (430, sim_out), (780, sim_out),
+                (780, d.bottom("Simulator"))]  # fmt: skip
+    d.edge("dep", sim_path, "«create»", at=(785, d.bottom("Simulator") + 4))
     return d
 
 

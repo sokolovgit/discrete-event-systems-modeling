@@ -1,38 +1,44 @@
-def exponential(mean: float, rng: Random) -> float:
-    return -mean * math.log(1.0 - rng.random())
+class Observer:
+    def advance(self, t0: float, t1: float) -> None:
+        pass
+
+    def entered(self, tr: Transition, t: float, moment: float) -> None:
+        pass
+
+    def exited(self, tr: Transition, t: float, moment: float) -> None:
+        pass
 
 
-class Delay(Protocol):
-    def sample(self, part: Part | None, rng: Random) -> float: ...
+@dataclass(frozen=True, slots=True)
+class TraceRecord:
+    t: float
+    kind: Literal["вхід", "вихід"]
+    transition: str
+    moment: float
+    marking: tuple[int, ...]
 
 
-@dataclass(slots=True, frozen=True)
-class Constant:
-    value: float
+class Tracer(Observer):
+    def __init__(self, places: Sequence[Place], *, until: float = float("inf")) -> None:
+        self.places = tuple(places)
+        self._until = until
+        self.records: list[TraceRecord] = []
 
-    def __post_init__(self) -> None:
-        if self.value < 0:
-            raise ValueError(f"затримка не може бути від'ємною: {self.value}")
+    def entered(self, tr: Transition, t: float, moment: float) -> None:
+        self._log("вхід", tr, t, moment)
 
-    def sample(self, part: Part | None, rng: Random) -> float:
-        return self.value
+    def exited(self, tr: Transition, t: float, moment: float) -> None:
+        self._log("вихід", tr, t, moment)
 
+    def _log(self, kind: Literal["вхід", "вихід"], tr: Transition, t: float, moment: float) -> None:
+        if t <= self._until:
+            marking = tuple(p.count for p in self.places)
+            self.records.append(TraceRecord(t, kind, tr.name, moment, marking))
 
-@dataclass(slots=True, frozen=True)
-class Exponential:
-    mean: float
-
-    def __post_init__(self) -> None:
-        if self.mean <= 0:
-            raise ValueError(f"середнє має бути додатним: {self.mean}")
-
-    def sample(self, part: Part | None, rng: Random) -> float:
-        return exponential(self.mean, rng)
-
-
-@dataclass(slots=True, frozen=True)
-class FromPart:
-    def sample(self, part: Part | None, rng: Random) -> float:
-        if part is None:
-            raise ValueError("затримка FromPart потребує деталі на вході переходу")
-        return part.tau
+    def lines(self) -> list[str]:
+        names = [p.name for p in self.places]
+        out = []
+        for r in self.records:
+            marking = " ".join(f"{n}={c}" for n, c in zip(names, r.marking, strict=True))
+            out.append(f"{r.t:10.3f}  {r.kind:<5}  {r.transition:<20} {r.moment:10.3f}  {marking}")
+        return out

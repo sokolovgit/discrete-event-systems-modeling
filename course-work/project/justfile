@@ -54,6 +54,7 @@ uml:
 # Знімок вікна PetriObjModelPaint з мережею базової моделі після прогону (додаток Б)
 petriobj-shot: pnml
     java -cp "{{JAR}}" petriobj/src/AppShot.java utils/out/conveyor_n5.pnml 20000 run ../docs/report/media/screen-petriobj.png 0.85 960
+    uv run -q --with pillow python -I -c "from PIL import Image; p='../docs/report/media/screen-petriobj.png'; im=Image.open(p); im.crop((0, 0, round(im.width * 0.728), im.height)).save(p)"
 
 # PNML мережі для редактора PetriObjModelPaint: just pnml 5 1,1,1,1,1
 pnml N="5" B="":

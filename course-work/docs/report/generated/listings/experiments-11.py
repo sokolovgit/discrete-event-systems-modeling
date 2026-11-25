@@ -11,10 +11,12 @@ LOADS = {"A": 4.0, "B": 4.5}
 
 
 def conditions() -> pd.DataFrame:
-    configs = {f"{v} {load}": _params(v, load) for load in LOADS for v in VARIANTS}
-    traj = trajectories(configs)
+    traj = pd.concat(
+        trajectories({f"{v} {load}": _params(v, load) for v in VARIANTS}, PILOT_UNTIL[load])
+        for load in LOADS
+    )
     rows = []
-    for name in configs:
+    for name in traj.config.unique():
         t = traj[traj.config == name]
         variant, load = name.split()
         rows.append({"variant": variant, "load": load, "T": duration(t, "W"),

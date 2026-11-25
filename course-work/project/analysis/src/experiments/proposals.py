@@ -28,6 +28,7 @@ VARIANTS = {
     "Four": ConveyorParams(buffers=(0, 1, 1, 1, 1, 1)),
 }
 LOADS = {"A": 4.0, "B": 4.5}
+PILOT_UNTIL = {"A": 60_000.0, "B": 150_000.0}
 QUANTILE = 0.95
 ORDINALS = {1: "першого", 2: "другого", 3: "третього", 4: "четвертого", 5: "п'ятого",
             6: "шостого"}  # fmt: skip
@@ -39,10 +40,12 @@ def _params(name: str, load: str) -> ConveyorParams:
 
 
 def conditions() -> pd.DataFrame:
-    configs = {f"{v} {load}": _params(v, load) for load in LOADS for v in VARIANTS}
-    traj = trajectories(configs)
+    traj = pd.concat(
+        trajectories({f"{v} {load}": _params(v, load) for v in VARIANTS}, PILOT_UNTIL[load])
+        for load in LOADS
+    )
     rows = []
-    for name in configs:
+    for name in traj.config.unique():
         t = traj[traj.config == name]
         variant, load = name.split()
         rows.append({"variant": variant, "load": load, "T": duration(t, "W"),
@@ -153,7 +156,7 @@ def _numbers(frame: pd.DataFrame) -> dict[str, str]:
             for w in VARIANTS
             if w != "Base"
         ]
-        numbers[f"propEpsMax{load}"] = num(max(eps), 1)
+        numbers[f"propEpsMax{load}"] = num(math.ceil(max(eps) * 10) / 10, 1)
     numbers |= _context()
     two = frame[(frame.load == "A") & (frame.variant == "Two")]
     numbers["propUlastTwoA"] = num(two.Ulast.mean(), 2)
@@ -175,10 +178,11 @@ def _conditions_numbers(cond: pd.DataFrame) -> dict[str, str]:
         warmup, observe = settings(cond, load)
         c = cond[cond.load == load]
         longest = c.loc[c.warm.idxmax()]
+        who = " і ".join(TITLES[v] for v in c[c.warm == longest.warm].variant)
         numbers |= {f"propWarmup{load}": _int(warmup), f"propObserve{load}": _int(observe),
                     f"propRun{load}": _int(warmup + observe), f"propT{load}": _int(c["T"].max()),
                     f"propTrans{load}": _int(longest.warm),
-                    f"propTransWho{load}": TITLES[longest.variant]}  # fmt: skip
+                    f"propTransWho{load}": who}  # fmt: skip
     return numbers
 
 
