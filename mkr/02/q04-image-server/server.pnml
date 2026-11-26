@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="Server" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Server</text>
+    </name>
+    <page id="page1">
+      <place id="p1">
+        <name>
+          <text>буфер</text>
+        </name>
+        <graphics>
+          <position x="60" y="260" />
+        </graphics>
+      </place>
+      <place id="p2">
+        <name>
+          <text>вільні канали</text>
+        </name>
+        <graphics>
+          <position x="220" y="100" />
+        </graphics>
+        <initialMarking>
+          <text>100</text>
+        </initialMarking>
+      </place>
+      <place id="p3">
+        <name>
+          <text>оброблено</text>
+        </name>
+        <graphics>
+          <position x="380" y="260" />
+        </graphics>
+      </place>
+      <place id="p4">
+        <name>
+          <text>збережено</text>
+        </name>
+        <graphics>
+          <position x="700" y="260" />
+        </graphics>
+      </place>
+      <transition id="t1">
+        <name>
+          <text>обробка</text>
+        </name>
+        <graphics>
+          <position x="220" y="260" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>2.0</timeDelay>
+          <delayMeanValue>2.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+      </transition>
+      <transition id="t2">
+        <name>
+          <text>запис у БД</text>
+        </name>
+        <graphics>
+          <position x="540" y="260" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.01</timeDelay>
+          <delayMeanValue>0.01</delayMeanValue>
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p1" target="t1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a2" source="p2" target="t1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a3" source="t1" target="p3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a4" source="p3" target="t2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a5" source="t2" target="p2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a6" source="t2" target="p4">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>

@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="image_server_pom" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>image_server_pom</text>
+    </name>
+    <page id="object0">
+      <name>
+        <text>Camera ×600</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.3.0">
+        <petriObject index="0" name="Camera ×600" priority="0" x="40" y="40" width="520" height="290" />
+      </toolspecific>
+      <place id="o0_p1">
+        <name>
+          <text>камера</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+        <graphics>
+          <position x="110" y="180" />
+        </graphics>
+      </place>
+      <referencePlace id="o0_p2" ref="o1_p1">
+        <name>
+          <text>буфер</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <referenceRole>fusion</referenceRole>
+        </toolspecific>
+        <graphics>
+          <position x="450" y="180" />
+        </graphics>
+      </referencePlace>
+      <transition id="o0_t1">
+        <name>
+          <text>пакет</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>3600.0</timeDelay>
+          <delayMeanValue>3600.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="280" y="180" />
+        </graphics>
+      </transition>
+      <arc id="o0_a1" source="o0_p1" target="o0_t1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="o0_a2" source="o0_t1" target="o0_p1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="o0_a3" source="o0_t1" target="o0_p2">
+        <inscription>
+          <text>10</text>
+        </inscription>
+      </arc>
+    </page>
+    <page id="object1">
+      <name>
+        <text>Server</text>
+      </name>
+      <toolspecific tool="PetriObjModel" version="2.3.0">
+        <petriObject index="1" name="Server" priority="0" x="620" y="40" width="780" height="290" />
+      </toolspecific>
+      <place id="o1_p1">
+        <name>
+          <text>буфер</text>
+        </name>
+        <graphics>
+          <position x="690" y="210" />
+        </graphics>
+      </place>
+      <place id="o1_p2">
+        <name>
+          <text>вільні канали</text>
+        </name>
+        <initialMarking>
+          <text>100</text>
+        </initialMarking>
+        <graphics>
+          <position x="850" y="110" />
+        </graphics>
+      </place>
+      <place id="o1_p3">
+        <name>
+          <text>оброблено</text>
+        </name>
+        <graphics>
+          <position x="1000" y="210" />
+        </graphics>
+      </place>
+      <place id="o1_p4">
+        <name>
+          <text>збережено</text>
+        </name>
+        <graphics>
+          <position x="1310" y="210" />
+        </graphics>
+      </place>
+      <transition id="o1_t1">
+        <name>
+          <text>обробка</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>2.0</timeDelay>
+          <delayMeanValue>2.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+        <graphics>
+          <position x="850" y="210" />
+        </graphics>
+      </transition>
+      <transition id="o1_t2">
+        <name>
+          <text>запис у БД</text>
+        </name>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.01</timeDelay>
+          <delayMeanValue>0.01</delayMeanValue>
+        </toolspecific>
+        <graphics>
+          <position x="1150" y="210" />
+        </graphics>
+      </transition>
+      <arc id="o1_a1" source="o1_p1" target="o1_t1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="o1_a2" source="o1_p2" target="o1_t1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="o1_a4" source="o1_p3" target="o1_t2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="o1_a3" source="o1_t1" target="o1_p3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="o1_a5" source="o1_t2" target="o1_p2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="o1_a6" source="o1_t2" target="o1_p4">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+    <toolspecific tool="PetriObjModel" version="2.3.0">
+      <petriObjectLinks>
+        <link sourceElement="1" sourceElementId="o0_p2" sourceObject="0" targetElement="0" targetElementId="o1_p1" targetObject="1" type="placeFusion" />
+      </petriObjectLinks>
+    </toolspecific>
+  </net>
+</pnml>
