@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="Camera" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>Camera</text>
+    </name>
+    <page id="page1">
+      <place id="p1">
+        <name>
+          <text>камера</text>
+        </name>
+        <graphics>
+          <position x="60" y="200" />
+        </graphics>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p2">
+        <name>
+          <text>буфер</text>
+        </name>
+        <graphics>
+          <position x="400" y="200" />
+        </graphics>
+      </place>
+      <transition id="t1">
+        <name>
+          <text>пакет</text>
+        </name>
+        <graphics>
+          <position x="220" y="200" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>3600.0</timeDelay>
+          <delayMeanValue>3600.0</delayMeanValue>
+          <distribution>exp</distribution>
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p1" target="t1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a2" source="t1" target="p1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a3" source="t1" target="p2">
+        <inscription>
+          <text>10</text>
+        </inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>

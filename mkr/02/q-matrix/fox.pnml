@@ -1,0 +1,279 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml xmlns="http://www.pnml.org/version-2009/grammar/pnml">
+  <net id="fox_q2_m2" type="http://www.pnml.org/version-2009/grammar/ptnet">
+    <name>
+      <text>fox_q2_m2</text>
+    </name>
+    <page id="page1">
+      <place id="p1">
+        <name>
+          <text>cores</text>
+        </name>
+        <graphics>
+          <position x="560" y="420" />
+        </graphics>
+        <initialMarking>
+          <text>2</text>
+        </initialMarking>
+      </place>
+      <place id="p2">
+        <name>
+          <text>main</text>
+        </name>
+        <graphics>
+          <position x="40" y="200" />
+        </graphics>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p3">
+        <name>
+          <text>потоки пулу</text>
+        </name>
+        <graphics>
+          <position x="700" y="60" />
+        </graphics>
+      </place>
+      <place id="p4">
+        <name>
+          <text>main готовий</text>
+        </name>
+        <graphics>
+          <position x="290" y="200" />
+        </graphics>
+      </place>
+      <place id="p5">
+        <name>
+          <text>фаз залишилось</text>
+        </name>
+        <graphics>
+          <position x="420" y="60" />
+        </graphics>
+        <initialMarking>
+          <text>2</text>
+        </initialMarking>
+      </place>
+      <place id="p6">
+        <name>
+          <text>задачі</text>
+        </name>
+        <graphics>
+          <position x="560" y="200" />
+        </graphics>
+      </place>
+      <place id="p7">
+        <name>
+          <text>main чекає</text>
+        </name>
+        <graphics>
+          <position x="560" y="320" />
+        </graphics>
+      </place>
+      <place id="p8">
+        <name>
+          <text>виконано</text>
+        </name>
+        <graphics>
+          <position x="840" y="200" />
+        </graphics>
+      </place>
+      <place id="p9">
+        <name>
+          <text>фаз виконано</text>
+        </name>
+        <graphics>
+          <position x="980" y="320" />
+        </graphics>
+      </place>
+      <place id="p10">
+        <name>
+          <text>кінець</text>
+        </name>
+        <graphics>
+          <position x="1110" y="440" />
+        </graphics>
+      </place>
+      <transition id="t1">
+        <name>
+          <text>newFixedThreadPool</text>
+        </name>
+        <graphics>
+          <position x="160" y="200" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.4</timeDelay>
+          <delayMeanValue>0.4</delayMeanValue>
+        </toolspecific>
+      </transition>
+      <transition id="t2">
+        <name>
+          <text>execute ×q²</text>
+        </name>
+        <graphics>
+          <position x="420" y="200" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.04</timeDelay>
+          <delayMeanValue>0.04</delayMeanValue>
+        </toolspecific>
+      </transition>
+      <transition id="t3">
+        <name>
+          <text>блок</text>
+        </name>
+        <graphics>
+          <position x="700" y="200" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>1.0</timeDelay>
+          <delayMeanValue>1.0</delayMeanValue>
+        </toolspecific>
+      </transition>
+      <transition id="t4">
+        <name>
+          <text>latch.await</text>
+        </name>
+        <graphics>
+          <position x="840" y="320" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.0</timeDelay>
+          <delayMeanValue>0.0</delayMeanValue>
+        </toolspecific>
+      </transition>
+      <transition id="t5">
+        <name>
+          <text>кінець фаз</text>
+        </name>
+        <graphics>
+          <position x="980" y="440" />
+        </graphics>
+        <toolspecific tool="PetriObjModel" version="2.3.0">
+          <timeDelay>0.0</timeDelay>
+          <delayMeanValue>0.0</delayMeanValue>
+        </toolspecific>
+      </transition>
+      <arc id="a1" source="p2" target="t1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a2" source="p1" target="t1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a3" source="t1" target="p1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a4" source="t1" target="p3">
+        <inscription>
+          <text>4</text>
+        </inscription>
+      </arc>
+      <arc id="a5" source="t1" target="p4">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a6" source="p4" target="t2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a7" source="p5" target="t2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a8" source="p1" target="t2">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a9" source="t2" target="p1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a10" source="t2" target="p6">
+        <inscription>
+          <text>4</text>
+        </inscription>
+      </arc>
+      <arc id="a11" source="t2" target="p7">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a12" source="p6" target="t3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a13" source="p3" target="t3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a14" source="t3" target="p3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a15" source="p1" target="t3">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a16" source="t3" target="p1">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a17" source="t3" target="p8">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a18" source="p8" target="t4">
+        <inscription>
+          <text>4</text>
+        </inscription>
+      </arc>
+      <arc id="a19" source="p7" target="t4">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a20" source="t4" target="p9">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a21" source="t4" target="p4">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a22" source="p4" target="t5">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+      <arc id="a23" source="p9" target="t5">
+        <inscription>
+          <text>2</text>
+        </inscription>
+      </arc>
+      <arc id="a24" source="t5" target="p10">
+        <inscription>
+          <text>1</text>
+        </inscription>
+      </arc>
+    </page>
+  </net>
+</pnml>
