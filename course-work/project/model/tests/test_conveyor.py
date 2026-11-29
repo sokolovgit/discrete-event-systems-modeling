@@ -2,7 +2,7 @@ from collections.abc import Callable
 from typing import Any, cast
 
 import pytest
-from conveyor import ConveyorParams, build, simulate
+from conveyor import ConveyorParams, ConveyorStats, build, simulate
 from conveyor.net import ConveyorNet
 from spn import Observer, Simulator, Transition
 
@@ -178,3 +178,51 @@ def test_deterministic_service_light_load_gives_exact_sojourn() -> None:
     assert r.sojourn_mean == pytest.approx(1.0, rel=1e-3)
     assert r.sojourn_std == pytest.approx(0.0, abs=1e-9)
     assert r.returns_mean == 0
+
+
+def _scripted_sojourn(
+    model: ConveyorNet, events: list[tuple[str, Transition, float, float]]
+) -> tuple[float, ...]:
+    stats = ConveyorStats(model, warmup=0.0, keep_sojourn=True)
+    for kind, tr, t, moment in events:
+        getattr(stats, kind)(tr, t, moment)
+    stats.advance(0.0, events[-1][2])
+    return stats.result().sojourn
+
+
+def test_buffer_serves_part_that_arrived_first_not_oldest_in_system() -> None:
+    m = build(ConveyorParams(buffers=(1, 1)))
+    arrive, accept, process, move, back = m.arrive, m.accept[0], m.process[0], m.moves[0], m.back
+    sojourn = _scripted_sojourn(m, [
+        ("exited", arrive, 0.0, 0.0),
+        ("entered", move, 0.0, 1.0),
+        ("exited", arrive, 0.25, 0.25),
+        ("entered", accept, 0.25, 0.25),
+        ("exited", accept, 0.25, 0.25),
+        ("exited", move, 1.0, 1.0),
+        ("entered", back, 1.0, 6.0),
+        ("exited", back, 6.0, 6.0),
+        ("entered", accept, 6.0, 6.0),
+        ("exited", accept, 6.0, 6.0),
+        ("entered", process, 6.0, 7.0),
+        ("exited", process, 7.0, 7.0),
+    ])  # fmt: skip
+    assert sojourn == pytest.approx((6.75,))
+
+
+def test_returned_part_goes_first_when_arriving_with_new_one() -> None:
+    m = build(ConveyorParams(buffers=(1, 1)))
+    arrive, accept, process, move, back = m.arrive, m.accept[0], m.process[0], m.moves[0], m.back
+    sojourn = _scripted_sojourn(m, [
+        ("exited", arrive, 0.0, 0.0),
+        ("entered", move, 0.0, 1.0),
+        ("exited", move, 1.0, 1.0),
+        ("entered", back, 1.0, 6.0),
+        ("exited", arrive, 6.0, 6.0),
+        ("exited", back, 6.0, 6.0),
+        ("entered", accept, 6.0, 6.0),
+        ("exited", accept, 6.0, 6.0),
+        ("entered", process, 6.0, 7.0),
+        ("exited", process, 7.0, 7.0),
+    ])  # fmt: skip
+    assert sojourn == pytest.approx((7.0,))

@@ -44,7 +44,7 @@ class ConveyorStats(Observer):
             if source is None:
                 raise ValueError(f"перехід {tr.name} не забирає деталь")
             self._route[tr] = (source, _part_place(tr.outputs, parts))
-        self._arrived: dict[Place, list[float]] = {p: [] for p in self._waiting}
+        self._arrived: dict[Place, list[tuple[float, float]]] = {p: [] for p in self._waiting}
         self._carried: dict[tuple[Transition, float], deque[tuple[float, float]]] = {}
         self._observed = 0.0
         self._free_area = [0.0] * n
@@ -84,14 +84,14 @@ class ConveyorStats(Observer):
         if route is None:
             return
         arrived = self._arrived[route[0]]
-        oldest = min(range(len(arrived)), key=arrived.__getitem__)
-        t_in = arrived.pop(oldest)
+        first = min(range(len(arrived)), key=arrived.__getitem__)
+        t_in = arrived.pop(first)[1]
         carried = self._carried.setdefault((tr, moment), deque())
         carried.append((t_in, t))
 
     def exited(self, tr: Transition, t: float, moment: float) -> None:
         if tr is self._m.arrive:
-            self._arrived[self._m.belt[0]].append(t)
+            self._arrived[self._m.belt[0]].append((t, t))
             return
         key = (tr, moment)
         carried = self._carried[key]
@@ -102,7 +102,7 @@ class ConveyorStats(Observer):
             self._returns += 1
         out = self._route[tr][1]
         if out is not None:
-            self._arrived[out].append(t_in)
+            self._arrived[out].append((t, t_in))
         elif t >= self._warmup:
             self._release(t, t - t_in, t_entered - t_in)
 
