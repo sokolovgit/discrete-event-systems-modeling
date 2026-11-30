@@ -1,0 +1,18 @@
+# Презентація до захисту B17: HTML-слайди в браузері; анімація конвеєра – траєкторії з рушія spn.
+
+DECK_SKILL := env('HOME') / '.claude/skills/kpi-html-deck/scripts'
+
+_default:
+    @just --list
+
+# Траєкторії деталей для анімації (deck/conveyor-trace.js)
+trace *ARGS:
+    uv run --package b17-conveyor python anim/trace.py {{ARGS}}
+
+# Відкрити презентацію в браузері (f – на весь екран, ←/→ – гортати)
+show:
+    open deck/index.html
+
+# Запасний PDF + PNG слайдів, перевірка переповнення
+pdf:
+    PPTX=0 bash {{DECK_SKILL}}/build.sh deck out b17-zakhyst
