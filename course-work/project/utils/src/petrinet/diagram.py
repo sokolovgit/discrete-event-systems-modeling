@@ -34,7 +34,6 @@ def sym(base: str, i: int | None = None) -> str:
 
 PLACE_LABEL = {
     "G": (sym("G"), "left"),
-    "A0": (sym("A", 0), "left"),
     "R": (sym("R"), "below"),
 }
 for i in (1, 2, 3):
@@ -62,8 +61,6 @@ def t_label(name: str) -> tuple[str, str, str, str]:
     i = name.split()[1] if name.split()[1:] and name.split()[1].isdigit() else ""
     if name.startswith("Надходження"):
         return "Надходження", dec(1 / BASE.lam), "right", "under_right"
-    if name.startswith("На стрічку"):
-        return "На стрічку", "0", "left", "under_left"
     if name.startswith("Прийняття"):
         return f"Прийняття {idx(int(i))}", "0<br>1, 1", "above", "belowleft"
     if name.startswith("Обробка"):
@@ -87,7 +84,7 @@ ROWS = {1: 260, 2: 430, 3: 660}
 
 
 def figure_xy(name: str) -> tuple[float, float]:
-    fixed = {"G": (X_G, 70), "Надходження": (X_A, 70), "A0": (X_A, 140), "На стрічку": (X_A, 200),
+    fixed = {"G": (X_G, 140), "Надходження": (X_A, 140),
              "Повернення": (X_RET, ROWS[1] + 85), "R": (X_R, ROWS[1] + 85)}  # fmt: skip
     if name in fixed:
         return fixed[name]
@@ -151,7 +148,7 @@ def main(out: Path) -> None:
     for t in net.transitions:
         tid = f"T_{t.id}"
         ids[t.id] = tid
-        horizontal = t.name.startswith(("Переїзд", "На стрічку"))
+        horizontal = t.name.startswith("Переїзд")
         w, h = (BAR_H, BAR_W) if horizontal else (BAR_W, BAR_H)
         pos[t.id] = (t.x, t.y, False)
         vertex(
@@ -221,7 +218,7 @@ def main(out: Path) -> None:
         t23.y + 42,
         190,
         24,
-        "пристрої 3, …, <i>n</i>–1",
+        "пристрої 3, …, <i>n</i>−1",
     )
     body = "\n".join(cells)
     out.write_text(

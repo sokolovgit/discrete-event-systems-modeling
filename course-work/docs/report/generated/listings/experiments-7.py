@@ -1,5 +1,5 @@
 def _shift(result: ConveyorResult) -> np.ndarray:
-    return np.rint(np.array(result.sojourn) - np.array(result.tau)).astype(int)
+    return np.rint(np.array(result.before_service)).astype(int)
 
 
 def mixture_cdf(w: np.ndarray, weights: pd.Series, t_ob: float = BASE.t_ob) -> np.ndarray:

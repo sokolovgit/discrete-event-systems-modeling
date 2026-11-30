@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Імітаційна модель конвеєрної системи – Курсова робота B17</title>
+<link rel="stylesheet" href="shared/theme.css">
+<style>
+  .hero--sm { font-size: 54px; }
+  .byline { font-size: 20px; line-height: 1.55; color: var(--ink-soft); margin: 44px 0 0; }
+  .byline b { color: var(--ink); font-weight: 650; }
+  .anim { position: absolute; display: block; }
+  .anim--base { left: 88px; top: 372px; width: 1104px; aspect-ratio: 1120 / 294; }
+  .anim--cmp  { left: 110px; top: 122px; width: 1060px; aspect-ratio: 1120 / 544; }
+  .slide--anim h1.title { font-size: 34px; margin: 0; }
+  .slide--anim .rule { margin-bottom: 18px; }
+  .fig { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 0; }
+  .fig img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .fig--h img { height: 100%; width: auto; }
+  .cap { font-size: 16px; color: var(--ink-mute); margin: 8px 0 0; }
+  .tbl { border-collapse: collapse; width: 100%; font-size: 19px; }
+  .tbl th, .tbl td { padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: left; }
+  table.tbl th { letter-spacing: 0; font-size: 16px; font-weight: 650; color: var(--ink-mute); text-transform: none; }
+  .tbl td.num, .tbl th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tbl tr.hl td { background: var(--accent-soft); color: var(--accent-deep); font-weight: 650; }
+  .tbl tr.grp td { font-size: 15px; font-weight: 650; color: var(--ink-mute); border-bottom: 0; padding-top: 14px; }
+  .kv { display: grid; grid-template-columns: 150px 1fr; gap: 12px 18px; font-size: 20px; line-height: 1.4; }
+  .kv dt { font-weight: 650; color: var(--ink); }
+  .kv dd { margin: 0; color: var(--ink-soft); }
+  .formula { font-family: 'Inter', serif; font-size: 22px; background: #fff; border: 1px solid var(--rule); border-radius: 12px; padding: 14px 20px; color: var(--ink); }
+  .formula i { font-family: 'Times New Roman', serif; font-size: 25px; }
+  .note { font-size: 18px; line-height: 1.45; color: var(--ink-soft); margin: 0; }
+  .note b { color: var(--ink); }
+  .ul-sm li { font-size: 20px !important; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cards-sm .card { padding: 14px 20px; }
+  .cards-sm .card .card__label { margin-bottom: 4px; }
+  .cards-sm .card .card__value { font-size: 32px; margin-bottom: 2px; }
+  .card__value small { font-size: 22px; font-weight: 600; color: var(--ink-soft); }
+  .legend { display: flex; gap: 22px; font-size: 17px; color: var(--ink-soft); }
+  .legend span::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; background: var(--c); }
+  .legend span.sq::before { border-radius: 3px; }
+  .pn { position: absolute; left: 76px; top: 112px; width: 678px; height: 530px; }
+  .pn text { font-family: 'Inter', sans-serif; }
+  .pn-panel { position: absolute; left: 800px; top: 128px; width: 392px; bottom: 74px; display: flex; flex-direction: column; }
+  .pn-k { font-size: 13px; font-weight: 650; color: var(--ink-mute); margin: 0 0 4px; }
+  .pn-time { font-size: 30px; font-weight: 700; color: var(--accent-deep); margin: 0 0 10px; font-variant-numeric: tabular-nums; }
+  .pn-badge { align-self: flex-start; font-size: 14px; font-weight: 650; border-radius: 6px; padding: 4px 10px; }
+  .pn-what { font-size: 15px; line-height: 1.45; color: var(--ink); margin-top: 8px; min-height: 66px; max-height: 88px; overflow: hidden; }
+  .pn-pr { font-size: 12px; color: var(--accent); margin-left: 4px; }
+  .pn-e { border-collapse: collapse; font-size: 13px; width: 100%; font-variant-numeric: tabular-nums; }
+  .pn-e td { padding: 2px 0; border-bottom: 1px solid var(--rule); color: var(--ink-soft); white-space: nowrap; }
+  .pn-e td:first-child { color: var(--ink); padding-right: 10px; }
+  .pn-note { font-size: 13px; line-height: 1.4; color: var(--ink-mute); margin: auto 0 8px; }
+  .pn-ctl { display: flex; gap: 8px; }
+  .pn-ctl button { font: 600 14px Inter, sans-serif; border: 1px solid var(--rule); background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+  .chart { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body class="deck">
+
+<!-- 1. Титул -->
+<section class="slide slide--cover">
+  <p class="eyebrow">КПІ ім. Ігоря Сікорського · Курсова робота · Варіант B17</p>
+  <h1 class="hero hero--sm">Імітаційна модель конвеєрної системи з&nbsp;п'ятьма обслуговуючими пристроями</h1>
+  <p class="lead" style="margin-top:28px">Стохастична мережа Петрі, власний рушій імітації, експериментальне дослідження</p>
+  <p class="byline">Виконав: <b>Соколов Олександр</b>, студент групи ІП-33<br>Керівник: <b>ас. Коринецький Дмитро Сергійович</b><br>Освітній компонент «Комп'ютерне моделювання дискретно-подійних систем»</p>
+  <span class="slide__kicker">Київ – 2026</span>
+  <span class="slide__num"></span>
+</section>
+
+<!-- 2. Об'єкт моделювання -->
+<section class="slide">
+  <div class="rule"></div>
+  <h1 class="title">Об'єкт моделювання</h1>
+  <div class="body">
+    <p class="note" style="font-size:21px">Деталі надходять на стрічку з інтервалом <b>0,25 хв</b>, обробка – <b>exp(1)</b> хв, переїзд між пристроями – <b>1 хв</b>. Вільний пристрій знімає деталь зі стрічки, а деталь, яку не взяв жоден, повертається на початок за <b>5 хв</b>.</p>
+    <p class="note" style="font-size:21px;margin-top:14px">Мета – оцінити час перебування <i>W</i>, завантаження <i>U<sub>i</sub></i>, кількість зайнятих пристроїв <i>K</i>, повернень <i>R</i>, вихідний потік <i>Q</i> і знайти, як скоротити <i>W</i>.</p>
+    <div class="legend" style="margin-top:16px">
+      <span style="--c:#1d4ed8">деталь на стрічці / в обробці</span>
+      <span style="--c:#d97706">деталь повертається</span>
+    </div>
+  </div>
+  <canvas class="anim anim--base" data-lanes="base" aria-label="Анімація базового конвеєра"></canvas>
+  <span class="slide__kicker">Курсова робота · B17</span>
+  <span class="slide__num"></span>
+</section>
+
+<!-- 3. Мережа Петрі: прогін рушія -->
+<section class="slide slide--anim">
+  <div class="rule"></div>
+  <h1 class="title">Стохастична мережа Петрі: прогін рушія</h1>
+  <svg class="pn" data-petri viewBox="0 0 640 500" aria-label="Мережа Петрі конвеєра"></svg>
+  <div class="pn-panel">
+    <p class="pn-k">Модельний час</p>
+    <p class="pn-time"><i>t</i> = <b id="pn-t">1000,000</b> хв</p>
+    <span class="pn-badge" id="pn-phase">Вихід маркерів</span>
+    <div class="pn-what" id="pn-what"></div>
+    <p class="pn-k" style="margin-top:14px">Стан <i>E</i>: моменти виходу маркерів із переходів</p>
+    <table class="pn-e"><tbody id="pn-e"></tbody></table>
+    <p class="pn-note">Маркер – деталь без атрибутів. Деталь в A<sub>i</sub>: прийняття (пріоритет 1) або переїзд (0). <i>E<sub>i</sub></i> = <i>b<sub>i</sub></i> + 1, <i>F<sub>i</sub></i> = 1.</p>
+    <div class="pn-ctl"><button id="pn-play" type="button">⏸ Пауза</button><button id="pn-step" type="button">Крок ›</button></div>
+  </div>
+  <span class="slide__kicker">Розділ 2–3 · базовий конвеєр, журнал рушія spn</span>
+  <span class="slide__num"></span>
+</section>
+
+<!-- 4. Алгоритм і реалізація -->
+<section class="slide">
+  <div class="rule"></div>
+  <h1 class="title">Алгоритм імітації і реалізація</h1>
+  <div class="body">
+    <div class="cols" style="grid-template-columns: 1.35fr 1fr; gap: 44px">
+      <ol class="steps">
+        <li><b>Стан</b> <i>S</i> = (<i>M</i>, <i>E</i>): маркування й мультимножини моментів виходу <i>E<sub>T</sub></i> кожного переходу</li>
+        <li><b>Час</b> стрибає до найближчої події: <i>t</i> = min<sub><i>T</i></sub> min <i>E<sub>T</sub></i>, без кроку Δ<i>t</i></li>
+        <li><b>Вихід</b>: усі маркери з моментом <i>t</i>, у випадковому порядку</li>
+        <li><b>Вхід</b>: поки <i>X</i>(<i>M</i>, <i>T</i>) = ∧(<i>M<sub>P</sub></i> ≥ <i>W<sub>P,T</sub></i>), групами за спаданням пріоритету</li>
+      </ol>
+      <ul class="bullets ul-sm">
+        <li><strong>Одне правило</strong> для всіх переходів, без окремої події «початок обробки»</li>
+        <li><strong>Python, рушій spn</strong> не залежить від моделі; перехід сам зберігає свої моменти виходу</li>
+        <li><strong>Адаптація</strong>: перевіряються лише переходи зі зміненими входами – у 1,2 раза швидше</li>
+        <li><strong>Статистика</strong> – спостерігач поза мережею</li>
+      </ul>
+    </div>
+  </div>
+  <span class="slide__kicker">Розділ 3</span>
+  <span class="slide__num"></span>
+</section>
+
+<!-- 5. Верифікація -->
+<section class="slide">
+  <div class="rule"></div>
+  <h1 class="title">Верифікація</h1>
+  <div class="body">
+    <div class="cols" style="grid-template-columns: 1.3fr 1fr; gap: 44px">
+      <div>
+        <table class="tbl">
+          <tr><th>Конфігурація</th><th class="num">PetriObj</th><th class="num">Подієва</th><th class="num">Модель</th></tr>
+          <tr><td>базова</td><td class="num">9,526</td><td class="num">9,469</td><td class="num">9,551</td></tr>
+          <tr><td><i>b<sub>i</sub></i> = 1</td><td class="num">3,935</td><td class="num">3,935</td><td class="num">3,938</td></tr>
+          <tr><td><i>b</i><sub>5</sub> = 10</td><td class="num">4,515</td><td class="num">4,489</td><td class="num">4,484</td></tr>
+          <tr><td><i>n</i> = 6</td><td class="num">3,875</td><td class="num">3,883</td><td class="num">3,887</td></tr>
+        </table>
+        <p class="cap">Середній час перебування <i>W̄</i>, хв, у трьох незалежних реалізаціях</p>
+      </div>
+      <ul class="bullets ul-sm">
+        <li><strong>Розбіжність</strong>: ≤ 0,9 % з подієвою моделлю, ≤ 0,7 % з PetriObj</li>
+        <li><strong>Варіювання</strong> кожної вхідної змінної, детермінований прогін, перевантаження</li>
+      </ul>
+    </div>
+  </div>
+  <span class="slide__kicker">Розділ 3</span>
+  <span class="slide__num"></span>
+</section>
+
+<!-- 6. Анімація: базовий проти буфера -->
+<section class="slide slide--anim">
+  <div class="rule"></div>
+  <h1 class="title">Звільнений пристрій чекає, доки під'їде деталь</h1>
+  <canvas class="anim anim--cmp" data-lanes="base,buf1" aria-label="Базовий конвеєр проти буфера на 1 деталь"></canvas>
+  <span class="slide__kicker">Розділ 4 · той самий прогін, ті самі випадкові числа</span>
+  <span class="slide__num"></span>
+</section>
+
+<!-- 7. Результати -->
+<section class="slide">
+  <div class="rule"></div>
+  <h1 class="title">Результати</h1>
+  <div class="body">
+    <div class="cols" style="grid-template-columns: 380px 1fr; gap: 44px">
+      <div class="stack cards-sm" style="gap:12px">
+        <div class="card"><p class="card__label">Без буферів</p><p class="card__value">9,51 <small>хв</small></p><p>повернень на деталь 0,737</p></div>
+        <div class="card"><p class="card__label" style="text-transform:none">Буфер <i>b<sub>i</sub></i> = 1</p><p class="card__value">3,94 <small>хв · −59 %</small></p><p>повернень на деталь 0,061</p></div>
+        <div class="card"><p class="card__label">10 місць, найкраще з 1001</p><p class="card__value">3,53 <small>хв</small></p><p>(0, 1, 1, 1, 7)</p></div>
+      </div>
+      <div>
+        <div class="legend" style="margin:0 0 2px 48px"><span style="--c:#d97706">без буферів</span><span style="--c:#1d4ed8">буфер <i>b<sub>i</sub></i> = 1</span></div>
+        <svg class="chart" data-chart="line" aria-label="Середній час перебування від кількості пристроїв" data-spec='{"x":[5,6,7,8],"xName":"n","xLabel":"кількість пристроїв n (за n ≤ 4 конвеєр не встигає: Q < λ)","unit":"W̄, хв","yMax":10,"yStep":2,"series":[{"name":"без буферів","color":"#d97706","y":[9.51,3.88,3.27,3.15],"labelDy":{"0":-14,"3":8}},{"name":"буфер bᵢ = 1","color":"#1d4ed8","y":[3.94,3.47,3.43,3.42],"labelDy":{"0":-14,"3":-6}}]}'></svg>
+        <p class="note" style="margin-top:16px">Потрібно щонайменше <b>5 пристроїв</b>; шостий дає найбільший виграш; за <i>n</i> ≥ 7 буфери вже шкодять.</p>
+        <p class="cap" style="margin-top:12px">80 прогонів, відкидання 2000 хв, спостереження 30 000 хв, спільні випадкові числа</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide__kicker">Розділ 4</span>
+  <span class="slide__num"></span>
+</section>
+
+<!-- 8. Пропозиції -->
+<section class="slide">
+  <div class="rule"></div>
+  <h1 class="title">Пропозиції</h1>
+  <div class="body">
+    <div class="legend" style="margin:0 0 4px 48px"><span class="sq" style="--c:#8fb0f2">λ = 4 дет./хв (нинішній темп)</span><span class="sq" style="--c:#1d4ed8">λ = 4,5 дет./хв (+12,5 %)</span></div>
+    <svg class="chart" data-chart="bars" aria-label="Середній час перебування для пропозицій" data-spec='{"unit":"W̄, хв","yMax":30,"yStep":10,"series":[{"name":"λ = 4","color":"#8fb0f2"},{"name":"λ = 4,5","color":"#1d4ed8"}],"groups":[{"name":"Базовий","sub":"без змін","v":[9.51,27.29]},{"name":"П1","sub":"буфери (0,1,1,1,7)","v":[3.53,4.89]},{"name":"П2","sub":"6-й пристрій","v":[3.88,5.67]},{"name":"П3","sub":"буфери (0,1,1,1,2)","v":[3.70,5.62]},{"name":"П4","sub":"6 пристроїв, по 1","v":[3.37,3.82]}]}'></svg>
+    <p class="note" style="margin-top:14px;font-size:20px">За нинішнього темпу достатньо <b>П3 – п'яти місць буфера</b>; без буферів – П2. Якщо випуск зростатиме – <b>П1</b>, а для найменшого часу перебування – <b>П4</b>.</p>
+  </div>
+  <span class="slide__kicker">Розділ 5 · Дякую за увагу</span>
+  <span class="slide__num"></span>
+</section>
+
+<script src="shared/deck.js"></script>
+<script src="conveyor-trace.js"></script>
+<script src="conveyor.js"></script>
+<script src="petri.js"></script>
+<script src="charts.js"></script>
+</body>
+</html>

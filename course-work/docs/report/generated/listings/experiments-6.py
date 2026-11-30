@@ -13,7 +13,7 @@ def _busy_series(task: tuple[int, float]) -> np.ndarray:
     seed, step = task
     model = build(BASE)
     sampler = BusySampler(model, step, WARMUP)
-    Simulator(model.net, seed=seed, observers=[sampler]).run(WARMUP + DURATION)
+    Simulator(model, seed=seed, observers=[sampler]).run(WARMUP + DURATION)
     return np.array(sampler.values)
 
 

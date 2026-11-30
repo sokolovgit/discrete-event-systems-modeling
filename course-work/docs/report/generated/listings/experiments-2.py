@@ -1,9 +1,8 @@
-def _trajectory(task: tuple[str, ConveyorParams, int]) -> pd.DataFrame:
-    name, params, seed = task
-    until = OVER_UNTIL if overloaded(params) else PILOT_UNTIL
+def _trajectory(task: tuple[str, ConveyorParams, int, float]) -> pd.DataFrame:
+    name, params, seed, until = task
     model = build(params)
-    log = Released()
-    Simulator(model.net, seed=seed, observers=[log]).run(until)
+    log = Released(model)
+    Simulator(model, seed=seed, observers=[log]).run(until)
     t, w = np.array(log.t), np.cumsum(log.w)
     grid = np.arange(PILOT_STEP, until + PILOT_STEP / 2, PILOT_STEP)
     k = np.searchsorted(t, grid, side="right")
